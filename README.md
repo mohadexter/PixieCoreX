@@ -31,7 +31,7 @@
 
 ---
 
-> 📖 **Read the full write-up:** [Pixie Dust: Auditing WPS and WPA Security from an Android Phone, Without Root](ARTICLE.md) — architecture, the libusb-on-Android work, the interface, the safety rules, and the honest limits of the project. *(The article documents the 1.0.x build; 1.1.1 replaces the PIN attack with the three-check audit and adds the offline cracking tools.)*
+> 📖 **Read the full write-up:** [PixieCoreX: Auditing WPS and WPA Security from an Android Phone, Without Root](ARTICLE.md) — architecture, the libusb-on-Android work, the interface, the safety rules, the offline cracking half, and the honest limits of the project. *(Updated for 1.1.1: capture, PMKID, the three-check Wi-Fi audit and the on-device cracker. The PIN attack removed in 1.1.x is documented, with the reason it is gone.)*
 
 ## Download APK 📥
 
