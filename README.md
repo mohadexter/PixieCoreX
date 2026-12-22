@@ -5,12 +5,12 @@
 </p>
 
 <p align="center">
-  <strong>Scan, capture, crack and audit Wi-Fi from an Android phone over USB OTG — no root required.</strong>
+  <strong>Scan, capture, crack and audit Wi-Fi from an Android phone over USB OTG — no root required, with an optional phone Wi-Fi mode on rooted phones.</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/mohadexter/PixieCoreX/releases/tag/v1.1.1">
-    <img src="https://img.shields.io/badge/Release-1.1.1-blue" alt="Release 1.1.1">
+  <a href="https://github.com/mohadexter/PixieCoreX/releases/tag/v1.1.2">
+    <img src="https://img.shields.io/badge/Release-1.1.2-blue" alt="Release 1.1.2">
   </a>
   <img src="https://img.shields.io/badge/Platform-Android-green?logo=android" alt="Android">
   <img src="https://img.shields.io/badge/Language-Java-orange?logo=java" alt="Java">
@@ -32,15 +32,35 @@
 
 ---
 
-> 📖 **Read the full write-up:** [Pixie Dust: Auditing WPS and WPA Security from an Android Phone, Without Root](ARTICLE.md) — architecture, the libusb-on-Android work, the interface, the safety rules, and the honest limits of the project. *(The article documents the 1.0.x build; 1.1.1 replaces the PIN attack with the three-check audit and adds the offline cracking tools.)*
+> 📖 **Read the full write-up:** [Pixie Dust: Auditing WPS and WPA Security from an Android Phone, Without Root](ARTICLE.md) — architecture, the libusb-on-Android work, the interface, the safety rules, and the honest limits of the project. *(The article documents the 1.0.x build; 1.1.2 adds the three-check audit, the offline cracker, OnlineHashCrack upload, optional phone Wi-Fi with root and in-app updates.)*
 
 ## Download APK 📥
 
-**[PixieCoreX 1.1.1 — releases/tag/v1.1.1](https://github.com/mohadexter/PixieCoreX/releases/tag/v1.1.1)**
+**[PixieCoreX 1.1.2 — releases/tag/v1.1.2](https://github.com/mohadexter/PixieCoreX/releases/tag/v1.1.2)**
 
-- Asset: `PixieCoreX-1.1.1.apk` — 32,887,839 bytes
-- SHA-256: `776b993f68c47600ab48a99a0908c416c40325c2d62278b12fc52782221e85fb`
-- Package: `ma.pixiedust.app` — installs over 1.0.10 and keeps settings and history
+- Asset: `PixieCoreX-1.1.2.apk` — 33,445,608 bytes
+- SHA-256: `1ad7aaee3123236189963f419b27bb75d0d9322693981eb3ac8db1343dca69fb`
+- Package: `ma.pixiedust.app` — installs over 1.1.1 and keeps settings and history
+
+### What's new in 1.1.2
+
+**New**
+- **OnlineHashCrack upload** — send a captured handshake or PMKID to OnlineHashCrack right from the app (free account email added once in Settings; keyless, no password or API key).
+- **Phone Wi-Fi with root** *(optional)* — a rooted phone can use its own Wi-Fi (managed scan, PBC WPS and PixieDust PIN recovery); choose phone Wi-Fi or USB OTG once at launch, changeable in Settings. Non-rooted phones are unaffected.
+- **Updates inside the app** — updates download in-app with a progress bar and progress notification, are verified (SHA-256 + signing certificate), then installed from the in-app installer — nothing is queued in the system Downloads app.
+- **Support the project** — heart button next to Telegram on the scan screen, Support card in Settings, a one-time Support link after the first successful result, and USDT (TRC20) added to the donation addresses. No feature is ever locked behind a payment.
+
+**Improved**
+- **Copy log** — after a failure, copies a short diagnostic block (device, adapter, stage, log tail; PIN/PSK masked) for the support chat.
+- **WPA Cracker button** — amber and right under Upload to OnlineHashCrack on a captured handshake or PMKID.
+- **Faster PixieDust** — bundled native pixiewps engine, with forward-Ralink fallback.
+- **PMKID captures** — the harvest also saves a `.pcap` next to the `.hc22000`.
+
+**Fixed**
+- **USB adapter bring-up on Android** — MT7601U control/MCU retries and RTL8812AU already-configured device handling.
+- **Channel scans** — stalled channel hops no longer abort the scan.
+- **WPS sessions** — cleaner session handling and teardown.
+- **USB handling & diagnostics** — clearer failure reporting and recovery.
 
 ## Table of contents
 
@@ -70,8 +90,8 @@
 |---|---|
 | ✅ | Use it **only** on networks you own, or have **explicit written permission** to test |
 | ✅ | A consent dialog appears before the first frame is ever transmitted |
-| ✅ | No account, no telemetry — the only network calls are the optional update check and wordlist downloads |
-| 🔒 | Captured handshakes, PINs and passwords never leave the device |
+| ✅ | No account, no telemetry — the only network calls are the optional update check, wordlist downloads and the optional OnlineHashCrack upload you confirm yourself |
+| 🔒 | Captured handshakes, PINs and passwords stay on the device — nothing is uploaded unless you choose OnlineHashCrack upload |
 | ⚖️ | Misuse against networks you do not own is illegal in most jurisdictions |
 
 Questions or support: **[t.me/PixieDustapp](https://t.me/PixieDustapp)**
@@ -80,24 +100,28 @@ Questions or support: **[t.me/PixieDustapp](https://t.me/PixieDustapp)**
 
 ## Short description
 
-**PixieCoreX** is an unrooted Android workbench for Wi-Fi security testing over a **USB OTG** adapter. It covers the whole path:
+**PixieCoreX** is an Android workbench for Wi-Fi security testing. It works over a **USB OTG** adapter with **no root**, and on a rooted phone it can optionally use the **phone's own Wi-Fi**:
 
 1. **Scan** nearby access points and pick a target.
 2. **Capture** a WPA 4-way handshake, or **harvest a PMKID** without waiting for a client.
 3. **Convert** a capture to hashcat's `.hc22000` format.
 4. **Crack** it offline on the phone with a wordlist, the built-in list, SSID-based guesses or a mask.
-5. **Audit** the network with three checks: **PBC WPS**, **Reveal a hidden SSID** and **Evil twin**.
+5. **Upload** a captured handshake or PMKID to **OnlineHashCrack** (optional, keyless — no password or API key).
+6. **Audit** the network with three checks: **PBC WPS**, **Reveal a hidden SSID** and **Evil twin**.
 
-The interface is **Java + XML**; the radio engine is embedded **Python 3.11** (Chaquopy) on top of **libusb**. No root, no `wpa_supplicant`, no second machine.
+The interface is **Java + XML**; the radio engine is embedded **Python 3.11** (Chaquopy) on top of **libusb**. USB OTG mode needs no root and no `wpa_supplicant`; the optional phone Wi-Fi mode requires root and drives the phone's own supplicant. No second machine.
 
 ## Features
 
 | Capability | Details |
 |---|---|
 | 🤝 **WPA 4-way handshake capture** | Validated by the bundled handshake validator before a pcap is ever saved |
-| 🆔 **PMKID harvest** | Forges one association and reads the PMKID the AP returns — no client has to reconnect. WPA2-PSK on 2.4 GHz |
+| 🆔 **PMKID harvest** | Forges one association and reads the PMKID the AP returns — no client has to reconnect. WPA2-PSK on 2.4 GHz. Also saves a `.pcap` (AP beacon + raw M1) next to the `.hc22000` |
+| ☁️ **OnlineHashCrack upload** *(optional)* | Add your free OnlineHashCrack account email once in Settings, confirm, and a captured handshake or PMKID is uploaded to onlinehashcrack.com; the result appears on your dashboard. Keyless — no password or API key is stored |
+| 📱 **Phone Wi-Fi with root** *(optional)* | One-time choice at launch (phone Wi-Fi vs USB OTG only, changeable in Settings): managed scan, PBC WPS and PixieDust WPS PIN recovery through the phone's own Wi-Fi. Non-rooted phones are unaffected |
+| ⚡ **PixieDust engine** | WPS PIN recovery runs the bundled native **pixiewps** C library (the same code OneShot uses) with a forward-Ralink fallback; the Python fallback is faster and searches recent seeds first |
 | 🔑 **Offline WPA cracker** | A `.hc22000` file against a wordlist, on-device; GitHub wordlists, the built-in common-password list, SSID variants and a mask (up to 10,000,000 candidates) |
-| ⚡ **WPA Cracker hand-off** | After a successful handshake or PMKID capture, one button opens the cracker with the file already loaded |
+| ⚡ **WPA Cracker hand-off** | After a successful handshake or PMKID capture, the amber WPA Cracker button sits right under Upload to OnlineHashCrack and opens the cracker with the file already loaded |
 | 🔁 **Capture converter** | `.pcap`, `.pcapng` or `.cap` in, hashcat `-m 22000` out, offline; the format is detected from the bytes |
 | 🧰 **Hash manager** | Merge several `.hc22000` files, drop duplicates, inspect the networks, export the set or a CSV |
 | 🚀 **Speed test** | Measures PBKDF2 guesses per second on this phone, without touching the radio |
@@ -110,12 +134,13 @@ The interface is **Java + XML**; the radio engine is embedded **Python 3.11** (C
 | 📶 **Signal-sorted network list** | Strongest first, with manufacturer and (when known) router model, cached on-device |
 | 📁 **Handshake storage** | Saved to `Download/Handshake` (not `Android/data`), configurable in Settings |
 | 📊 **Results & private history** | Split **Handshake** / **PixieDust** tabs, stored locally only |
-| ❌ **Honest failures** | Every failed operation shows a red X and the actual reason, never a fake success |
-| 🔄 **Optional in-app updates** | GitHub changelog check, SHA-256 + signature verified download, install only on tap |
+| ❌ **Honest failures + Copy log** | Every failed operation shows a red X and the actual reason, never a fake success; **Copy log** copies a short diagnostic block (device, adapter, stage, log tail; PIN/PSK masked) for the support chat |
+| 🔄 **In-app updates** | GitHub changelog check; download inside the app with a progress bar and progress notification; SHA-256 + signing certificate verified; install only on tap from the in-app installer |
+| ❤️ **Support the project** | Heart button in the scan header, Support card in Settings, a one-time Support link after the first success, and BTC / ETH / LTC / SOL / TRX / USDT (TRC20) addresses with one-tap copy — no feature is ever locked behind a payment |
 | 🌍 **12 languages** | English, French, Arabic (RTL), Spanish, Portuguese, Russian, Chinese, Turkish, German, Italian, Japanese, Indonesian |
 | **System typeface** | Roboto (the Android system font); light theme only |
 
-No third-party product name appears in the interface; required license/NOTICE files still ship with the source and app.
+No third-party product name appears in the interface apart from **OnlineHashCrack**, which is named only where the optional upload feature is offered; required license/NOTICE files still ship with the source and app.
 
 ## The Tools screen
 
@@ -128,7 +153,7 @@ The header opens **Tools**, which gathers everything that does not need the USB 
 | **Hash manager** | Merges several `.hc22000` files, removes duplicates, lists the networks, and exports the result or a CSV. |
 | **Test crack** | Runs the same PBKDF2 core as the cracker to measure this phone's guesses per second. |
 | **Rogue AP check** | Read-only look at the last scan: the same SSID advertised by different BSSIDs, or by one open and one secured AP. Nothing is transmitted. |
-| **Settings** | Language, handshake storage, scan duration, adapter driver override, update checks. |
+| **Settings** | Language, handshake storage, scan duration, OnlineHashCrack account email, adapter driver override, phone Wi-Fi (root) mode, Support card, update checks. |
 | **Project on GitHub** | Opens the source, releases and issues. |
 
 **Word sources in the cracker**
@@ -149,7 +174,9 @@ Tapping a network opens its sheet. The **Wi-Fi audit** group holds three checks,
 | **Reveal a hidden SSID** | Sends a bounded probe campaign and matches the responses to recover the name. | Bounded probe count; no flood |
 | **Evil twin check** | Compares every access point that advertises the same name in the last scan; flags a weaker clone or a different manufacturer. | Read-only: nothing is transmitted or captured |
 
-What was **removed** in 1.1.x: the known-PIN list, the WPS availability probe, the 20-second deauth watch, and every online PIN attack. PixieCoreX does not guess WPS PINs online and does not run a deauthentication flood.
+What was **removed** in 1.1.x: the known-PIN list, the WPS availability probe, the 20-second deauth watch, and online PIN guessing. On USB adapters, PBC WPS is the only WPS path. On a rooted phone, the optional phone Wi-Fi mode adds **PixieDust** (OneShot-style): two WPS exchanges through the phone's supplicant, then offline PIN recovery with the bundled pixiewps engine — no online PIN guessing and no deauthentication flood.
+
+Rows that come from the phone's own Wi-Fi (root mode) offer **PBC WPS** and **PixieDust**; capture, PMKID and hidden-SSID recovery still need a USB adapter.
 
 ---
 
@@ -159,14 +186,15 @@ What was **removed** in 1.1.x: the known-PIN list, the WPS availability probe, t
 |---|---|
 | UI | Java + XML, 12 languages (English, French, Arabic, Spanish, Portuguese, Russian, Chinese, Turkish, German, Italian, Japanese, Indonesian) |
 | Engine | Python 3.11 (Chaquopy) + libusb 1.0.30 |
-| Native | `libwpa.so` / `libwpa_ce.so` (PBKDF2 / WPA core), per-chipset Python drivers |
+| Native | `libwpa.so` / `libwpa_ce.so` (PBKDF2 / WPA core), `libpixie_crack.so` (native pixiewps), per-chipset Python drivers |
+| Root (optional) | Phone Wi-Fi mode: `su` + Android's `wpa_supplicant` / `wpa_cli` and bundled `tcpdump` helpers for PixieDust (OneShot-style) |
 | ABIs | `arm64-v8a`, `armeabi-v7a` *(no x86, no emulator)* |
 | Signing | Release, v2 — cert SHA-256 `18fab90662b96344e4548c36bcc5eebbb7c714582af2b120b746cdbfcfabb17c` |
-| Updates | HTTPS request to `docs/update.json` on launch (silent offline) → `DownloadManager` + `apksigner` verification |
+| Updates | HTTPS request to `docs/update.json` on launch (silent offline) → in-app foreground download with progress bar and notification → SHA-256 + signing certificate verified → in-app installer |
 
 ## Build and verification status
 
-This source tree builds release **1.1.1** (`versionCode 19`).
+This source tree builds release **1.1.2** (`versionCode 20`).
 
 - ✅ Verify the produced APK with `apksigner` before installing
 - ✅ Check package/version with `aapt2 dump badging`
@@ -176,13 +204,15 @@ This source tree builds release **1.1.1** (`versionCode 19`).
 
 ## Safety and privacy
 
-- **PBC WPS makes one attempt only** — no automatic retries, online PIN guessing, known-PIN list, OneShot, WEP, root, or `wpa_supplicant`.
+- **USB OTG mode needs no root** — no `wpa_supplicant`, no second machine. Root is requested only if you choose the optional phone Wi-Fi mode.
+- **PBC WPS makes one attempt only** — no automatic retries, no online PIN guessing and no known-PIN list.
+- **PixieDust on the phone's own Wi-Fi (root, optional)** runs two WPS exchanges through the phone's supplicant (OneShot-style) to recover the WPS PIN offline and read the PSK. It runs only after you choose phone Wi-Fi mode and accept the consent dialog. No WEP.
 - **Reveal a hidden SSID** sends a bounded probe campaign, then stops and reports what it found.
 - **Evil twin** and **Rogue AP check** only read the previous scan; they never transmit.
 - Optional deauthentication during handshake capture is **bounded and targeted**, never a flood. Use only on authorized networks.
 - **PMKID harvest** forges one association and reads the response; it does not deauthenticate clients.
-- Captured handshakes, PINs and passwords live in app-private, on-device storage and history; clearing history removes them. Nothing is uploaded.
-- The only network calls are the optional update check and the wordlist downloads.
+- Captured handshakes, PINs and passwords live in app-private, on-device storage and history; clearing history removes them. **Nothing is uploaded automatically.** The only way a capture leaves the phone is the optional OnlineHashCrack upload you confirm yourself (it sends the chosen capture to onlinehashcrack.com for the email you entered); **Copy log** only copies masked diagnostics (PIN/PSK hidden) to the clipboard.
+- The only network calls are the update check and APK download (when you choose to update), the wordlist catalog and downloads, and the optional OnlineHashCrack upload.
 
 ---
 
@@ -192,7 +222,7 @@ This source tree builds release **1.1.1** (`versionCode 19`).
 
 Most Wi-Fi security tooling lives on a laptop — a Linux box, a patched monitor-mode driver, a compatible USB adapter, and tools like `aircrack-ng`, `reaver`, or `hashcat`. It works, but it's heavy: a second machine, a specific OS, and drivers that break on every kernel update.
 
-Phones are the opposite — always on hand, always charged, and capable (via USB On-The-Go) of hosting a USB Wi-Fi adapter. What was missing was the software layer to make that usable on **unrooted** Android. PixieCoreX fills that gap: one Java/Python Android app, no root, no `wpa_supplicant`, and captured data that never leaves the phone except for the optional update manifest and wordlist downloads.
+Phones are the opposite — always on hand, always charged, and capable (via USB On-The-Go) of hosting a USB Wi-Fi adapter. What was missing was the software layer to make that usable on **unrooted** Android. PixieCoreX fills that gap: one Java/Python Android app that works with no root over USB OTG (and can optionally drive the phone's own Wi-Fi on a rooted device); captured data stays on the phone unless you choose the optional OnlineHashCrack upload.
 
 ### WPS background, and what this app does
 
@@ -209,24 +239,25 @@ The famous weakness is the **random number generator** inside the router. The WP
 
 Atheros devices using `/dev/random` are generally **not** affected. Vendors re-skin reference code, so the same model number can ship with different chipsets, and a firmware revision can change the PRNG.
 
-> **PixieCoreX 1.1.1 does not perform the PIN attack.** It keeps the safer **PBC** method: you press the router's WPS button, the app runs one push-button session and reports the PSK — or an honest failure. The PIN list, availability probe and deauth watch are gone.
+> **PixieCoreX 1.1.2** keeps the safer **PBC** method on USB adapters: you press the router's WPS button, the app runs one push-button session and reports the PSK — or an honest failure. On a rooted phone, the optional phone Wi-Fi mode can also run **PixieDust** (OneShot-style): two WPS exchanges through the phone's supplicant, then offline PIN recovery with the bundled pixiewps engine.
 
 ### Android version support
 
 | Property | Value |
 |---|---|
-| `minSdk` | 24 — Android 7.0 (Nougat) |
-| `targetSdk` / `compileSdk` | 36 — Android 16 |
+| `minSdk` | 21 — Android 5.0 (Lollipop) |
+| `targetSdk` / `compileSdk` | 34 — Android 14 |
 | ABIs | `arm64-v8a`, `armeabi-v7a` |
 | Languages | 12 — English, French, Arabic (RTL), Spanish, Portuguese, Russian, Chinese (Simplified), Turkish, German, Italian, Japanese, Indonesian |
 | Theme | Light only |
-| Internet permission | Only for the optional update check and wordlist downloads |
+| Root | Optional — only for the phone Wi-Fi mode; USB OTG needs no root |
+| Internet permission | Only for the update check/download, wordlist downloads and the optional OnlineHashCrack upload |
 
-Runs on any Android 7.0–16 phone with USB OTG support (high-power adapters may need a powered hub).
+Runs on Android 5.0 and newer phones with USB OTG support (high-power adapters may need a powered hub); a rooted phone can optionally use its own Wi-Fi.
 
 ### Screenshots (1.0.8)
 
-These frames were captured on a real phone running **1.0.8**; the current build adds the Tools screen, the Wi-Fi audit and the offline cracker.
+These frames were captured on a real phone running **1.0.8**; the current build adds the Tools screen, the Wi-Fi audit, the offline cracker, OnlineHashCrack upload, phone Wi-Fi with root and in-app updates.
 
 | Scan screen | Network detail sheet | Capture screen | Success frame |
 |---|---|---|---|
@@ -257,7 +288,7 @@ If no client reconnects on its own, a **bounded, targeted** deauthentication bur
 
 #### 2 · PMKID harvest
 
-Instead of waiting for a client, the app forges one association with the AP and asks for the **PMKID** in the first EAPOL message. If the AP exposes it, the result is a `.hc22000` line that can be cracked with the same offline engine. Works on WPA2-PSK networks on 2.4 GHz; an AP that answers without a PMKID KDE is reported honestly, not as a success.
+Instead of waiting for a client, the app forges one association with the AP and asks for the **PMKID** in the first EAPOL message. If the AP exposes it, the result is a `.hc22000` line that can be cracked with the same offline engine. The harvest also writes a `.pcap` (AP beacon + raw M1 frame) next to the `.hc22000`, ready for OnlineHashCrack or the converter. Works on WPA2-PSK networks on 2.4 GHz; an AP that answers without a PMKID KDE is reported honestly, not as a success.
 
 #### 3 · PBC WPS audit
 
@@ -273,6 +304,24 @@ The app sends a bounded probe campaign to the hidden BSSID and compares the resp
 #### 5 · Evil twin check
 
 For the selected network, the app groups every AP in the last scan that advertises the same name. If one of them uses weaker security or a different manufacturer's OUI, the result is flagged. It is **read-only**: no frame is transmitted, no capture is started.
+
+#### 6 · OnlineHashCrack upload (optional)
+
+1. In **Settings → OnlineHashCrack**, type the email of your free OnlineHashCrack account (no password or API key is stored).
+2. After a captured handshake or PMKID, tap **Upload to OnlineHashCrack** — from the handshake/PMKID screen, the success sheet or history — and confirm the dialog.
+3. The capture (`.pcap`, `.cap` or `.pcapng`, up to 100 MB) is uploaded to onlinehashcrack.com for that account; the result card reports how many hashes were accepted, already submitted or rejected.
+4. The task and its status appear on your OnlineHashCrack dashboard and the notification goes to the account address.
+
+The upload is keyless and optional; only submit networks you own or are authorized to test.
+
+#### 7 · Phone Wi-Fi with root (optional)
+
+On a rooted phone, the first launch offers **Use the phone's own Wi-Fi (root)** or **USB OTG only** (with "Don't ask again"); the choice can be changed at any time in **Settings → Phone Wi-Fi (root)**.
+
+- **Scan** — Android's `wpa_supplicant` performs a managed scan (its results carry the WPS flag), so the list appears without an OTG adapter.
+- **PBC WPS** — one push-button exchange through the phone's supplicant.
+- **PixieDust attack** — OneShot-style: a private supplicant (`-dd -K`) and `tcpdump` capture M1–M3, the bundled pixiewps engine recovers the PIN offline, then a second exchange with the real PIN reads the Network Key. The framework supplicant is stopped for the exchange and restarted afterwards.
+- Capture, PMKID and hidden-SSID recovery still need a USB adapter; non-rooted phones are not affected and never see the root prompt.
 
 ### The architecture
 
@@ -307,9 +356,13 @@ Deliberately conservative dependencies: plain Android Views (no Compose), Java/X
 
 **The Java ↔ Python contract.** `Bridge.java` owns the engine thread and exchanges JSON with `pixie_android.bridge`: commands are request/response (open, scan, capture, attack, close); events (log lines, networks found, clients changed, step changed) flow back. The JSON contract lets both layers be debugged independently.
 
+**Optional root path.** When the phone Wi-Fi mode is enabled, the same engine runs through `su`: `wpa_supplicant` / `wpa_cli` for the managed scan and WPS, and a private supplicant + bundled `tcpdump` for PixieDust (OneShot-style). The USB OTG path is unchanged and never asks for root.
+
+**Native engines.** `libwpa.so` / `libwpa_ce.so` carry the PBKDF2 / WPA core; `libpixie_crack.so` is the unmodified pixiewps cracker exposed through a small ctypes entry point, used by PixieDust with the Python implementation as fallback.
+
 **libusb on Android, without root.** Android's USB device nodes aren't readable by ordinary apps — but an app can get a **file descriptor** once the user grants permission via the OTG dialog. The bridge hands libusb that descriptor instead of a device path; `libusb_fd.py` handles the handover and platform quirks (e.g. `libusb_get_configuration` failing with `Operation not permitted` on some chipset/phone combinations). Native libraries are extracted at install time (`useLegacyPackaging = true`) rather than read from inside the APK zip — one reason the APK is large.
 
-**Chipset drivers.** Each supported chipset has its own module under `wifit3/chips/`, mirroring the vendor's Linux bring-up sequence (probe → RF init → channel tune → monitor entry → RX decode → TX injection). A driver only counts as working when it behaves like the reference kernel driver — not merely when it compiles. Notable quirks: **RTL8187** (hard-MAC, 2.4 GHz only, stamps its own 802.11 sequence number); **AR9271 / RT5370 / RTL8812AU** (each with its own RF-init/channel-tune path and supported channels). 1.1.1 adds the **RTL8192EU** driver and the **RTL8192CU / RTL8188CU / RTL8188RU** family (experimental).
+**Chipset drivers.** Each supported chipset has its own module under `wifit3/chips/`, mirroring the vendor's Linux bring-up sequence (probe → RF init → channel tune → monitor entry → RX decode → TX injection). A driver only counts as working when it behaves like the reference kernel driver — not merely when it compiles. Notable quirks: **RTL8187** (hard-MAC, 2.4 GHz only, stamps its own 802.11 sequence number); **AR9271 / RT5370 / RTL8812AU** (each with its own RF-init/channel-tune path and supported channels). 1.1.1 adds the **RTL8192EU** driver and the **RTL8192CU / RTL8188CU / RTL8188RU** family (experimental). 1.1.2 hardens Android bring-up: the **MT7601U** driver retries timed-out control/MCU transfers with widening USB timeouts and accepts an interface already claimed by Android, and the **RTL8812AU** family tolerates the already-configured USB device (`set_configuration` returning `EBUSY` on newer Android kernels).
 
 **Radio-switch (rfkill) handling.** On RTL8187 adapters the rfkill GPIO is a *polling* signal; a single cold-probe read can misreport OFF on dongles with no physical switch. The driver samples the pin and cross-checks the known masks (`0x2`, `0x4`, and `0x1` on some clones) — and, like the kernel, never aborts bring-up on it: a reading of OFF only adds a warning with the raw GPIO values, because a genuine kill switch simply yields no frames while working clones may have a floating or inverted pin.
 
@@ -353,7 +406,7 @@ Only ARM is shipped — `arm64-v8a` and `armeabi-v7a`.
 - **Capture screen** — five-stage stepper, plain-language explanation per stage, one Start/Stop button.
 - **Success/failure** — path with Open/Copy on success; a red X and the reason on failure.
 - **Tools** — WPA Cracker, Capture converter, Hash manager, Test crack, Rogue AP check, Settings, project link.
-- **Settings** — handshake storage, scan duration, updates, language, adapter driver override, "show all networks".
+- **Settings** — handshake storage, scan duration, OnlineHashCrack account email, updates, language, adapter driver override, phone Wi-Fi (root) mode, Support card, "show all networks".
 - **History** — **Handshake** / **PixieDust** tabs with live counts; Clear removes only the visible tab.
 - 12 languages, the system typeface, light theme only. Telegram support button in the scan header and in About, a support (heart) button in the scan header and a Support card in Settings.
 
@@ -393,8 +446,8 @@ Recovered values appear in a success card with a single copy action. History kee
 
 1. On launch, with connectivity, the app fetches `docs/update.json` from GitHub (silent if offline).
 2. A newer version triggers a low-priority notification + dialog: **What's new / Later / Download**.
-3. **Download** fetches the APK via `DownloadManager`, then verifies SHA-256 + signing cert — a mismatch deletes the file and blocks install.
-4. A "ready to install" notification re-verifies and hands off to the system installer.
+3. **Download** fetches the APK inside the app (a foreground service with a progress bar and a progress notification — nothing is queued in the system Downloads app), then verifies SHA-256 + signing certificate — a mismatch deletes the file and blocks install.
+4. A "ready to install" notification opens the in-app installer, which re-verifies the file and hands off to the system package installer only when you tap Install.
 5. **Later** hides that release until a newer one appears; **What's new** shows pre-update, post-install (offline, from the bundled changelog), and from **About → Release notes**.
 
 The manifest is read only from the project's own GitHub page; the app only installs APKs signed with the same certificate. Every screen works fully offline.
@@ -419,12 +472,12 @@ Use `"parts": ["my-list.txt.gz.part01", "…"]` instead of `"file"` for a large 
 ## Honest limits
 
 - A model in the list is a **hint**, not a promise — chipset/firmware revisions vary, and the app never claims vulnerability before the attempt.
-- **No online PIN attack** — the known-PIN list and PIN guessing were removed in 1.1.x. PBC WPS is the only WPS recovery path.
+- **No online PIN attack** — the known-PIN list and online PIN guessing were removed in 1.1.x. On USB adapters, PBC WPS is the only WPS path. On a rooted phone, the optional phone Wi-Fi mode adds **PixieDust** (OneShot-style): two WPS exchanges through the phone's supplicant, then offline PIN recovery with the bundled pixiewps engine.
 - **No lockout bypass** — one PBC attempt, then it stops and reports.
 - **PMKID** needs a WPA2-PSK network on 2.4 GHz that actually exposes the PMKID.
 - **Mask cracking is capped** at 10,000,000 candidates; a phone is slower than a GPU rig.
 - **2.4 GHz only** on most cheap adapters — 5/6 GHz needs the adapters listed above; unsupported channels are refused, not faked.
-- **No root, no `wpa_supplicant`** — everything goes through the USB adapter and bundled driver stack.
+- **USB OTG needs no root** — the USB path goes through the adapter and the bundled driver stack. Root and the phone's own `wpa_supplicant` are used only when you opt into phone Wi-Fi mode on a rooted phone.
 - **No real-device test is claimed in this README** — build it, test it on your own phone/adapter/network.
 
 ## FAQ
@@ -436,17 +489,17 @@ Auditing your own network, or one you have written permission to test, is the in
 
 <details>
 <summary><strong>Why is the APK so large?</strong></summary>
-It bundles Python 3.11 (Chaquopy), libusb, the engine, firmware and native libraries extracted at install time.
+It bundles Python 3.11 (Chaquopy), libusb, the engine, firmware, the native pixiewps cracker and the root helpers (`tcpdump`), extracted at install time.
 </details>
 
 <details>
 <summary><strong>Does it need internet?</strong></summary>
-No — scan, capture, PMKID, the audit and the cracker are fully offline. Only the optional update check and the wordlist downloads touch the network.
+No — scan, capture, PMKID, the audit and the cracker are fully offline. Only the optional update check/download, the wordlist downloads and the optional OnlineHashCrack upload touch the network.
 </details>
 
 <details>
 <summary><strong>Does it send my passwords anywhere?</strong></summary>
-No. Handshakes, PINs and passphrases stay in the app's private storage and history, on-device.
+No. Handshakes, PINs and passphrases stay in the app's private storage and history, on-device. Nothing is uploaded automatically; the only upload is the optional OnlineHashCrack upload you confirm yourself, which sends the chosen capture file (not your PINs or passphrases) to onlinehashcrack.com for the account email you entered.
 </details>
 
 <details>
@@ -456,7 +509,7 @@ Yes. Open the `.hc22000` directly in the cracker, or import a `.pcap` / `.pcapng
 
 <details>
 <summary><strong>Why did the PIN attack disappear?</strong></summary>
-1.1.x keeps the single-attempt, privacy-respecting boundaries: no known-PIN list, no online PIN guessing, no deauth watch. The audit is now PBC WPS, hidden SSID and Evil twin.
+1.1.x keeps the single-attempt, privacy-respecting boundaries: no known-PIN list, no online PIN guessing, no deauth watch. On USB adapters the audit is PBC WPS, hidden SSID and Evil twin. On a rooted phone, the optional phone Wi-Fi mode adds PixieDust — two WPS exchanges through the phone's supplicant, then offline PIN recovery with the bundled pixiewps engine.
 </details>
 
 <details>
@@ -490,7 +543,7 @@ Full source, build instructions, release notes, and the signed APK:
 
 **https://github.com/mohadexter/PixieCoreX**
 
-GPL-2.0 — Java/XML for the interface, Python for the engine, libusb for the radio, no root anywhere in the stack.
+GPL-2.0 — Java/XML for the interface, Python for the engine, libusb for the radio. USB OTG needs no root; root is optional and used only for the phone Wi-Fi mode.
 
 ## License
 
