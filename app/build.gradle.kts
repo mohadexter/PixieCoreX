@@ -1,4 +1,4 @@
-import java.io.File
+﻿import java.io.File
 import java.util.Properties
 
 plugins {
@@ -27,14 +27,14 @@ val signKeyPassword = signingValue("keyPassword", "KEY_PASSWORD") ?: signStorePa
 
 android {
     namespace = "ma.pixiedust.app"
-    compileSdk = 36
+    compileSdk = 34
 
     defaultConfig {
         applicationId = "ma.pixiedust.app"
-        minSdk = 24
-        targetSdk = 36
-        versionCode = 19
-        versionName = "1.1.1"
+        minSdk = 21
+        targetSdk = 34
+        versionCode = 20
+        versionName = "1.1.2"
 
         // ARM phones only: 64-bit and 32-bit. No emulator ABIs, which keeps the APK smaller.
         ndk {

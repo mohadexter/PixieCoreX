@@ -1,7 +1,6 @@
 package ma.pixiedust.app.core;
 
 import com.chaquo.python.PyObject;
-import com.chaquo.python.Python;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -49,25 +48,26 @@ public final class Bridge {
 
     public boolean isAvailable() {
         try {
-            return Python.isStarted() && module() != null;
+            PythonRuntime.ensureStarted();
+            return module() != null;
         } catch (Throwable t) {
             return false;
         }
     }
 
     private PyObject module() {
-        return Python.getInstance().getModule(MODULE);
+        return PythonRuntime.get().getModule(MODULE);
     }
 
     private PyObject python() {
-        return Python.getInstance().getModule("builtins");
+        return PythonRuntime.get().getModule("builtins");
     }
 
     private PyObject callback(LogSink sink) {
         if (sink == null) {
             return null;
         }
-        return Python.getInstance()
+        return PythonRuntime.get()
                 .getModule("pixie_android.android_cb")
                 .callAttr("wrap", sink);
     }
@@ -246,6 +246,7 @@ public final class Bridge {
         out.pmkid = orEmpty(str(res.callAttr("get", "pmkid")));
         out.clientMac = orEmpty(str(res.callAttr("get", "client_mac")));
         out.path = orEmpty(str(res.callAttr("get", "path")));
+        out.pcapPath = orEmpty(str(res.callAttr("get", "pcap_path")));
         out.elapsedS = floatOr(res.callAttr("get", "elapsed_s"), 0f);
         out.attempts = intOr(res.callAttr("get", "attempts"), 0);
         out.notes = stringList(res.callAttr("get", "notes"));
@@ -358,11 +359,102 @@ public final class Bridge {
         return out;
     }
 
+    // ------------------------------------------------------------ root pixie
+
+    /**
+     * Imports the offline recovery stack while the capture script runs, so the
+     * PIN search does not pay the first-import cost after the exchange.
+     */
+    public void rootPrepare() {
+        try {
+            module().callAttr("root_prepare");
+        } catch (Throwable ignored) {
+            // The recovery call reports its own failure; warming up is optional.
+        }
+    }
+
+    /**
+     * Offline PIN recovery from a capture made with the phone's own radio under
+     * root: an Ethernet/802.11 pcap with M1-M3 plus the {@code -K} log line that
+     * carries the AuthKey. No adapter is involved.
+     */
+    public AutoOutcome rootRecover(String pcapPath, String logPath, String bssid, boolean deep) {
+        PyObject res = module().callAttr("root_recover", pcapPath, logPath, bssid, deep);
+        AutoOutcome out = new AutoOutcome();
+        out.flow = "root_native";
+        out.ok = bool(res.callAttr("get", "ok"));
+
+        String pin = str(res.callAttr("get", "pin"));
+        out.pinRecovered = pin != null && !pin.isEmpty();
+        out.statusCode = out.pinRecovered ? "pin_recovered" : "pin_failed";
+        out.error = str(res.callAttr("get", "error"));
+        out.detail = orEmpty(str(res.callAttr("get", "error")));
+
+        Capture capture = new Capture();
+        capture.pke = orEmpty(str(res.callAttr("get", "pke")));
+        capture.pkr = orEmpty(str(res.callAttr("get", "pkr")));
+        capture.nonce = orEmpty(str(res.callAttr("get", "e_nonce")));
+        capture.hash1 = orEmpty(str(res.callAttr("get", "e_hash1")));
+        capture.hash2 = orEmpty(str(res.callAttr("get", "e_hash2")));
+        capture.authKey = orEmpty(str(res.callAttr("get", "authkey")));
+        capture.enrolleeMac = orEmpty(str(res.callAttr("get", "enrollee_mac")));
+        out.capture = capture.pke.isEmpty() ? null : capture;
+
+        Crack crack = new Crack();
+        crack.ok = out.pinRecovered;
+        crack.pin = pin;
+        crack.mode = orEmpty(str(res.callAttr("get", "mode")));
+        crack.engine = "native";
+        crack.seconds = floatOr(res.callAttr("get", "seconds"), 0f);
+        crack.notes = stringList(res.callAttr("get", "notes"));
+        out.crack = crack;
+
+        out.verify = new Verify();
+        out.verify.pin = pin == null ? "" : pin;
+        String psk = orEmpty(str(res.callAttr("get", "psk")));
+        if (!psk.isEmpty()) {
+            out.verify.psk = psk;
+            out.verify.ok = true;
+            out.verify.pinOk = true;
+        }
+        return out;
+    }
+
+    /** The six WSC values the OneShot transcript prints as {@code [P]} lines. */
+    public static final class WpsFields {
+        public boolean ok;
+        public String pke = "";
+        public String pkr = "";
+        public String eNonce = "";
+        public String eHash1 = "";
+        public String eHash2 = "";
+        public String authKey = "";
+        public String error = "";
+    }
+
+    /**
+     * Complete handshake fields for the transcript. OneShot prints them from its
+     * own pipe; on Android logcat clips the 192-byte DH keys, so they come from
+     * the pcap instead and are printed before the offline search.
+     */
+    public WpsFields rootFields(String pcapPath, String logPath, String bssid) {
+        PyObject res = module().callAttr("root_fields", pcapPath, logPath, bssid);
+        WpsFields out = new WpsFields();
+        out.ok = bool(res.callAttr("get", "ok"));
+        out.pke = orEmpty(str(res.callAttr("get", "pke")));
+        out.pkr = orEmpty(str(res.callAttr("get", "pkr")));
+        out.eNonce = orEmpty(str(res.callAttr("get", "e_nonce")));
+        out.eHash1 = orEmpty(str(res.callAttr("get", "e_hash1")));
+        out.eHash2 = orEmpty(str(res.callAttr("get", "e_hash2")));
+        out.authKey = orEmpty(str(res.callAttr("get", "authkey")));
+        out.error = orEmpty(str(res.callAttr("get", "error")));
+        return out;
+    }
+
     // ------------------------------------------------------------------- verify
 
     public Verify verify(String bssid, String ssid, int channel, String pin,
-                         String channelSource, LogSink sink) {
-        PyObject res = module().callAttr("verify", bssid, ssid, channel, pin, channelSource, callback(sink));
+                         String channelSource, LogSink sink) {        PyObject res = module().callAttr("verify", bssid, ssid, channel, pin, channelSource, callback(sink));
         Verify verify = parseVerify(res, pin, ssid);
         String err = str(res.callAttr("get", "error"));
         if (err != null && !verify.attempted) {

@@ -74,6 +74,16 @@
             android:src="@drawable/ic_telegram" />
 
         <ImageButton
+            android:id="@+id/btnDonate"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_donate"
+            android:padding="11dp"
+            android:src="@drawable/ic_support"
+            app:tint="@color/indigo" />
+
+        <ImageButton
             android:id="@+id/btnHistory"
             android:layout_width="46dp"
             android:layout_height="46dp"
@@ -125,6 +135,100 @@
             android:layout_height="wrap_content"
             android:textAppearance="@style/TextAppearance.PixieDust.Caption" />
     </LinearLayout>
+
+    <!-- In-app update progress: downloading, ready to install or failed. -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/updateCard"
+        style="@style/Widget.PixieDust.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/screen_pad"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="@dimen/screen_pad"
+        android:visibility="gone"
+        app:cardBackgroundColor="@color/indigo_soft"
+        app:contentPadding="14dp"
+        app:strokeColor="@color/indigo_soft">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_download"
+                    app:tint="@color/indigo" />
+
+                <TextView
+                    android:id="@+id/updateCardTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:textAppearance="@style/TextAppearance.PixieDust.Title"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/updateCardStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textAlignment="viewStart"
+                android:textAppearance="@style/TextAppearance.PixieDust.Body"
+                android:textSize="13sp" />
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/updateCardProgress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:indeterminate="false"
+                android:max="100"
+                app:indicatorColor="@color/indigo"
+                app:trackColor="@color/surface"
+                app:trackCornerRadius="4dp"
+                app:trackThickness="5dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="end"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnUpdateDismiss"
+                    style="@style/Widget.PixieDust.Button.Outlined"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="0dp"
+                    android:paddingTop="9dp"
+                    android:paddingBottom="9dp"
+                    android:text="@string/update_later" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnUpdateAction"
+                    style="@style/Widget.PixieDust.Button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:minHeight="0dp"
+                    android:paddingTop="9dp"
+                    android:paddingBottom="9dp"
+                    android:text="@string/generic_cancel" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
 
     <!-- List / empty / progress -->
     <FrameLayout
@@ -233,14 +337,34 @@
                 android:textSize="11sp"
                 android:visibility="gone" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnRetry"
-                style="@style/Widget.PixieDust.Button.Outlined"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="end"
                 android:layout_marginTop="6dp"
-                android:text="@string/btn_retry" />
+                android:gravity="end"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCopyLog"
+                    style="@style/Widget.PixieDust.Button.Outlined"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="0dp"
+                    android:paddingTop="9dp"
+                    android:paddingBottom="9dp"
+                    android:text="@string/err_copy_log" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRetry"
+                    style="@style/Widget.PixieDust.Button.Outlined"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:minHeight="0dp"
+                    android:paddingTop="9dp"
+                    android:paddingBottom="9dp"
+                    android:text="@string/btn_retry" />
+            </LinearLayout>
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 

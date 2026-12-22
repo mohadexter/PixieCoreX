@@ -1,5 +1,6 @@
 package ma.pixiedust.app.ui;
 
+import androidx.core.content.ContextCompat;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.text.SpannableString;
@@ -178,7 +179,7 @@ public class ApAdapter extends RecyclerView.Adapter<ApAdapter.VH> {
         // A model from the offline known list: the network name goes green and a
         // small "Pixie" pill sits next to WPS, so the target stands out in a scan.
         boolean pixieModel = KnownModels.matches(context, model);
-        b.ssidText.setTextColor(context.getColor(pixieModel ? R.color.green : R.color.ink));
+        b.ssidText.setTextColor(ContextCompat.getColor(context, pixieModel ? R.color.green : R.color.ink));
         b.pixiePill.setVisibility(pixieModel && ap.wps ? View.VISIBLE : View.GONE);
 
         b.wpsPill.setVisibility(ap.wps ? android.view.View.VISIBLE : android.view.View.GONE);

@@ -1,5 +1,6 @@
 package ma.pixiedust.app.ui;
 
+import androidx.core.content.ContextCompat;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
@@ -11,7 +12,6 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.chaquo.python.PyObject;
-import com.chaquo.python.Python;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -24,6 +24,7 @@ import java.util.concurrent.Executors;
 
 import ma.pixiedust.app.PixieApp;
 import ma.pixiedust.app.R;
+import ma.pixiedust.app.core.PythonRuntime;
 import ma.pixiedust.app.databinding.ActivityHashToolBinding;
 
 /**
@@ -187,7 +188,7 @@ public class HashToolActivity extends AppCompatActivity {
                     }
                     joined.append(file.getAbsolutePath());
                 }
-                PyObject res = Python.getInstance()
+                PyObject res = PythonRuntime.get()
                         .getModule("pixie_android.hashtool")
                         .callAttr("merge", joined.toString());
                 out.ok = bool(res.callAttr("get", "ok"));
@@ -310,7 +311,7 @@ public class HashToolActivity extends AppCompatActivity {
         }
         view.setText(ssid + "  " + row.bssid + "\n" + detail);
         view.setTextSize(13f);
-        view.setTextColor(getColor(R.color.ink));
+        view.setTextColor(ContextCompat.getColor(this, R.color.ink));
         return view;
     }
 

@@ -30,14 +30,23 @@ public final class Prefs {
     private static final String K_PID = "override_pid";
     private static final String K_LANGUAGE = "language";
     private static final String K_TELEGRAM_PROMPT = "telegram_prompt_at";
+    /** The one-time Support link after a successful result was already offered. */
+    private static final String K_SUPPORT_PROMPT_SEEN = "support_prompt_seen";
     private static final String K_MIGRATED_V3 = "migrated_v3";
     private static final String K_HANDSHAKE_FOLDER = "handshake_folder";
     private static final String K_HANDSHAKE_TREE = "handshake_tree";
     private static final String K_AP_META = "ap_meta";
     private static final String K_MIGRATED_V5 = "migrated_v5";
+    /** Address of the user's own free OnlineHashCrack account; empty = not set. */
+    private static final String K_OHC_EMAIL = "ohc_email";
+    /** How the phone's own Wi-Fi (root) is used: ask, root, or OTG only. */
+    private static final String K_ROOT_MODE = "root_mode";
+    public static final String ROOT_MODE_ASK = "ask";
+    public static final String ROOT_MODE_ROOT = "root";
+    public static final String ROOT_MODE_OTG = "otg";
 
-    /** Default public folder: Download/Hanshake. */
-    public static final String DEFAULT_HANDSHAKE_FOLDER = "Hanshake";
+    /** Default public folder: Download/Handshake. */
+    public static final String DEFAULT_HANDSHAKE_FOLDER = "Handshake";
 
     private final SharedPreferences sp;
     private JSONObject metaCache;
@@ -65,10 +74,9 @@ public final class Prefs {
     }
 
     /**
-     * 1.0.5 ships English and French only and stores handshakes in Download/Hanshake.
-     * The old folder choice becomes the new default exactly once; the language
-     * choice is left alone now that Arabic, Spanish, Portuguese, Russian,
-     * Chinese and Turkish are bundled too.
+     * 1.0.5 shipped English and French only and stored handshakes in
+     * Download/Hanshake. New installs use Download/Handshake; a folder the user
+     * already chose is left untouched so saved captures keep their place.
      */
     private void migrateV5() {
         if (sp.getBoolean(K_MIGRATED_V5, false)) {
@@ -165,9 +173,18 @@ public final class Prefs {
         sp.edit().putLong(K_TELEGRAM_PROMPT, millis).apply();
     }
 
+    /** One-time, non-blocking Support link in the success sheet. */
+    public boolean supportPromptSeen() {
+        return sp.getBoolean(K_SUPPORT_PROMPT_SEEN, false);
+    }
+
+    public void setSupportPromptSeen(boolean seen) {
+        sp.edit().putBoolean(K_SUPPORT_PROMPT_SEEN, seen).apply();
+    }
+
     // ------------------------------------------------------- handshake storage
 
-    /** Folder name under Download, e.g. {@code Hanshake}. */
+    /** Folder name under Download, e.g. {@code Handshake}. */
     public String handshakeFolderName() {
         String name = sp.getString(K_HANDSHAKE_FOLDER, DEFAULT_HANDSHAKE_FOLDER);
         name = name == null ? "" : name.trim();
@@ -197,6 +214,41 @@ public final class Prefs {
         } else {
             sp.edit().putString(K_HANDSHAKE_TREE, uri).apply();
         }
+    }
+
+    // ------------------------------------------------------ OnlineHashCrack
+
+    /** The address of the user's own OHC account; empty when not set up. */
+    public String ohcEmail() {
+        String email = sp.getString(K_OHC_EMAIL, "");
+        return email == null ? "" : email;
+    }
+
+    public void setOhcEmail(String email) {
+        if (email == null || email.trim().isEmpty()) {
+            sp.edit().remove(K_OHC_EMAIL).apply();
+        } else {
+            sp.edit().putString(K_OHC_EMAIL, email.trim()).apply();
+        }
+    }
+
+    // ------------------------------------------------------ phone Wi-Fi / root
+
+    /**
+     * "ask" (default): on a rooted phone, ask at entry whether to use the
+     * phone's own Wi-Fi or USB OTG only. "root": always use root automatically.
+     * "otg": never use root, adapter only.
+     */
+    public String rootMode() {
+        String mode = sp.getString(K_ROOT_MODE, ROOT_MODE_ASK);
+        return ROOT_MODE_ROOT.equals(mode) || ROOT_MODE_OTG.equals(mode)
+                ? mode : ROOT_MODE_ASK;
+    }
+
+    public void setRootMode(String mode) {
+        sp.edit().putString(K_ROOT_MODE,
+                ROOT_MODE_ROOT.equals(mode) || ROOT_MODE_OTG.equals(mode)
+                        ? mode : ROOT_MODE_ASK).apply();
     }
 
     // ------------------------------------------------------- vendor/model cache
@@ -340,7 +392,10 @@ public final class Prefs {
     private static final String K_UPDATE_SEEN = "update_seen_version";
     private static final String K_UPDATE_PENDING_SHA = "update_pending_sha";
     private static final String K_UPDATE_PENDING_PATH = "update_pending_path";
-    private static final String K_UPDATE_PENDING_ID = "update_pending_id";
+    private static final String K_UPDATE_PENDING_CODE = "update_pending_code";
+    private static final String K_UPDATE_PENDING_NAME = "update_pending_name";
+    /** Left over from the DownloadManager era; cleared when the pending update is replaced. */
+    private static final String K_UPDATE_PENDING_ID_OLD = "update_pending_id";
 
     /** Last release the user answered "Later" to; we stay quiet until a newer one. */
     public int dismissedUpdate() {
@@ -349,6 +404,10 @@ public final class Prefs {
 
     public void dismissUpdate(int versionCode) {
         sp.edit().putInt(K_UPDATE_DISMISSED, versionCode).apply();
+    }
+
+    public void clearDismissedUpdate() {
+        sp.edit().remove(K_UPDATE_DISMISSED).apply();
     }
 
     public long updateCheckedAt() {
@@ -401,16 +460,14 @@ public final class Prefs {
         sp.edit().remove(K_UPDATE_PENDING_NOTES).apply();
     }
 
-    public void setPendingUpdate(String sha256, String path, long downloadId) {
+    public void setPendingUpdate(String sha256, String path, int versionCode, String versionName) {
         sp.edit()
                 .putString(K_UPDATE_PENDING_SHA, sha256 == null ? "" : sha256)
                 .putString(K_UPDATE_PENDING_PATH, path == null ? "" : path)
-                .putLong(K_UPDATE_PENDING_ID, downloadId)
+                .putInt(K_UPDATE_PENDING_CODE, versionCode)
+                .putString(K_UPDATE_PENDING_NAME, versionName == null ? "" : versionName)
+                .remove(K_UPDATE_PENDING_ID_OLD)
                 .apply();
-    }
-
-    public long pendingUpdateId() {
-        return sp.getLong(K_UPDATE_PENDING_ID, -1L);
     }
 
     public String pendingUpdateSha() {
@@ -421,11 +478,21 @@ public final class Prefs {
         return sp.getString(K_UPDATE_PENDING_PATH, "");
     }
 
+    public int pendingUpdateVersionCode() {
+        return sp.getInt(K_UPDATE_PENDING_CODE, 0);
+    }
+
+    public String pendingUpdateVersionName() {
+        return sp.getString(K_UPDATE_PENDING_NAME, "");
+    }
+
     public void clearPendingUpdate() {
         sp.edit()
                 .remove(K_UPDATE_PENDING_SHA)
                 .remove(K_UPDATE_PENDING_PATH)
-                .remove(K_UPDATE_PENDING_ID)
+                .remove(K_UPDATE_PENDING_CODE)
+                .remove(K_UPDATE_PENDING_NAME)
+                .remove(K_UPDATE_PENDING_ID_OLD)
                 .apply();
     }
 

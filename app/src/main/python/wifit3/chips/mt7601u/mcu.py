@@ -16,6 +16,7 @@ from __future__ import annotations
 import logging
 import time
 
+from . import host as host_profile
 from .constants import (
     ATOMIC_TSSI_SETTING,
     CMD_BURST_WRITE,
@@ -122,7 +123,7 @@ class MT7601UMcu:
 
         msg = wrap_mcu_msg(payload, seq, cmd)
         try:
-            self.tp.bulk_out(msg, MCU_MSG_TIMEOUT_MS)
+            self.tp.bulk_out(msg)
         except DeviceGone as e:
             raise DeviceGone(str(e)) from e
 
@@ -130,9 +131,15 @@ class MT7601UMcu:
             self.wait_resp(seq)
 
     def wait_resp(self, seq: int) -> None:
-        """mt7601u_mcu_wait_resp: read until CMD_DONE with our seq comes back."""
-        for _attempt in range(MCU_RESP_RETRIES):
-            data = self.tp.bulk_in_resp(MCU_RESP_URB_SIZE, MCU_RESP_TIMEOUT_MS)
+        """mt7601u_mcu_wait_resp: read until CMD_DONE with our seq comes back.
+
+        The attempt count and window come from the host profile: the kernel's
+        5 x 300 ms is measured on a native xHCI host, and MediaTek's Android USB
+        stack can miss that window repeatedly under load.
+        """
+        retries = host_profile.mcu_resp_retries()
+        for _attempt in range(retries):
+            data = self.tp.bulk_in_resp(MCU_RESP_URB_SIZE)
             if len(data) < 4:
                 logger.warning("Warning: MCU response short (%d bytes)", len(data))
                 continue
@@ -242,7 +249,7 @@ class MT7601UMcu:
 
     def _poll_mcu_com_reg1(self) -> bool:
         """mt76_poll_msec(dev, MT_MCU_COM_REG1, BIT(31), BIT(31), 500) (mcu.c:349)."""
-        timeout = FW_POLL_TIMEOUT_MS // 10
+        timeout = host_profile.fw_poll_timeout_ms() // 10
         while True:
             if self.tp.rr(MT_MCU_COM_REG1) & FW_CHUNK_POLL_BIT:
                 return True
@@ -271,7 +278,7 @@ class MT7601UMcu:
         # The IVB is handed over in one OUT transfer with the device-mode request.
         self.tp.vendor_request(0x01, 0x00, 0x12, 0, ivb, len(ivb))
 
-        for _ in range(FW_RUNNING_POLL_TRIES):
+        for _ in range(host_profile.fw_running_poll_tries()):
             if self.firmware_running():
                 logger.info("Firmware running!")
                 return

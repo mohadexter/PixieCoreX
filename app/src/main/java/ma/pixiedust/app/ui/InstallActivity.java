@@ -27,9 +27,9 @@ import ma.pixiedust.app.core.UpdateReceiver;
 import ma.pixiedust.app.databinding.ActivityInstallBinding;
 
 /**
- * Last step of the optional update: the APK already passed the download
- * receiver's checks, and it is verified again here before the system installer
- * opens. Never installs silently.
+ * Last step of the optional update: the APK already passed the updater's
+ * checks in {@code UpdateService}, and it is verified again here before the
+ * system installer opens. Never installs silently.
  */
 public class InstallActivity extends AppCompatActivity {
 

@@ -5,11 +5,12 @@
     <external-path
         name="downloads"
         path="Download/" />
-    <!-- The optional update is downloaded into the app's own folder, not shared
-         storage, so no storage permission is needed. -->
-    <external-files-path
+    <!-- The optional update is downloaded into the app's own private files
+         folder, not shared storage or the system Downloads app, so no storage
+         permission is needed. -->
+    <files-path
         name="updates"
-        path="Download/" />
+        path="updates/" />
     <!-- Staged captures, used only when publishing failed. -->
     <cache-path
         name="staging"

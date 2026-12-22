@@ -1,14 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
 
     <string name="app_name">PixieCoreX</string>
 
-    <!-- ================= Scan ================= -->
+    
     <string name="scan_title">Scan network</string>
     <string name="scan_adapter_none">No adapter connected</string>
     <string name="scan_adapter_unsupported">Unsupported adapter: %1$s</string>
     <string name="scan_adapter_unsupported_short">Unsupported adapter attached</string>
     <string name="scan_adapter_named">Adapter: %1$s</string>
+    <string name="scan_root_ready">Root: internal Wi-Fi monitor ready</string>
+    <string name="scan_root_wps">Root: phone Wi-Fi ready for scan and WPS</string>
+    <string name="scan_root_no_monitor">Root granted on the phone\'s own Wi-Fi</string>
+    <string name="root_dialog_title">Root and the phone\'s Wi-Fi</string>
+    <string name="root_probe_pending">Not checked yet.</string>
+    <string name="root_dialog_recheck">Check again</string>
     <string name="scan_count_zero">Nothing found yet</string>
     <string name="scan_count_many">%1$d networks</string>
     <string name="scan_last_scan">%1$d APs · %2$d beacons · %3$s</string>
@@ -17,7 +23,9 @@
     <string name="scan_next_in">next in %1$d s</string>
     <string name="scan_waiting">Opening the USB adapter…</string>
     <string name="scan_empty_title">Nothing yet</string>
-    <string name="scan_empty_body">Plug a supported USB Wi-Fi adapter into the phone with an OTG cable, then tap Scan.</string>
+    <string name="scan_empty_body">Plug a supported USB Wi-Fi adapter with an OTG cable, then tap Scan.</string>
+    <string name="scan_empty_body_plain">Plug a supported USB Wi-Fi adapter with an OTG cable, then tap Scan.</string>
+    <string name="scan_empty_body_root">Plug a supported USB Wi-Fi adapter with an OTG cable, or tap Scan to use the phone\'s own Wi-Fi with root.</string>
     <string name="scan_hidden">(hidden)</string>
     <string name="scan_ch">ch %1$d</string>
     <string name="scan_dbm">%1$d dBm</string>
@@ -35,7 +43,7 @@
     <string name="cd_logo">PixieCoreX</string>
     <string name="cd_signal">Signal strength</string>
 
-    <!-- ================= Errors ================= -->
+    
     <string name="err_title">Something went wrong</string>
     <string name="err_details_show">Technical details</string>
     <string name="result_failed_title">The attack failed</string>
@@ -47,7 +55,7 @@
     <string name="err_driver_mismatch">The forced driver doesn\'t match the adapter. Reset the override.</string>
     <string name="err_wrong_interface">Wrong USB interface. Unplug the adapter, then plug it back in.</string>
     <string name="err_firmware">Firmware missing or corrupted for this chipset.</string>
-    <string name="err_zerocd">The adapter is in CD-ROM mode. Eject it, then replug.</string>
+    <string name="err_zerocd">The adapter is still in CD-ROM mode. Unplug it, wait 5 seconds, then plug it back in.</string>
     <string name="err_libusb">The USB layer failed. Replug the adapter.</string>
     <string name="err_interface_claim">Could not claim the USB interface. Replug the adapter.</string>
     <string name="err_driver_init">The driver could not start on this adapter.</string>
@@ -61,14 +69,21 @@
     <string name="err_no_m1">The router didn\'t start a new WPS session. Wait about a minute, then try again.</string>
     <string name="err_offline_crack">Pixie Dust couldn\'t recover this PIN. The first half is in the details.</string>
     <string name="err_engine">The PixieCoreX engine hit an internal error.</string>
+    <string name="err_engine_start">The built-in Python engine could not start.</string>
     <string name="err_verify_rejected">The access point rejected the PIN.</string>
     <string name="err_pin_ok_no_credential">The PIN is valid but the AP returned no password.</string>
     <string name="err_m7_decrypt">Could not decrypt the final message that carries the password.</string>
     <string name="err_verify_timeout">The verification WPS transaction timed out.</string>
     <string name="err_usb_detached">The adapter was disconnected.</string>
+    <string name="err_root_unavailable">Root is needed for the phone\'s own Wi-Fi. Grant root access to PixieDust in your root manager, then scan again.</string>
+    <string name="err_supplicant_failed">The phone\'s wpa_supplicant did not start for the attack. Close other Wi-Fi apps and try once more.</string>
+    <string name="err_root_no_wps">This phone\'s wpa_supplicant was built without WPS support, so the internal radio cannot run PixieDust. A USB adapter in monitor mode still works.</string>
+    <string name="details_root_note">This network comes from the phone\'s own Wi-Fi through root. Scan, WPS Push-Button and PixieDust run here.</string>
+    <string name="details_root_no_monitor">This row comes from the phone\'s own Wi-Fi; PixieDust runs here.</string>
+    <string name="details_consent_body_root">PixieDust attack runs two WPS exchanges on %1$s through the phone\'s Wi-Fi under root: the first captures the handshake, the second confirms the PIN and reads the password. Continue only if you own this network or have written permission to test it.</string>
     <string name="err_internal">Unexpected error. See the details.</string>
 
-    <!-- ================= Details ================= -->
+    
     <string name="details_title">Network</string>
     <string name="details_bssid">BSSID</string>
     <string name="details_channel">Channel</string>
@@ -78,30 +93,30 @@
     <string name="details_security">Security</string>
     <string name="details_vendor">Vendor</string>
     <string name="details_wps_on">WPS %1$s</string>
-    <string name="details_section_plan">What the single attempt does</string>
-    <string name="details_step1">1. Opens the adapter and captures the WPS handshake (M1–M3).</string>
+    <string name="details_section_plan">What happens</string>
+    <string name="details_step1">1. Captures the WPS handshake (M1–M3).</string>
     <string name="details_step2">2. Recovers the PIN offline with Pixie Dust.</string>
-    <string name="details_step3">3. Sends exactly one WPS transaction to validate the PIN and read the PSK.</string>
-    <string name="details_step4">4. No retries, no lockout bypass: one attempt per run.</string>
+    <string name="details_step3">3. Confirms the PIN and reads the PSK.</string>
+    <string name="details_step4">4. Releases the radio when it finishes.</string>
     <string name="details_locked_title">WPS lockout reported</string>
-    <string name="details_locked_body">This AP answered with a lockout flag. A single attempt may be refused, or consume a remaining slot.</string>
+    <string name="details_locked_body">This AP answered with a lockout flag, so it may refuse the request.</string>
     <string name="details_options">This run</string>
     <string name="details_deep">Deep offline search</string>
     <string name="details_deep_hint">Extra PRNG models: slower, better coverage.</string>
     <string name="details_verify">Fetch the PSK now</string>
-    <string name="details_verify_hint">One WPS transaction right after the PIN is found.</string>
-    <string name="details_start">Start the single attempt</string>
+    <string name="details_verify_hint">Confirm the PIN and fetch the PSK.</string>
+    <string name="details_start">Start</string>
     <string name="details_blocked_title">Can\'t target this network</string>
     <string name="details_blocked_no_wps">This network doesn\'t advertise WPS.</string>
     <string name="details_blocked_hidden">Hidden networks need a manual name and channel.</string>
-    <string name="details_blocked_channel">Only 2.4 GHz channels 1–14 can be used.</string>
-    <string name="details_consent_title">One attempt, your network</string>
-    <string name="details_consent_body">This runs one WPS attempt with the recovered PIN on %1$s. It can consume one slot of the router\'s WPS lockout budget. Continue only if you own this network or have written permission to test it.</string>
-    <string name="details_consent_locked">The AP already reports WPS lockout: the attempt may fail immediately.</string>
-    <string name="details_consent_start">Run one attempt</string>
-    <string name="details_footnote">The PIN and password are kept on this device in your private history, and are never sent over the internet or written to logs.</string>
+    <string name="details_blocked_channel">Only 2.4 GHz channels 1-14 can be used.</string>
+    <string name="details_consent_title">Before you start</string>
+    <string name="details_consent_body">This confirms the recovered PIN on %1$s and reads the password. Continue only if you own this network or have written permission to test it.</string>
+    <string name="details_consent_locked">The AP already reports WPS lockout, so this may fail immediately.</string>
+    <string name="details_consent_start">Start</string>
+    <string name="details_footnote">The PIN and password are kept on this device in your private history, and are never sent over the internet.</string>
 
-    <!-- ================= Attack ================= -->
+    
     <string name="attack_title">Attempt</string>
     <string name="attack_running_title">Working on %1$s</string>
     <string name="attack_step_usb">Adapter</string>
@@ -114,10 +129,10 @@
     <string name="attack_log_title">Live log</string>
     <string name="attack_cancel">Stop</string>
     <string name="attack_cancel_confirm">Stop the attempt?</string>
-    <string name="attack_cancel_body">The adapter is closed immediately and nothing is retried.</string>
-    <string name="attack_keep_open">Keep this screen open and the adapter plugged in.</string>
+    <string name="attack_cancel_body">The radio is released immediately and nothing is retried.</string>
+    <string name="attack_keep_open">Keep this screen open while it runs.</string>
 
-    <!-- ================= Result ================= -->
+    
     <string name="result_title">Result</string>
     <string name="result_pin_label">WPS PIN</string>
     <string name="result_psk_label">Wi-Fi password</string>
@@ -131,7 +146,7 @@
     <string name="result_status_pin_only">PIN recovered · PSK missing</string>
     <string name="result_status_failed">Attempt stopped</string>
 
-    <!-- ================= Settings ================= -->
+    
     <string name="settings_title">Settings</string>
     <string name="settings_scan_section">Scanning</string>
     <string name="settings_scan_timeout">Scan duration</string>
@@ -150,12 +165,25 @@
     <string name="settings_verify_body">One extra WPS transaction when a PIN is found.</string>
     <string name="settings_language_section">Language</string>
     <string name="settings_language_system">Follow the system</string>
-    <string name="settings_language_note">English, French, Arabic, Spanish, Portuguese, Russian, Chinese, Turkish, German, Italian, Japanese and Indonesian are bundled. Android 13+ also lets you pick the language per app.</string>
+    <string name="settings_language_note">English, French, Arabic, Spanish, Portuguese, Russian, Chinese, German, Italian, Japanese and Indonesian are bundled. Android 13+ also lets you pick the language per app.</string>
     <string name="settings_language_change">Change</string>
     <string name="settings_driver_section">Adapter &amp; driver</string>
     <string name="settings_chipset">Chipset override</string>
     <string name="settings_chipset_auto">Automatic detection</string>
     <string name="settings_reset">Reset overrides</string>
+    <string name="settings_root_section">Phone Wi-Fi (root)</string>
+    <string name="settings_root_note">On a rooted phone, PixieDust can scan the phone\'s own Wi-Fi without an OTG adapter. You can change this choice at any time.</string>
+    <string name="settings_root_change">Change</string>
+    <string name="settings_root_mode_ask">Ask every time</string>
+    <string name="settings_root_mode_root">Always use root</string>
+    <string name="settings_root_mode_otg">USB OTG only</string>
+    <string name="root_mode_title">Use the phone\'s Wi-Fi?</string>
+    <string name="root_mode_body">This phone has root. PixieDust can scan the phone\'s own Wi-Fi without an OTG adapter (it will ask for root access and turn Wi-Fi on if it is off), or use USB OTG only. You can change this later in Settings → Phone Wi-Fi (root).</string>
+    <string name="root_mode_root">Use the phone\'s own Wi-Fi (root)</string>
+    <string name="root_mode_otg">USB OTG only</string>
+    <string name="root_mode_remember">Don\'t ask again</string>
+    <string name="root_mode_apply">Continue</string>
+    <string name="root_mode_later">Not now</string>
     <string name="settings_open_drivers">Open adapter diagnostics</string>
     <string name="settings_about_row">About PixieCoreX</string>
     <string name="lang_en">English</string>
@@ -167,11 +195,11 @@
     <string name="lang_zh">中文</string>
     <string name="lang_tr">Türkçe</string>
 
-    <!-- Handshake storage -->
+    
     <string name="settings_storage_section">Handshake storage</string>
     <string name="settings_storage_body">Captured pcap files are written here, outside Android/data, so any file manager can open them.</string>
     <string name="settings_folder_change">Change folder</string>
-    <string name="settings_folder_default">Download/Hanshake (default)</string>
+    <string name="settings_folder_default">Download/Handshake (default)</string>
     <string name="settings_folder_pick">Choose another folder…</string>
     <string name="settings_folder_custom">Custom folder name…</string>
     <string name="settings_folder_name_title">Folder name</string>
@@ -183,7 +211,7 @@
     <string name="settings_updates_body">Checks GitHub on launch when online. Nothing is downloaded or installed without your choice.</string>
     <string name="settings_check_updates">Check for updates</string>
 
-    <!-- ================= Drivers ================= -->
+    
     <string name="drivers_title">Adapter</string>
     <string name="drivers_connected_title">Connected adapter</string>
     <string name="drivers_none_title">No adapter found</string>
@@ -198,7 +226,7 @@
     <string name="drivers_list_hint">Chipset names and bands come from the bundled driver registry.</string>
     <string name="drivers_vidpid">0x%1$s</string>
 
-    <!-- ================= Disclaimer ================= -->
+    
     <string name="disclaimer_title">Before you start</string>
     <string name="disclaimer_kicker">Read to the end, then tick the box - the app won\'t ask again</string>
     <string name="disclaimer_body">PixieCoreX is a Wi-Fi security audit tool for the WPS Pixie Dust technique, with an offline WPA dictionary cracker. These terms are the whole agreement between you and the app. Read them to the end, tick the box, then continue.
@@ -206,9 +234,9 @@
 1. WHAT THE APP DOES
 • Opens a supported USB adapter in monitor mode and captures the WPS handshake (M1-M3) of one access point.
 • Recovers the default WPS PIN offline with the Pixie Dust attack, without sending extra frames.
-• Sends exactly one WPS transaction (M4-M7) to validate that PIN and read the network password.
+• Sends a WPS exchange (M4-M7) to validate that PIN and read the network password.
 • Can also capture a WPA handshake, harvest a PMKID, and try a .hc22000 file against a wordlist entirely on this phone.
-• Needs a supported USB Wi-Fi adapter for radio work. No root, no wpa_supplicant, no online PIN brute force.
+• USB radio work needs a supported adapter; PixieDust attack runs on the phone\'s own Wi-Fi with root. No online PIN brute force.
 
 2. PERMITTED USE
 • Only on a network you own, or on a network whose owner gave you written permission to test.
@@ -217,7 +245,7 @@
 • You confirm that you are at least 18 years old and legally allowed to use this software where you live.
 
 3. WHAT THE APP NEVER DOES
-• It never retries a failed PIN: one attempt per run, by design.
+• It never retries a failed PIN.
 • It never bypasses, resets or attacks the WPS lockout counter.
 • It never floods a network, never deauthenticates in a loop, never runs an online PIN brute force.
 • It has no account and never uploads your networks, handshakes, PINs, passwords or statistics.
@@ -228,7 +256,7 @@
 • The update check is optional; every tool keeps working offline.
 
 5. RISKS YOU ACCEPT
-• A wrong PIN can consume a slot of the router\'s lockout budget. Some routers stay locked until they are rebooted.
+• A wrong PIN can lock WPS on the router for a while. Some routers stay locked until they are rebooted.
 • A capture or an attempt can briefly interrupt connected clients, and some routers log the attempt or notify their owner.
 • The phone, the adapter, the radio, the battery and your data plan are your responsibility.
 • The software is provided "as is", without warranty of any kind. The author is not liable for damage, data loss, legal consequences or any service interruption caused by its use.
@@ -259,19 +287,19 @@
     <string name="disclaimer_decline">Quit</string>
     <string name="disclaimer_scroll_hint">Scroll to the end, then tick the box</string>
 
-    <!-- ================= About ================= -->
+    
     <string name="about_title">About</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_body">A small, single-purpose bench for recovering a WPS PIN with Pixie Dust and validating it once against the access point.</string>
     <string name="about_line_no_internet">No account, no tracking - the network is only used for the optional update check</string>
-    <string name="about_line_no_root">No root, no wpa_supplicant</string>
-    <string name="about_line_one_attempt">Exactly one PIN attempt per run</string>
-    <string name="about_line_logs">PIN and PSK stay in the app\'s private history, never in the logs</string>
+    <string name="about_line_no_root">Root only for PixieDust attack on the phone\'s own Wi-Fi</string>
+    <string name="about_line_one_attempt">The PIN search runs offline on the device</string>
+    <string name="about_line_logs">PIN and PSK stay on this device</string>
     <string name="about_engine">Engine: PixieCoreX (Python 3.11, bundled with Chaquopy)</string>
     <string name="about_licence">GPL-3.0 — the full licence ships with the source archive.</string>
     <string name="about_close">Close</string>
 
-    <!-- Optional in-app update -->
+    
     <string name="update_channel_name">Updates</string>
     <string name="update_title">Update available</string>
     <string name="update_body">PixieCoreX %1$s is available. You are on %2$s. Nothing changes until you install it.</string>
@@ -297,12 +325,13 @@
     <string name="update_ready_text">PixieCoreX was downloaded and verified. Tap to install.</string>
     <string name="update_failed_title">Update download failed</string>
     <string name="update_failed_text">The file was incomplete or did not match. PixieCoreX is unchanged.</string>
+    <string name="update_retry">Retry</string>
     <string name="about_check_updates">Check for updates</string>
     <string name="about_release_notes">Release notes</string>
     <string name="about_telegram_support">Join Telegram support</string>
     <string name="about_support_project">Support the project</string>
 
-    <!-- ================= Support / donations ================= -->
+    
     <string name="support_title">Support the project</string>
     <string name="support_body">If PixieCoreX is useful to you, you can help keep it independent: copy an address below and send any amount. Thank you.</string>
     <string name="support_copy">Copy</string>
@@ -323,6 +352,12 @@
     <string name="support_sol_address">8xnMikxK2SADx4ZAo46WRZ6cMZ2gdLjhegNi1PBuf1oe</string>
     <string name="support_trx">Tron (TRX)</string>
     <string name="support_trx_address">TXUYnmCwXAXV7HRntyKzkkrZSDRaBVTFzK</string>
+    <string name="support_usdt">USDT (TRC20)</string>
+    <string name="support_usdt_address">TDaku4eHSeTWAGYEJWUKj3ujXuYFg5u6Ve</string>
+    <string name="cd_donate">Support the project</string>
+    <string name="settings_support_section">Support PixieCoreX</string>
+    <string name="settings_support_body">PixieCoreX is free, ad-free and independent. If it helps your work, you can support its development with a crypto donation.</string>
+    <string name="success_support_action">Support PixieCoreX</string>
     <string name="install_title">Update</string>
     <string name="install_verifying">Verifying the download…</string>
     <string name="install_ready_title">Ready to install</string>
@@ -338,7 +373,7 @@
     <string name="install_failed_to_open">Could not open the installer.</string>
     <string name="install_starting">Starting the installer…</string>
 
-    <!-- ================= Service ================= -->
+    
     <string name="service_channel">Attempt</string>
     <string name="service_title">PixieCoreX is working</string>
     <string name="service_text">Keep the adapter connected</string>
@@ -347,7 +382,7 @@
     <string name="generic_cancel">Cancel</string>
     <string name="generic_close">Close</string>
 
-    <!-- ================= USB engine ================= -->
+    
     <string name="drivers_engine_title">USB engine</string>
     <string name="drivers_engine_ok">libusb %1$s · %2$s</string>
     <string name="drivers_engine_fail">libusb did not load</string>
@@ -359,9 +394,9 @@
     <string name="scan_clients">%1$d clients</string>
     <string name="scan_clients_one">1 client</string>
     <string name="attack_detail_usb">Opening the adapter and reading its USB descriptors…</string>
-    <string name="attack_detail_capture">One EAPOL-Start on channel %1$d, then waiting for the WPS M1–M3 exchange…</string>
+    <string name="attack_detail_capture">Starting WPS on channel %1$d, then waiting for the M1–M3 exchange…</string>
     <string name="attack_detail_offline">Searching the PRNG offline — the radio stays silent while this runs…</string>
-    <string name="attack_detail_verify">One WPS transaction to confirm the PIN and ask for the PSK…</string>
+    <string name="attack_detail_verify">Confirming the PIN and asking for the PSK…</string>
     <string name="attack_detail_password">Decrypting the final WPS message that carries the password…</string>
     <string name="attack_detail_done">Finished. The PIN and the password are on the result screen.</string>
     <string name="attack_detail_failed">Stopped. The diagnostics on the next screen explain what happened.</string>
@@ -423,6 +458,8 @@
     <string name="sheet_capture_sub">Wait for a client to authenticate.</string>
     <string name="sheet_attack">PixieDust attack</string>
     <string name="sheet_attack_sub">Exploit WPS vulnerability.</string>
+    <string name="sheet_attack_root">PixieDust attack</string>
+    <string name="sheet_attack_root_sub">PixieDust on the phone\'s own Wi-Fi.</string>
     <string name="sheet_title">Network details</string>
     <string name="details_clients">%1$d connected</string>
     <string name="details_clients_none">No client seen</string>
@@ -432,12 +469,12 @@
     <string name="success_hint">Also kept in the app\'s private history.</string>
     <string name="success_crack">WPA Cracker</string>
 
-    <!-- ================= Router model ================= -->
+    
     <string name="device_vendor_model">%1$s · %2$s</string>
     <string name="result_table_model">Model</string>
     <string name="result_model_unknown">Unknown model</string>
 
-    <!-- ================= Handshake validation ================= -->
+    
     <string name="handshake_valid_title">Valid handshake captured</string>
     <string name="handshake_valid_sub">Saved to %1$s</string>
     <string name="handshake_hash_sub">hc22000: %1$s</string>
@@ -448,14 +485,14 @@
     <string name="handshake_devices_title">Devices</string>
     <string name="handshake_devices_scanning">Listening for clients…</string>
     <string name="handshake_devices_empty">No clients on this BSSID.</string>
-    <!-- ================= Success dialogs ================= -->
+    
     <string name="hs_dialog_title">Handshake saved</string>
     <string name="hs_dialog_body">A complete handshake was validated and written to this file.</string>
     <string name="hs_dialog_open">Open file</string>
     <string name="hs_dialog_open_failed">No app could open this file. The path was copied.</string>
     <string name="success_dialog_copy">Copy</string>
 
-    <!-- ================= Result sheet ================= -->
+    
     <string name="sheet_sub_pmkid">hashcat -m 22000</string>
     <string name="sheet_sub_handshake">pcap + hc22000</string>
     <string name="sheet_sub_pixie">PixieDust attack</string>
@@ -467,7 +504,7 @@
     <string name="terminal_log_live">log — live</string>
 
 
-    <!-- ================= History ================= -->
+    
     <string name="history_title">History</string>
     <string name="cd_history">History</string>
     <string name="history_empty_title">Nothing saved yet</string>
@@ -488,7 +525,7 @@
     <string name="history_empty_pixie_body">Networks where PixieDust recovered a PIN or the password appear here.</string>
     <string name="history_clear_pixie_confirm">Delete PixieDust history?</string>
 
-    <!-- ================= PMKID harvest ================= -->
+    
     <string name="pmkid_title">PMKID harvest</string>
     <string name="pmkid_target">%1$s - %2$s</string>
     <string name="pmkid_stage_title">Progress</string>
@@ -526,7 +563,7 @@
     <string name="sheet_pmkid">PMKID harvest</string>
     <string name="sheet_pmkid_sub">Read the PMKID the AP returns.</string>
 
-    <!-- Offline cracker: hashcat -m 22000 file + wordlist, CPU only -->
+    
     <string name="crack_section">WPA Cracker via wordlist</string>
     <string name="crack_hashes_title">Hashes</string>
     <string name="crack_hashes_none">No hash file yet</string>
@@ -596,7 +633,7 @@
     <string name="crack_mask_invalid">That mask is not valid.</string>
     <string name="crack_mask_too_big">A mask that large takes hours. Keep it under %1$s candidates.</string>
 
-    <!-- ================= Tools ================= -->
+    
     <string name="tools_section">Tools</string>
     <string name="tools_title">Tools</string>
     <string name="tools_sub">Offline tools and preferences</string>
@@ -608,66 +645,55 @@
     <string name="tools_github_sub">Source code, releases, issues</string>
     <string name="tools_speed_title">Test crack</string>
     <string name="tools_speed_sub">Measure guesses per second</string>
-    <string name="tools_note">These tools work without the USB adapter.</string>
+    <string name="tools_note">These tools run on the device.</string>
     <string name="tools_convert_title">Capture converter</string>
     <string name="tools_convert_sub">pcap / pcapng / cap to .hc22000</string>
     <string name="tools_hash_title">Hash manager</string>
     <string name="tools_hash_sub">Merge, de-duplicate, export CSV</string>
     <string name="tools_rogue_title">Rogue AP check</string>
     <string name="tools_rogue_sub">Same SSID, different BSSID or weaker security</string>
+
+    
     <string name="rogue_title">Rogue AP check</string>
     <string name="rogue_none_scan">Run a scan first.</string>
     <string name="rogue_empty">No duplicate SSID or downgrade seen in the last scan.</string>
     <string name="rogue_group">%1$s — %2$d BSSIDs</string>
     <string name="rogue_line">• %1$s · %2$s · %3$s · %4$d dBm</string>
     <string name="rogue_unknown">unknown</string>
-    <string name="convert_title">Capture converter</string>
-    <string name="convert_pick_title">Capture file</string>
     <string name="convert_pick_none">No capture yet</string>
     <string name="convert_pick_hint">.pcap, .pcapng or .cap — the format is detected by content.</string>
     <string name="convert_reading">Reading frames...</string>
-    <string name="convert_result_title">Result</string>
     <string name="convert_summary">%1$s frames, %2$s EAPOL, %3$s networks, %4$s hashes</string>
-    <string name="convert_result_summary">%1$s hash lines in %2$s</string>
-    <string name="convert_networks_title">Networks</string>
-    <string name="convert_hash_count">%1$s hash(es)</string>
     <string name="convert_skipped">%1$s records were not 802.11 frames (Ethernet captures are skipped).</string>
     <string name="convert_no_hashes">No crackable handshake or PMKID in this capture.</string>
     <string name="convert_note_hidden">hidden SSID</string>
     <string name="convert_note_not_crackable">not crackable</string>
-    <string name="convert_save">Save .hc22000</string>
-    <string name="convert_save_failed">Could not save the file</string>
+    <string name="convert_hash_count">%1$s hash(es)</string>
+    <string name="convert_result_summary">%1$s hash lines in %2$s</string>
     <string name="convert_saved">Saved to %1$s</string>
-    <string name="convert_crack">Crack now</string>
+    <string name="convert_save_failed">Could not save the file</string>
     <string name="convert_failed">Conversion failed</string>
-    <string name="convert_err_not_capture">This is not a pcap or pcapng capture.</string>
-    <string name="convert_err_no_frames">This capture holds no 802.11 frames.</string>
-    <string name="convert_err_unreadable">This file could not be read.</string>
     <string name="convert_err_corrupt">The capture is corrupt or truncated.</string>
-    <string name="hashtool_title">Hash manager</string>
-    <string name="hashtool_pick_title">Hash files</string>
-    <string name="hashtool_pick_none">No file yet</string>
-    <string name="hashtool_pick_hint">Pick one or more .hc22000 files to merge.</string>
-    <string name="hashtool_files_count">%1$d files</string>
-    <string name="hashtool_import_failed">Could not read those files</string>
+    <string name="convert_err_no_frames">This capture holds no 802.11 frames.</string>
+    <string name="convert_err_not_capture">This is not a pcap or pcapng capture.</string>
+    <string name="convert_err_unreadable">This file could not be read.</string>
     <string name="hashtool_merge">Merge &amp; clean</string>
     <string name="hashtool_merging">Merging...</string>
-    <string name="hashtool_result_title">Merged set</string>
-    <string name="hashtool_summary">%1$s files, %2$s hashes, %3$s networks</string>
+    <string name="hashtool_pick_none">No file yet</string>
+    <string name="hashtool_pick_hint">Pick one or more .hc22000 files to merge.</string>
+    <string name="hashtool_none">No valid WPA line in these files.</string>
     <string name="hashtool_invalid">%1$s invalid lines skipped</string>
-    <string name="hashtool_networks">Networks</string>
+    <string name="hashtool_summary">%1$s files, %2$s hashes, %3$s networks</string>
     <string name="hashtool_network_counts">%1$s hashes - %2$s PMKID - %3$s EAPOL</string>
-    <string name="hashtool_save_hashes">Save .hc22000</string>
-    <string name="hashtool_save_csv">Save CSV</string>
+    <string name="hashtool_files_count">%1$d files</string>
     <string name="hashtool_saved">Saved to %1$s</string>
     <string name="hashtool_save_failed">Could not save the file</string>
-    <string name="hashtool_none">No valid WPA line in these files.</string>
-    <string name="tools_version">PixieCoreX %1$s</string>
-    <string name="cd_tools">Tools</string>
-    <string name="cd_menu">Menu</string>
+    <string name="hashtool_import_failed">Could not read those files</string>
     <string name="tools_no_browser">No browser to open that link</string>
+    <string name="tools_version">PixieCoreX %1$s</string>
 
-    <!-- ================= Wi-Fi audit (WPS lab + posture) ================= -->
+
+    
     <string name="audit_title">Wi-Fi audit</string>
     <string name="audit_posture_title">Security posture</string>
     <string name="audit_pbc">PBC WPS</string>
@@ -698,7 +724,7 @@
     <string name="audit_result_decloak_progress">Probes sent: %1$d / %2$d</string>
     <string name="audit_result_error">Error: %1$s</string>
 
-    <!-- ================= Test crack ================= -->
+    
     <string name="speed_title">Test crack</string>
     <string name="speed_running">Testing…</string>
     <string name="speed_start">Start test</string>
@@ -717,7 +743,7 @@
     <string name="lang_ja">Japanese</string>
     <string name="lang_id">Indonesian</string>
     <string name="audit_working_title">Loading…</string>
-    <string name="audit_working_sub">One attempt. This can take a few seconds.</string>
+    <string name="audit_working_sub">This can take a few seconds.</string>
     <string name="audit_busy">Another operation is using the adapter. Try again in a moment.</string>
     <string name="audit_evil_twin">Evil twin check</string>
     <string name="sheet_audit_eviltwin_sub">Spot another access point pretending to be this one</string>
@@ -727,4 +753,63 @@
     <string name="audit_result_evil_twin_count">%1$d access points use this name</string>
     <string name="audit_result_evil_twin_weak">Warning: one of them is less secure (possible downgrade)</string>
     <string name="audit_result_evil_twin_vendor">Different manufacturers answer to the same name</string>
+    
+    <string name="cd_tools">Tools</string>
+    <string name="cd_menu">Menu</string>
+    <string name="convert_crack">Crack now</string>
+    <string name="convert_networks_title">Networks</string>
+    <string name="convert_pick_title">Capture file</string>
+    <string name="convert_result_title">Result</string>
+    <string name="convert_save">Save .hc22000</string>
+    <string name="convert_title">Capture converter</string>
+    <string name="hashtool_networks">Networks</string>
+    <string name="hashtool_pick_title">Hash files</string>
+    <string name="hashtool_result_title">Merged set</string>
+    <string name="hashtool_save_csv">Save CSV</string>
+    <string name="hashtool_save_hashes">Save .hc22000</string>
+    <string name="hashtool_title">Hash manager</string>
+    <!-- Error log copy -->
+    <string name="err_copy_log">Copy log</string>
+    <string name="err_copy_done">Log copied. Paste it in the chat.</string>
+
+    <!-- OnlineHashCrack -->
+    <string name="settings_ohc_section">OnlineHashCrack</string>
+    <string name="settings_ohc_not_set">No account email</string>
+    <string name="settings_ohc_manage">Manage</string>
+    <string name="settings_ohc_note">Optional and keyless. Type the email of a free OnlineHashCrack account; the captured handshake is uploaded to that account, the result appears on its dashboard and the notification goes to that address.</string>
+    <string name="settings_ohc_title">OnlineHashCrack account email</string>
+    <string name="settings_ohc_dialog_note">Use the address of an existing free account. Create one on the website if needed, then type the same address here. No password or API key is stored.</string>
+    <string name="settings_ohc_hint">you@example.com</string>
+    <string name="settings_ohc_saved">Email saved</string>
+    <string name="settings_ohc_invalid">Enter a valid email address.</string>
+    <string name="settings_ohc_open">Open OHC</string>
+    <string name="ohc_upload">Upload</string>
+    <string name="ohc_upload_action">Upload to OnlineHashCrack</string>
+    <string name="ohc_enter_email">Enter email</string>
+    <string name="ohc_open_site">Open OHC</string>
+    <string name="ohc_email_note">Type the email of your free OnlineHashCrack account. The capture is sent to that account, the result appears on its dashboard and the notice goes to this address.</string>
+    <string name="ohc_remember_email">Remember this email</string>
+    <string name="ohc_email_continue">Continue</string>
+    <string name="ohc_confirm_title">Upload this capture?</string>
+    <string name="ohc_confirm_body">The capture of %1$s (%2$s) will be uploaded to onlinehashcrack.com for the account %3$s. Only submit networks you own or are authorized to test.</string>
+    <string name="ohc_confirm_accept">Upload</string>
+    <string name="ohc_uploading">Uploading…</string>
+    <string name="ohc_pmkid_no_pcap">No capture file (.pcap) was saved for this PMKID. Run the PMKID harvest again to create one.</string>
+    <string name="ohc_capture_missing">The capture file is no longer on this phone.</string>
+    <string name="ohc_result_title">OnlineHashCrack</string>
+    <string name="ohc_result_success">Uploaded successfully</string>
+    <string name="ohc_result_no_accept">No hash was accepted from this capture.</string>
+    <string name="ohc_result_accepted">%1$d hash accepted.</string>
+    <string name="ohc_result_skipped">%1$d already submitted earlier.</string>
+    <string name="ohc_result_rejected">%1$d rejected (%2$s).</string>
+    <string name="ohc_result_email">The task and its status are in your OnlineHashCrack dashboard; the notification goes to the account address.</string>
+    <string name="ohc_open_dashboard">Open dashboard</string>
+    <string name="ohc_error_invalid_email">Enter a valid email address.</string>
+    <string name="ohc_error_no_account">No OnlineHashCrack account uses this email. Create the free account first.</string>
+    <string name="ohc_error_too_large">The capture is over 100 MB.</string>
+    <string name="ohc_error_rate">Too many uploads for now. Try again later.</string>
+    <string name="ohc_error_file">The capture file could not be read.</string>
+    <string name="ohc_error_network">Could not reach OnlineHashCrack. Check the Internet connection.</string>
+    <string name="ohc_open_failed">No browser could open the page.</string>
+
 </resources>

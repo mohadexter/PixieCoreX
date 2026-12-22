@@ -1,5 +1,6 @@
 package ma.pixiedust.app.ui;
 
+import androidx.core.content.ContextCompat;
 import android.animation.ValueAnimator;
 import android.content.Intent;
 import android.content.res.ColorStateList;
@@ -12,12 +13,14 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
 import ma.pixiedust.app.PixieApp;
 import ma.pixiedust.app.R;
 import ma.pixiedust.app.core.Data;
+import ma.pixiedust.app.core.ErrorReport;
 import ma.pixiedust.app.core.Repo;
 import ma.pixiedust.app.databinding.ActivityPmkidBinding;
 
@@ -66,6 +69,8 @@ public class PmkidActivity extends AppCompatActivity implements Repo.Listener {
 
         b.btnBack.setOnClickListener(v -> leave());
         b.btnStart.setOnClickListener(v -> primaryAction());
+        b.btnCopyLog.setOnClickListener(v -> copyLog());
+        b.btnUploadOhc.setOnClickListener(v -> uploadToOhc(repo.pmkid));
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
@@ -156,6 +161,43 @@ public class PmkidActivity extends AppCompatActivity implements Repo.Listener {
         finish();
     }
 
+    /** Copies the failure plus the engine log, ready to paste in the chat. */
+    private void copyLog() {
+        Data.Pmkid pmkid = repo.pmkidResultFor(ap.bssid) ? repo.pmkid : null;
+        String headline = (b.successText.getText() == null ? "" : b.successText.getText())
+                + ": " + (b.successSub.getText() == null ? "" : b.successSub.getText());
+        StringBuilder extra = new StringBuilder();
+        extra.append("target: ").append(ap.displayName(getString(R.string.scan_hidden)))
+                .append(" (").append(ap.bssid).append(") ch ").append(ap.channel).append('\n');
+        if (pmkid != null) {
+            extra.append("elapsed: ").append(pmkid.elapsedS)
+                    .append("s attempts: ").append(pmkid.attempts).append('\n');
+            extra.append("pmkid: ").append(Ui.orDash(pmkid.pmkid)).append('\n');
+            extra.append("client: ").append(Ui.orDash(pmkid.clientMac)).append('\n');
+            extra.append("file: ").append(pmkid.displayPath());
+        }
+        Ui.copy(this, ErrorReport.build(this, repo, headline,
+                pmkid == null ? "" : pmkid.error, extra.toString()), R.string.err_copy_done);
+    }
+
+    private void uploadToOhc(Data.Pmkid pmkid) {
+        if (pmkid == null || !pmkid.hasPcap()) {
+            Ui.toast(this, R.string.ohc_pmkid_no_pcap);
+            return;
+        }
+        StringBuilder extra = new StringBuilder();
+        extra.append("pmkid: ").append(pmkid.pmkid).append('\n');
+        extra.append("client: ").append(pmkid.clientMac).append('\n');
+        extra.append("capture: ").append(pmkid.displayPcapPath()).append('\n');
+        extra.append("uri: ").append(pmkid.publicPcapUri).append('\n');
+        extra.append("bytes: ").append(pmkid.pcapPath == null
+                ? 0 : new File(pmkid.pcapPath).length());
+        OhcUploadFlow.upload(this, new OhcUploadFlow.Target(
+                ap.displayName(getString(R.string.scan_hidden)), ap.bssid, ap.channel,
+                pmkid.pcapPath, pmkid.publicPcapUri, R.string.ohc_pmkid_no_pcap,
+                extra.toString()));
+    }
+
     // ------------------------------------------------------------------- render
 
     private void render() {
@@ -179,32 +221,34 @@ public class PmkidActivity extends AppCompatActivity implements Repo.Listener {
         updatePulse(running);
 
         b.successCard.setVisibility(pmkid == null ? View.GONE : View.VISIBLE);
+        b.btnCopyLog.setVisibility(pmkid != null && !harvested ? View.VISIBLE : View.GONE);
+        b.btnUploadOhc.setVisibility(harvested && pmkid.hasPcap() ? View.VISIBLE : View.GONE);
         if (pmkid != null) {
             if (harvested) {
-                b.successCard.setCardBackgroundColor(getColor(R.color.green_soft));
+                b.successCard.setCardBackgroundColor(ContextCompat.getColor(this, R.color.green_soft));
                 b.successIcon.setImageResource(R.drawable.ic_check);
-                b.successIcon.setImageTintList(ColorStateList.valueOf(getColor(R.color.green)));
+                b.successIcon.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.green)));
                 b.successText.setText(R.string.pmkid_success_title);
-                b.successText.setTextColor(getColor(R.color.green));
-                b.successSub.setTextColor(getColor(R.color.green));
+                b.successText.setTextColor(ContextCompat.getColor(this, R.color.green));
+                b.successSub.setTextColor(ContextCompat.getColor(this, R.color.green));
                 b.successSub.setText(getString(R.string.pmkid_success_sub,
                         pmkid.displayPath()));
             } else if (!pmkid.ok
                     || (!pmkid.error.isEmpty() && !isSoftFailure(pmkid.error))) {
-                b.successCard.setCardBackgroundColor(getColor(R.color.red_soft));
+                b.successCard.setCardBackgroundColor(ContextCompat.getColor(this, R.color.red_soft));
                 b.successIcon.setImageResource(R.drawable.ic_fail);
-                b.successIcon.setImageTintList(ColorStateList.valueOf(getColor(R.color.red)));
+                b.successIcon.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.red)));
                 b.successText.setText(R.string.pmkid_failed_title);
-                b.successText.setTextColor(getColor(R.color.red));
-                b.successSub.setTextColor(getColor(R.color.red));
+                b.successText.setTextColor(ContextCompat.getColor(this, R.color.red));
+                b.successSub.setTextColor(ContextCompat.getColor(this, R.color.red));
                 b.successSub.setText(pmkid.error);
             } else {
-                b.successCard.setCardBackgroundColor(getColor(R.color.red_soft));
+                b.successCard.setCardBackgroundColor(ContextCompat.getColor(this, R.color.red_soft));
                 b.successIcon.setImageResource(R.drawable.ic_fail);
-                b.successIcon.setImageTintList(ColorStateList.valueOf(getColor(R.color.red)));
+                b.successIcon.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.red)));
                 b.successText.setText(R.string.pmkid_no_pmkid_title);
-                b.successText.setTextColor(getColor(R.color.red));
-                b.successSub.setTextColor(getColor(R.color.red));
+                b.successText.setTextColor(ContextCompat.getColor(this, R.color.red));
+                b.successSub.setTextColor(ContextCompat.getColor(this, R.color.red));
                 b.successSub.setText(noPmkidReason(pmkid.error));
             }
 
@@ -244,9 +288,11 @@ public class PmkidActivity extends AppCompatActivity implements Repo.Listener {
         List<SuccessSheet.Action> actions = new ArrayList<>();
         actions.add(new SuccessSheet.Action(getString(R.string.generic_close),
                 R.color.ink_soft, null));
+        actions.add(new SuccessSheet.Action(getString(R.string.ohc_upload_action),
+                R.color.green, () -> uploadToOhc(pmkid), true));
         actions.add(new SuccessSheet.Action(getString(R.string.success_crack),
-                R.color.indigo,
-                () -> openCracker(pmkid.publicUri, pmkid.path)));
+                R.color.amber,
+                () -> openCracker(pmkid.publicUri, pmkid.path), true));
         actions.add(new SuccessSheet.Action(getString(R.string.pmkid_copy_path),
                 R.color.indigo,
                 () -> Ui.copy(this, pmkid.displayPath(), R.string.pmkid_path_copied)));

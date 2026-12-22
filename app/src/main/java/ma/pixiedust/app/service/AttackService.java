@@ -67,7 +67,12 @@ public class AttackService extends Service {
         String action = intent == null ? ACTION_START : intent.getAction();
         if (ACTION_STOP.equals(action)) {
             releaseWakeLock();
-            stopForeground(STOP_FOREGROUND_REMOVE);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                stopForeground(STOP_FOREGROUND_REMOVE);
+            } else {
+                //noinspection deprecation
+                stopForeground(true);
+            }
             stopSelf();
             return START_NOT_STICKY;
         }

@@ -152,17 +152,48 @@ def _ralink_read_block_backward(sreg: int) -> Tuple[bytes, int]:
     return bytes(block), sreg
 
 
-def ralink_recover(e_nonce: bytes) -> Optional[Tuple[bytes, bytes]]:
-    """Rebuild (E-S1, E-S2) from the 48-byte LFSR run whose last 16 bytes are ``e_nonce``."""
+def _ralink_read_block_forward(sreg: int) -> Tuple[bytes, int]:
+    block = bytearray(_NONCE_LEN)
+    for index in range(_NONCE_LEN):
+        block[index], sreg = _ralink_read_byte_forward(sreg)
+    return bytes(block), sreg
+
+
+def _ralink_state_before_nonce(e_nonce: bytes) -> Optional[int]:
+    """Rewind to the state that produced ``e_nonce``, or None if it is not this LFSR."""
     if len(e_nonce) != _NONCE_LEN:
         return None
     sreg = 0
     for byte in reversed(e_nonce):
         sreg = _ralink_restore_byte(sreg, byte)
     if ralink_forward_stream(sreg, _NONCE_LEN) != e_nonce:
-        return None  # the nonce is not a run of this LFSR
+        return None
+    return sreg
+
+
+def ralink_recover(e_nonce: bytes) -> Optional[Tuple[bytes, bytes]]:
+    """Rebuild (E-S1, E-S2) from the 48-byte LFSR run whose last 16 bytes are ``e_nonce``."""
+    sreg = _ralink_state_before_nonce(e_nonce)
+    if sreg is None:
+        return None
     e_s2, sreg = _ralink_read_block_backward(sreg)
     e_s1, _ = _ralink_read_block_backward(sreg)
+    return e_s1, e_s2
+
+
+def ralink_recover_forward(e_nonce: bytes) -> Optional[Tuple[bytes, bytes]]:
+    """Rebuild (E-S1, E-S2) when the firmware draws them *after* ``e_nonce``.
+
+    Pixiewps has the same fallback for Ralink/MediaTek firmware (seen on an
+    Askey RT2860) that redraws both secret nonces once the exchange starts.
+    """
+    sreg = _ralink_state_before_nonce(e_nonce)
+    if sreg is None:
+        return None
+    # Skip the 16 nonce bytes, then take the next two blocks from the stream.
+    _, sreg = _ralink_read_block_forward(sreg)
+    e_s1, sreg = _ralink_read_block_forward(sreg)
+    e_s2, _ = _ralink_read_block_forward(sreg)
     return e_s1, e_s2
 
 

@@ -168,13 +168,22 @@ def decode_segment(seg: bytes, lna_gain: int = 0, rssi_offset: int = 0) -> RxFra
     )
 
 
-def iter_frames(buf: bytes, lna_gain: int = 0, rssi_offset: int = 0):
-    """dma.c mt7601u_rx_process_entry -- yield every frame chained into one bulk-IN buffer."""
+def iter_frames(buf: bytes, lna_gain: int = 0, rssi_offset: int = 0, stats=None):
+    """dma.c mt7601u_rx_process_entry -- yield every frame chained into one bulk-IN buffer.
+
+    ``stats``, when given, is a plain dict this fills with ``seg`` (segments seen) and
+    ``drop`` (segments ``decode_segment`` rejected), so a caller can tell a quiet channel
+    from one whose frames are being discarded by the descriptor gates.
+    """
     while True:
         seg_len = next_segment_len(buf)
         if not seg_len:
             return
+        if stats is not None:
+            stats["seg"] = stats.get("seg", 0) + 1
         frame = decode_segment(buf[:seg_len], lna_gain, rssi_offset)
         if frame is not None:
             yield frame
+        elif stats is not None:
+            stats["drop"] = stats.get("drop", 0) + 1
         buf = buf[seg_len:]

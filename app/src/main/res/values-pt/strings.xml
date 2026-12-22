@@ -1,20 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
 
-    <!-- ================= Scan ================= -->
-    <string name="scan_title">Procurar rede</string>
+    
+    <string name="scan_title">Procurar redes Wi-Fi</string>
     <string name="scan_adapter_none">Nenhum adaptador ligado</string>
     <string name="scan_adapter_unsupported">Adaptador não suportado: %1$s</string>
-    <string name="scan_adapter_unsupported_short">Adaptador ligado não suportado</string>
+    <string name="scan_adapter_unsupported_short">O adaptador ligado não é compatível</string>
     <string name="scan_adapter_named">Adaptador: %1$s</string>
     <string name="scan_count_zero">Ainda não há nada</string>
     <string name="scan_count_many">%1$d redes</string>
     <string name="scan_btn_scan">Procurar</string>
     <string name="scan_btn_scanning">A procurar…</string>
-    <string name="scan_next_in">próxima em %1$d s</string>
+    <string name="scan_next_in">próxima pesquisa em %1$d s</string>
     <string name="scan_waiting">A abrir o adaptador USB…</string>
-    <string name="scan_empty_title">Ainda nada</string>
-    <string name="scan_empty_body">Liga um adaptador Wi-Fi USB compatível ao telemóvel com um cabo OTG e toca em Procurar.</string>
+    <string name="scan_empty_title">Não foram encontradas redes</string>
+    <string name="scan_empty_body">Liga ao telemóvel um adaptador Wi-Fi USB compatível através de um cabo OTG ou utiliza o Wi-Fi do próprio telemóvel com acesso root. Depois, toca em «Procurar».</string>
     <string name="scan_hidden">(oculta)</string>
     <string name="scan_ch">canal %1$d</string>
     <string name="scan_dbm">%1$d dBm</string>
@@ -25,8 +25,8 @@
     <string name="btn_settings">Definições</string>
     <string name="cd_settings">Definições</string>
     <string name="cd_support">Suporte no Telegram</string>
-    <string name="crack_entry_title">Quebrador WPA offline</string>
-    <string name="crack_entry_sub">Testa um ficheiro .hc22000 com uma lista de palavras</string>
+    <string name="crack_entry_title">Ferramenta offline para testar palavras-passe WPA</string>
+    <string name="crack_entry_sub">Testa um ficheiro .hc22000 com uma lista de palavras-passe</string>
 
     <string name="err_title">Algo correu mal</string>
     <string name="err_details_show">Detalhes técnicos</string>
@@ -42,15 +42,15 @@
     <string name="settings_auto_title">Procura automática</string>
     <string name="settings_auto_body">Atualiza a lista enquanto a app está aberta.</string>
     <string name="settings_all_title">Mostrar todas as redes</string>
-    <string name="settings_all_body">Também lista redes sem WPS ou WPA. Desligado por defeito.</string>
+    <string name="settings_all_body">Também apresenta redes que não suportam WPS ou WPA. Esta opção está desativada por predefinição.</string>
     <string name="settings_attack_section">Predefinições de execução</string>
     <string name="settings_deep_title">Pesquisa profunda offline</string>
-    <string name="settings_deep_body">Testa modelos PRNG adicionais. Mais lento, por vezes decisivo.</string>
+    <string name="settings_deep_body">Experimenta modelos PRNG adicionais. É mais lento, mas pode ajudar a encontrar o PIN.</string>
     <string name="settings_verify_title">Obter a PSK na mesma execução</string>
-    <string name="settings_verify_body">Uma transação WPS extra quando um PIN é encontrado.</string>
+    <string name="settings_verify_body">Executa uma transação WPS adicional quando encontra um PIN.</string>
     <string name="settings_language_section">Idioma</string>
     <string name="settings_language_system">Seguir o sistema</string>
-    <string name="settings_language_note">Inglês, francês, árabe, espanhol, português, russo, chinês e turco estão incluídos. O Android 13+ também permite escolher o idioma por app.</string>
+    <string name="settings_language_note">Inclui inglês, francês, árabe, espanhol, português, russo, chinês, alemão, italiano, japonês e indonésio. O Android 13 ou posterior também permite escolher o idioma de cada aplicação.</string>
     <string name="settings_language_change">Alterar</string>
     <string name="settings_driver_section">Adaptador e controlador</string>
     <string name="settings_chipset">Forçar chipset</string>
@@ -67,12 +67,12 @@
 
     <string name="crack_section">Quebrador WPA por lista de palavras</string>
     <string name="crack_hashes_title">Hashes</string>
-    <string name="crack_hashes_none">Ainda não há ficheiro de hash</string>
-    <string name="crack_hashes_hint">Um ficheiro .hc22000, ou um .pcap/.pcapng/.cap que é convertido primeiro.</string>
-    <string name="crack_pick_hashes">Escolher .hc22000 ou captura</string>
+    <string name="crack_hashes_none">Ainda não existe nenhum ficheiro de hashes</string>
+    <string name="crack_hashes_hint">Um ficheiro .hc22000 ou uma captura .pcap/.pcapng/.cap, que será convertida primeiro.</string>
+    <string name="crack_pick_hashes">Escolher .hc22000 ou ficheiro de captura</string>
     <string name="crack_words_title">Lista de palavras</string>
-    <string name="crack_words_none">Ainda não há lista</string>
-    <string name="crack_words_hint">Um candidato por linha, texto simples.</string>
+    <string name="crack_words_none">Ainda não existe nenhuma lista de palavras</string>
+    <string name="crack_words_hint">Um candidato por linha, em texto simples.</string>
     <string name="crack_pick_words">Carregar lista de palavras</string>
     <string name="crack_run_title">Executar</string>
     <string name="crack_current_word_label">Palavra atual</string>
@@ -91,18 +91,18 @@
     <string name="crack_source_file">Carregar lista de palavras</string>
     <string name="crack_source_rockyou">Listas de palavras do GitHub</string>
     <string name="crack_rockyou_title">Listas de palavras</string>
-    <string name="crack_rockyou_body">Descarregada do GitHub do projeto, descompactada uma vez e reutilizada.</string>
+    <string name="crack_rockyou_body">É transferida do repositório GitHub do projeto, extraída uma única vez e reutilizada.</string>
     <string name="crack_rockyou_failed">Não foi possível descarregar a lista de palavras. Verifica a ligação e tenta novamente.</string>
-    <string name="crack_rockyou_ready">Lista de palavras pronta.</string>
+    <string name="crack_rockyou_ready">A lista de palavras está pronta.</string>
     <string name="crack_source_builtin">Lista integrada (palavras-passe comuns)</string>
     <string name="crack_source_ssid">Palavras-passe derivadas do SSID</string>
-    <string name="crack_source_mask">Máscara (força bruta)</string>
+    <string name="crack_source_mask">Máscara (pesquisa exaustiva)</string>
     <string name="crack_source_builtin_label">Lista integrada</string>
     <string name="crack_source_ssid_label">Variantes do SSID</string>
     <string name="crack_source_mask_label">Máscara %1$s</string>
-    <string name="crack_source_need_hashes">Escolhe primeiro um ficheiro de hash; estas listas precisam do SSID.</string>
+    <string name="crack_source_need_hashes">Seleciona primeiro um ficheiro de hashes; estas listas precisam do SSID incluído nesse ficheiro.</string>
     <string name="crack_source_empty">Essa lista não produziu candidatos.</string>
-    <string name="crack_source_ssid_empty">O ficheiro de hash não tem um SSID legível.</string>
+    <string name="crack_source_ssid_empty">O ficheiro de hashes não contém um SSID legível.</string>
     <string name="crack_mask_title">Máscara</string>
     <string name="crack_mask_use">Usar máscara</string>
     <string name="crack_mask_invalid">Essa máscara não é válida.</string>
@@ -116,16 +116,16 @@
     <string name="tools_hash_title">Gestor de hashes</string>
 
     <string name="sheet_capture">Capturar handshake WPA</string>
-    <string name="sheet_capture_sub">Espera que um cliente se autentique.</string>
+    <string name="sheet_capture_sub">Aguarda até que um cliente conclua a autenticação.</string>
     <string name="sheet_attack">Ataque PixieDust</string>
-    <string name="sheet_attack_sub">Explora a vulnerabilidade WPS.</string>
+    <string name="sheet_attack_sub">Explora uma vulnerabilidade do protocolo WPS.</string>
     <string name="sheet_title">Detalhes da rede</string>
-    <string name="details_start">Iniciar a tentativa única</string>
+    <string name="details_start">Iniciar uma única tentativa</string>
     <string name="details_consent_start">Executar uma tentativa</string>
 
     <string name="success_title">Operação concluída</string>
-    <string name="success_psk">A palavra-passe Wi-Fi foi recuperada</string>
-    <string name="success_pin">O PIN WPS foi recuperado</string>
+    <string name="success_psk">Palavra-passe Wi-Fi recuperada</string>
+    <string name="success_pin">PIN WPS recuperado</string>
     <string name="result_title">Resultado</string>
     <string name="result_pin_label">PIN WPS</string>
     <string name="result_psk_label">Palavra-passe Wi-Fi</string>
@@ -137,10 +137,10 @@
     <string name="update_later">Mais tarde</string>
     <string name="update_checking">A procurar atualizações…</string>
     <string name="update_check_current">Tens a versão mais recente.</string>
-    <string name="update_check_failed">Não foi possível verificar. Confirma a ligação e tenta de novo.</string>
+    <string name="update_check_failed">Não foi possível procurar atualizações. Verifica a ligação e tenta novamente.</string>
 
     <string name="tg_prompt_title">PixieCoreX no Telegram</string>
-    <string name="tg_prompt_body">Notícias, dicas e suporte no grupo de Telegram. Juntas-te?</string>
+    <string name="tg_prompt_body">Encontra notícias, dicas e suporte no grupo do Telegram. Queres aderir?</string>
     <string name="tg_prompt_join">Juntar-me</string>
     <string name="tg_prompt_later">Mais tarde</string>
 

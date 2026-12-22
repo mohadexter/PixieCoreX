@@ -296,6 +296,7 @@ class Session:
             "beacon_count": 0,
             "callback_errors": 0,
             "rx_bursts": 0,
+            "tune_failures": 0,
             "channels": [],
             "elapsed_s": 0.0,
             "unique_aps": 0,
@@ -363,16 +364,27 @@ class Session:
             ui.info(f"scanning {len(channels)} channel(s) ({channels[:6]}...) for {timeout:.1f}s ...")
         try:
             deadline = scan_start + max(0.1, float(timeout))
+            # The chip delivers RX as one aggregate buffer every few seconds at scan
+            # traffic levels, so a 5 s window can close between two flushes and report
+            # an empty band. Keep hopping through a bounded grace window until at
+            # least one buffer has landed, then finish on the original deadline.
+            grace_deadline = deadline + 10.0
             per_channel_dwell = min(0.35, max(0.05, float(timeout) / max(len(channels), 1) * 0.8))
             next_snapshot = scan_start + 0.5
-            while time.monotonic() < deadline:
+            while True:
+                now = time.monotonic()
+                if now >= deadline:
+                    got_burst = reader is not None and (
+                        int(getattr(reader, "_bufs_consumed", 0) or 0) - bursts_before) > 0
+                    if got_burst or reader is None or now >= grace_deadline:
+                        break
                 if cancel_event is not None and cancel_event.is_set():
                     stats["cancelled"] = True
                     break
                 if getattr(self.iface, "_device_lost", False):
                     raise util.PixieError("USB adapter disconnected during scan (detached)")
                 for channel in channels:
-                    remaining = deadline - time.monotonic()
+                    remaining = grace_deadline - time.monotonic()
                     if remaining <= 0:
                         break
                     if cancel_event is not None and cancel_event.is_set():
@@ -380,7 +392,17 @@ class Session:
                         break
                     if getattr(self.iface, "_device_lost", False):
                         raise util.PixieError("USB adapter disconnected during scan (detached)")
-                    await self.iface.set_channel(channel, scan=True)
+                    try:
+                        await self.iface.set_channel(channel, scan=True)
+                    except Exception as exc:
+                        # One wedged MCU round-trip must not empty the whole scan: the
+                        # chip's inband commands alias the same FCE path as RX, and a
+                        # single timeout used to abort the sweep with 0 frames. Skip
+                        # the hop, keep the rest of the band.
+                        stats["tune_failures"] = stats.get("tune_failures", 0) + 1
+                        if ui and stats["tune_failures"] <= 3:
+                            ui.warn(f"channel {channel} tune failed: {exc}")
+                        continue
                     await asyncio.sleep(min(per_channel_dwell, max(0.02, remaining)))
                     if time.monotonic() >= next_snapshot:
                         emit_clients()
@@ -398,7 +420,8 @@ class Session:
                     f"scan finished in {stats['elapsed_s']}s: "
                     f"bursts={stats['rx_bursts']}, packets={stats['raw_packets']}, "
                     f"beacons={stats['beacon_count']}, aps={stats['unique_aps']}, "
-                    f"cb_errors={stats['callback_errors']}"
+                    f"cb_errors={stats['callback_errors']}, "
+                    f"tune_fail={stats['tune_failures']}"
                 )
 
         # Attach the per-BSSID client tally after the RX callback is gone, so the
@@ -548,6 +571,9 @@ class Session:
                 "client_mac": attack.client_mac,
                 "elapsed_s": elapsed,
                 "attempts": attack.attempts,
+                "pmkid_raw": getattr(attack, "pmkid_frame", None) or b"",
+                "pmkid_ts": float(getattr(attack, "pmkid_frame_ts", 0.0) or 0.0),
+                "beacon_frame": getattr(attack, "beacon_frame", None) or b"",
                 "error": "",
             }
         reason_text = attack.fail_reason.value if attack.fail_reason else "no_response"
@@ -1660,7 +1686,10 @@ def _wps_log(ui):
         if text.startswith("[+] "):
             ui.ok(text[4:])
         elif text.startswith("[-] "):
-            getattr(ui, "error", ui.bad)(text[4:])
+            # ``getattr(ui, "error", ui.bad)`` used to evaluate ``ui.bad``
+            # eagerly, and _BridgeUI only has ``error`` -> AttributeError.
+            err = getattr(ui, "error", None) or getattr(ui, "bad", None)
+            (err or ui.info)(text[4:])
         elif text.startswith("[!] "):
             ui.warn(text[4:])
         elif text.startswith("[P] "):

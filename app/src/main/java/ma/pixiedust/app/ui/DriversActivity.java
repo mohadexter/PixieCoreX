@@ -21,6 +21,7 @@ import ma.pixiedust.app.PixieApp;
 import ma.pixiedust.app.R;
 import ma.pixiedust.app.core.Bridge;
 import ma.pixiedust.app.core.Data;
+import ma.pixiedust.app.core.ErrorReport;
 import ma.pixiedust.app.core.Repo;
 import ma.pixiedust.app.databinding.ActivityDriversBinding;
 import ma.pixiedust.app.usb.Adapters;
@@ -33,6 +34,8 @@ public class DriversActivity extends AppCompatActivity {
     private UsbOtg usb;
     private Repo repo;
     private final Handler handler = new Handler(Looper.getMainLooper());
+    /** Last driver test, kept so "Copy log" can include the failing step. */
+    private List<Data.DriverStep> lastSteps;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,6 +61,7 @@ public class DriversActivity extends AppCompatActivity {
             handler.postDelayed(this::render, 2_500L);
         });
         b.btnTest.setOnClickListener(v -> runDriverTest());
+        b.btnCopyLog.setOnClickListener(v -> copyLog());
 
         fillSupportedList();
         render();
@@ -121,8 +125,10 @@ public class DriversActivity extends AppCompatActivity {
         }
 
         b.btnPermission.setVisibility(adapter.hasPermission ? View.GONE : View.VISIBLE);
-        b.btnTest.setEnabled(adapter.supported && adapter.hasPermission);
-        b.btnTest.setAlpha(adapter.supported && adapter.hasPermission ? 1f : 0.5f);
+        // An unknown adapter can still be tested: the steps show where it fails,
+        // and a manual chipset from Settings is honoured by the test.
+        b.btnTest.setEnabled(adapter.hasPermission);
+        b.btnTest.setAlpha(adapter.hasPermission ? 1f : 0.5f);
     }
 
     private void runDriverTest() {
@@ -139,6 +145,7 @@ public class DriversActivity extends AppCompatActivity {
     }
 
     private void showSteps(List<Data.DriverStep> steps) {
+        lastSteps = steps;
         b.stepsContainer.removeAllViews();
         if (steps == null) {
             return;
@@ -178,6 +185,25 @@ public class DriversActivity extends AppCompatActivity {
             row.addView(column);
             b.stepsContainer.addView(row);
         }
+    }
+
+    /** Copies the adapter test steps plus the engine log, ready to paste in the chat. */
+    private void copyLog() {
+        StringBuilder steps = new StringBuilder();
+        if (lastSteps != null) {
+            for (Data.DriverStep step : lastSteps) {
+                steps.append(step.ok ? "PASS " : "FAIL ")
+                        .append(step.name).append(": ").append(step.detail).append('\n');
+            }
+        }
+        String headline = b.adapterStatus.getText() == null
+                ? "" : b.adapterStatus.getText().toString();
+        if (b.engineDetail.getVisibility() == View.VISIBLE
+                && b.engineDetail.getText() != null) {
+            headline += "\n" + b.engineDetail.getText();
+        }
+        Ui.copy(this, ErrorReport.build(this, repo, headline, "", steps.toString()),
+                R.string.err_copy_done);
     }
 
     private void fillSupportedList() {

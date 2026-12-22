@@ -36,7 +36,7 @@ public final class Ui {
     public static void paintSystemBars(Activity activity) {
         Window window = activity.getWindow();
         int paper = ContextCompat.getColor(activity, R.color.paper);
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+        if (Build.VERSION.SDK_INT < 35) {
             window.setStatusBarColor(paper);
             window.setNavigationBarColor(paper);
         }
@@ -293,6 +293,7 @@ public final class Ui {
         intent.putExtra("ap_pmf_capable", ap.pmfCapable);
         intent.putExtra("ap_pmf_required", ap.pmfRequired);
         intent.putExtra("ap_pbc_active", ap.pbcActive);
+        intent.putExtra("ap_root_radio", ap.rootRadio);
     }
 
     public static Data.AccessPoint getAp(Intent intent) {
@@ -316,6 +317,7 @@ public final class Ui {
         ap.pmfCapable = intent.getBooleanExtra("ap_pmf_capable", false);
         ap.pmfRequired = intent.getBooleanExtra("ap_pmf_required", false);
         ap.pbcActive = intent.getBooleanExtra("ap_pbc_active", false);
+        ap.rootRadio = intent.getBooleanExtra("ap_root_radio", false);
         return ap;
     }
 

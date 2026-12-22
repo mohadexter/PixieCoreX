@@ -16,7 +16,7 @@
         <item name="android:windowBackground">@color/paper</item>
         <item name="android:statusBarColor">@color/paper</item>
         <item name="android:navigationBarColor">@color/paper</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="23">true</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
         <item name="android:windowAnimationStyle">@style/Animation.PixieDust.Activity</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.PixieDust.Dialog</item>

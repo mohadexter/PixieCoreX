@@ -77,19 +77,29 @@ public final class Data {
         public boolean pmfRequired;
         /** True while the AP advertises an active WPS Push-Button window. */
         public boolean pbcActive;
+        /**
+         * This row came from the phone's own Wi-Fi through root (wpa_supplicant).
+         * It allows a managed scan and WPS, but no monitor-mode capture.
+         */
+        public boolean rootRadio;
 
         public boolean isHidden() {
             return ssid.trim().isEmpty();
         }
 
-        /** A usable WPS target: it must advertise WPS, be on 2.4 GHz and have a name. */
+        /**
+         * A usable WPS target: it must advertise WPS, be on 2.4 GHz and have a
+         * name. Root rows qualify too: PixieDust runs through the phone's own
+         * supplicant, without monitor mode.
+         */
         public boolean canAttack() {
-            return wps && channel >= 1 && channel <= 14 && !ssid.trim().isEmpty();
+            return wps && channel >= 1 && channel <= 14
+                    && !ssid.trim().isEmpty();
         }
 
         /** A PMKID is an RSN KDE: WPA2-PSK (or a WPA2/WPA3-PSK transition) only. */
         public boolean canPmkid() {
-            if (channel < 1 || channel > 14 || isHidden()) {
+            if (rootRadio || channel < 1 || channel > 14 || isHidden()) {
                 return false;
             }
             String e = encryption == null ? "" : encryption.toUpperCase(java.util.Locale.ROOT);
@@ -120,6 +130,8 @@ public final class Data {
         public float elapsedS;
         public String diagnostic = "ok";
         public String detail = "";
+        /** True when the list came from the phone's own radio through root. */
+        public boolean rootRadio;
     }
 
     /** One client station seen in monitor RX (airodump-ng style). */
@@ -299,6 +311,11 @@ public final class Data {
         /** Where the user finds it: Download/&lt;folder&gt;/&lt;name&gt;. */
         public String publicPath = "";
         public String publicUri = "";
+        /** Beacon + M1 EAPOL frames of this harvest as a libpcap capture. */
+        public String pcapPath = "";
+        /** Where the pcap was copied for the user: Download/&lt;folder&gt;/pcap/&lt;name&gt;. */
+        public String publicPcapPath = "";
+        public String publicPcapUri = "";
         public float elapsedS;
         public int attempts;
         public List<String> notes = new ArrayList<>();
@@ -314,6 +331,19 @@ public final class Data {
                 return publicPath;
             }
             return path == null ? "" : path;
+        }
+
+        public boolean hasPcap() {
+            return (publicPcapPath != null && !publicPcapPath.trim().isEmpty())
+                    || (pcapPath != null && !pcapPath.trim().isEmpty());
+        }
+
+        /** The capture (.pcap) path the upload flow reads, or "". */
+        public String displayPcapPath() {
+            if (publicPcapPath != null && !publicPcapPath.trim().isEmpty()) {
+                return publicPcapPath;
+            }
+            return pcapPath == null ? "" : pcapPath;
         }
     }
 

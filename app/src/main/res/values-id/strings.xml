@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="lang_de">Deutsch</string>
     <string name="lang_it">Italiano</string>
@@ -6,18 +6,18 @@
     <string name="lang_id">Bahasa Indonesia</string>
 
     <string name="scan_title">Pindai jaringan</string>
-    <string name="scan_adapter_none">Tidak ada adaptor terhubung</string>
+    <string name="scan_adapter_none">Tidak ada adaptor yang terhubung</string>
     <string name="scan_adapter_unsupported">Adaptor tidak didukung: %1$s</string>
-    <string name="scan_adapter_unsupported_short">Adaptor tidak didukung terpasang</string>
+    <string name="scan_adapter_unsupported_short">Adaptor yang terhubung tidak didukung</string>
     <string name="scan_adapter_named">Adaptor: %1$s</string>
     <string name="scan_count_zero">Belum ada yang ditemukan</string>
     <string name="scan_count_many">%1$d jaringan</string>
     <string name="scan_btn_scan">Pindai</string>
     <string name="scan_btn_scanning">Memindai…</string>
-    <string name="scan_next_in">berikutnya dalam %1$d dtk</string>
+    <string name="scan_next_in">pemindaian berikutnya dalam %1$d dtk</string>
     <string name="scan_waiting">Membuka adaptor USB…</string>
-    <string name="scan_empty_title">Belum ada apa-apa</string>
-    <string name="scan_empty_body">Sambungkan adaptor Wi-Fi USB yang didukung ke ponsel dengan kabel OTG, lalu ketuk Pindai.</string>
+    <string name="scan_empty_title">Belum ada jaringan yang ditemukan</string>
+    <string name="scan_empty_body">Sambungkan adaptor Wi-Fi USB yang didukung ke ponsel menggunakan kabel OTG, atau gunakan Wi-Fi bawaan ponsel dengan akses root. Lalu ketuk “Pindai”.</string>
     <string name="scan_hidden">(tersembunyi)</string>
     <string name="scan_ch">saluran %1$d</string>
     <string name="scan_dbm">%1$d dBm</string>
@@ -41,14 +41,14 @@
 
     <string name="sheet_title">Detail jaringan</string>
     <string name="sheet_capture">Tangkap handshake WPA</string>
-    <string name="sheet_capture_sub">Tunggu perangkat terhubung.</string>
+    <string name="sheet_capture_sub">Tunggu hingga klien menyelesaikan autentikasi.</string>
     <string name="sheet_attack">Serangan PixieDust</string>
-    <string name="sheet_attack_sub">Memanfaatkan celah WPS.</string>
-    <string name="details_start">Jalankan satu percobaan</string>
+    <string name="sheet_attack_sub">Memanfaatkan kerentanan pada protokol WPS.</string>
+    <string name="details_start">Mulai satu percobaan</string>
 
     <string name="success_title">Berhasil</string>
-    <string name="success_psk">Kata sandi Wi-Fi berhasil diambil</string>
-    <string name="success_pin">PIN WPS berhasil diambil</string>
+    <string name="success_psk">Kata sandi Wi-Fi berhasil dipulihkan</string>
+    <string name="success_pin">PIN WPS berhasil dipulihkan</string>
     <string name="result_title">Hasil</string>
     <string name="result_pin_label">PIN WPS</string>
     <string name="result_psk_label">Kata sandi Wi-Fi</string>
@@ -60,10 +60,10 @@
     <string name="update_later">Nanti</string>
     <string name="update_checking">Memeriksa pembaruan…</string>
     <string name="update_check_current">Anda sudah memakai versi terbaru.</string>
-    <string name="update_check_failed">Tidak dapat memeriksa pembaruan. Periksa koneksi lalu coba lagi.</string>
+    <string name="update_check_failed">Pembaruan tidak dapat diperiksa. Periksa koneksi lalu coba lagi.</string>
 
     <string name="tg_prompt_title">PixieCoreX di Telegram</string>
-    <string name="tg_prompt_body">Berita, tips, dan bantuan ada di grup Telegram. Mau bergabung?</string>
+    <string name="tg_prompt_body">Dapatkan berita, tips, dan bantuan di grup Telegram. Ingin bergabung?</string>
     <string name="tg_prompt_join">Gabung</string>
     <string name="tg_prompt_later">Nanti</string>
 

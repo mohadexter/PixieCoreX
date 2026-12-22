@@ -115,6 +115,23 @@ def disassoc_reason(frame: bytes) -> str:
     code = int.from_bytes(frame[24:26], "little")
     return reason_description(code)
 
+
+def frame_addrs(frame: bytes) -> tuple:
+    """(destination, source) of an 802.11 frame, or (b'', b'') if the header is short."""
+    if len(frame) < 16:
+        return b"", b""
+    return frame[4:10], frame[10:16]
+
+
+def is_for_us(frame: bytes, our_mac: bytes) -> bool:
+    """True when a DEAUTH/DISASSOC is addressed to us.
+
+    Monitor mode hears every station on the channel, so a client leaving another
+    (or the same) BSS must not be read as the AP tearing *our* session down.
+    """
+    dest, _src = frame_addrs(frame)
+    return dest == our_mac
+
 # 802.11 management subtypes, so the WPS trace can name a frame the AP sends us but that
 # isn't WSC (a DISASSOC/DEAUTH = the AP kicking us; the rest are the assoc handshake).
 _MGMT_SUBTYPES = {
@@ -315,6 +332,10 @@ class WpsRegistrar:
                              if kind in ("mgmt/DISASSOC", "mgmt/DEAUTH") else "")
                     self.log(f"[!] Unexpected frame {tag}{extra} from AP ({len(frame)}B)")
                 if kind in ("mgmt/DISASSOC", "mgmt/DEAUTH"):
+                    if not is_for_us(frame, self.our_mac):
+                        # Another station leaving (any BSS on this channel) is not
+                        # our session being torn down; keep waiting for the AP.
+                        continue
                     # The association is gone: resending into it only earns more
                     # class-2/3 kicks, and no PIN verdict can be read off a dead link.
                     # Before M1 this is the AP refusing an external registrar outright.

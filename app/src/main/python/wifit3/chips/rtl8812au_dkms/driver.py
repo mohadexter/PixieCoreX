@@ -106,8 +106,19 @@ class Rtl8812auDkmsDriver(Driver):
         try:
             dev.set_configuration()
         except usb.core.USBError as e:
-            raise IOError(f"set_configuration failed: {e}") from e
-        usb.util.claim_interface(dev, 0)
+            # The wrapped Android fd is already configured (interface 0 is claimed
+            # by UsbOtg), so the kernel replies EBUSY; that is not a real failure.
+            if getattr(e, "errno", None) != 16:
+                raise IOError(f"set_configuration failed: {e}") from e
+            logger.debug("set_configuration: device already configured (%s)", e)
+        try:
+            usb.util.claim_interface(dev, 0)
+        except usb.core.USBError as e:
+            if getattr(e, "errno", None) == 16:
+                raise IOError(
+                    "interface 0 is still claimed by another USB driver; unplug the "
+                    "adapter, wait 5 s, then plug it back in") from e
+            raise
         logger.debug("claimed USB interface 0")
 
     async def connect(self, progress_cb: Optional[ProgressCallback] = None) -> bool:

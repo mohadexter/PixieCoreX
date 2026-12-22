@@ -1041,7 +1041,9 @@ public class CrackActivity extends AppCompatActivity implements WpaCracker.Liste
             if (code != HttpURLConnection.HTTP_OK) {
                 throw new IllegalStateException("HTTP " + code);
             }
-            long total = conn.getContentLengthLong();
+            long total = Build.VERSION.SDK_INT >= Build.VERSION_CODES.N
+                    ? conn.getContentLengthLong()
+                    : conn.getContentLength();
             try (InputStream in = conn.getInputStream();
                  FileOutputStream out = new FileOutputStream(dest)) {
                 byte[] buffer = new byte[128 * 1024];

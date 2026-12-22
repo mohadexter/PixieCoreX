@@ -70,6 +70,7 @@ public class SplashActivity extends AppCompatActivity {
     @Override
     public void onBackPressed() {
         handler.removeCallbacks(open);
+        super.onBackPressed();
         openScan();
     }
 

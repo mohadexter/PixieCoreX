@@ -1,5 +1,6 @@
 package ma.pixiedust.app.ui;
 
+import androidx.core.content.ContextCompat;
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
 import android.content.Intent;
@@ -11,7 +12,6 @@ import android.view.WindowManager;
 import android.view.animation.LinearInterpolator;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -187,7 +187,11 @@ public class AuditActivity extends AppCompatActivity implements Repo.Listener {
         switch (tool) {
             case "pbc":
                 pbcSuccessShown = false;
-                repo.runPbc(ap);
+                if (ap.rootRadio) {
+                    repo.runRootPbc(ap);
+                } else {
+                    repo.runPbc(ap);
+                }
                 break;
             case "decloak":
                 repo.runDecloak(ap);
@@ -515,9 +519,9 @@ public class AuditActivity extends AppCompatActivity implements Repo.Listener {
 
         b.resultIcon.setVisibility(View.VISIBLE);
         b.resultIcon.setImageResource(iconRes);
-        b.resultIcon.setImageTintList(ColorStateList.valueOf(getColor(colorRes)));
-        b.resultTitle.setTextColor(getColor(colorRes));
-        b.resultCard.setCardBackgroundColor(getColor(bgRes));
+        b.resultIcon.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, colorRes)));
+        b.resultTitle.setTextColor(ContextCompat.getColor(this, colorRes));
+        b.resultCard.setCardBackgroundColor(ContextCompat.getColor(this, bgRes));
         b.resultTitle.setText(title);
         b.resultText.setText(android.text.TextUtils.join("\n", lines));
         b.resultCard.setVisibility(View.VISIBLE);

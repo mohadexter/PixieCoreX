@@ -59,6 +59,10 @@ class Handshake:
     pmkid_akm: Optional[int] = None
     # Key descriptor version of the M1 that carried the PMKID (3 = PSK-SHA256, 2 = PSK).
     pmkid_key_descriptor_version: Optional[int] = None
+    # Raw 802.11 M1 frame that carried the PMKID KDE and its capture time,
+    # kept so a PMKID harvest can also be written as a .pcap capture file.
+    pmkid_raw: Optional[bytes] = None
+    pmkid_ts: float = 0.0
 
     # The AP's offered AKM suites (00-0F-AC:N) from its beacon RSN IE, the fallback
     # when a frame's own AKM is unknown. See crack.handshake.

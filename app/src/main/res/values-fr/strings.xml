@@ -1,23 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
 
     <string name="app_name">PixieCoreX</string>
 
-    <!-- ================= Scan ================= -->
-    <string name="scan_title">Scanner le réseau</string>
+    
+    <string name="scan_title">Analyser les réseaux</string>
     <string name="scan_adapter_none">Aucun adaptateur connecté</string>
     <string name="scan_adapter_unsupported">Adaptateur non pris en charge : %1$s</string>
     <string name="scan_adapter_unsupported_short">Adaptateur non pris en charge</string>
     <string name="scan_adapter_named">Adaptateur : %1$s</string>
     <string name="scan_count_zero">Rien pour le moment</string>
     <string name="scan_count_many">%1$d réseau(x)</string>
-    <string name="scan_last_scan">%1$d AP · %2$d beacon · %3$s</string>
+    <string name="scan_last_scan">%1$d points d’accès · %2$d balises · %3$s</string>
     <string name="scan_btn_scan">Balayer</string>
     <string name="scan_btn_scanning">Balayage…</string>
     <string name="scan_next_in">Suivant dans %1$d s</string>
     <string name="scan_waiting">Ouverture de l’adaptateur USB…</string>
     <string name="scan_empty_title">Rien pour le moment</string>
-    <string name="scan_empty_body">Branchez un adaptateur Wi-Fi USB pris en charge dans le téléphone avec un câble OTG, puis touchez Balayer.</string>
+    <string name="scan_empty_body">Branchez un adaptateur Wi-Fi USB compatible à l’aide d’un câble OTG, ou utilisez le Wi-Fi du téléphone avec les droits root, puis touchez Analyser.</string>
     <string name="scan_hidden">(masqué)</string>
     <string name="scan_ch">Canal %1$d</string>
     <string name="scan_dbm">%1$d dBm</string>
@@ -33,38 +33,39 @@
     <string name="cd_logo">PixieCoreX</string>
     <string name="cd_signal">Intensité du signal</string>
 
-    <!-- ================= Errors ================= -->
+    
     <string name="err_title">Une erreur s’est produite</string>
     <string name="err_details_show">Détails techniques</string>
     <string name="btn_retry">Réessayer</string>
     <string name="err_usb_permission">L’accès USB a été refusé. Touchez le bouton et autorisez l’adaptateur.</string>
     <string name="err_no_device">Aucun adaptateur USB sur le port OTG.</string>
-    <string name="err_no_driver">Aucun pilote ne correspond à cet adaptateur.</string>
-    <string name="err_driver_mismatch">Le pilote imposé ne correspond pas à l’adaptateur. Réinitialisez le contournement.</string>
+    <string name="err_no_driver">Aucun pilote compatible avec cet adaptateur.</string>
+    <string name="err_driver_mismatch">Le pilote imposé n’est pas compatible avec cet adaptateur. Réinitialisez la sélection manuelle.</string>
     <string name="err_wrong_interface">Mauvaise interface USB. Débranchez l’adaptateur, puis rebranchez-le.</string>
-    <string name="err_firmware">Firmware absent ou corrompu pour cette puce.</string>
+    <string name="err_firmware">Le micrologiciel de cette puce est absent ou endommagé.</string>
     <string name="err_zerocd">L’adaptateur est en mode CD-ROM. Éjectez-le, puis rebranchez-le.</string>
     <string name="err_libusb">La couche USB a échoué. Rebranchez l’adaptateur.</string>
     <string name="err_interface_claim">Impossible de réserver l’interface USB. Rebranchez l’adaptateur.</string>
     <string name="err_driver_init">Le pilote n’a pas pu démarrer sur cet adaptateur.</string>
     <string name="err_rfkill_off">L’adaptateur signale son interrupteur radio sur off. Allumez l’interrupteur ou rebranchez l’adaptateur sur un autre port USB.</string>
     <string name="err_zero_frames">L’adaptateur s’est ouvert, mais aucun trame radio n’est arrivé.</string>
-    <string name="err_no_beacons">J’ai reçu %1$d trames, mais aucun point d’accès n’a pu être décodé.</string>
+    <string name="err_no_beacons">%1$d trames reçues, mais aucun point d’accès n’a pu être décodé.</string>
     <string name="err_scan_empty">Aucun réseau Wi-Fi dans ce balayage.</string>
     <string name="err_wps_locked">Le point d’accès signale un verrouillage WPS.</string>
-    <string name="err_m1m3_timeout">Le point d’accès n’a pas répondu au handshake WPS dans les temps.</string>
+    <string name="err_m1m3_timeout">Le point d’accès n’a pas répondu à l’échange WPS dans le délai imparti.</string>
     <string name="err_assoc_failed">L’association au point d’accès a échoué.</string>
-    <string name="err_no_m1">Le routeur n’a pas commencé une nouvelle session WPS. Attendez une minute, puis réessayez.</string>
+    <string name="err_no_m1">Le routeur n’a pas démarré de nouvelle session WPS. Attendez environ une minute, puis réessayez.</string>
     <string name="err_offline_crack">Pixie Dust n’a pas pu récupérer ce PIN. La moitié avant est dans les détails.</string>
     <string name="err_engine">Le moteur PixieCoreX a rencontré une erreur interne.</string>
     <string name="err_verify_rejected">Le point d’accès a rejeté le PIN.</string>
-    <string name="err_pin_ok_no_credential">Le PIN est valide, mais le point d’accès n’a renvoyé aucun mot de passe.</string>
+    <string name="err_pin_ok_no_credential">Le code PIN est valide, mais le point d’accès n’a renvoyé aucun mot de passe.</string>
     <string name="err_m7_decrypt">Impossible de décrypter le message final qui porte le mot de passe.</string>
     <string name="err_verify_timeout">La transaction WPS de vérification a expiré.</string>
     <string name="err_usb_detached">L’adaptateur a été déconnecté.</string>
     <string name="err_internal">Erreur inattendue. Voyez les détails.</string>
+    <string name="err_root_no_wps">Le wpa_supplicant de ce téléphone a été compilé sans prise en charge du WPS : la radio interne ne peut pas exécuter PixieDust. Un adaptateur USB en mode moniteur reste possible.</string>
 
-    <!-- ================= Details ================= -->
+    
     <string name="details_title">Réseau</string>
     <string name="details_bssid">BSSID</string>
     <string name="details_channel">Canal</string>
@@ -74,18 +75,18 @@
     <string name="details_security">Sécurité</string>
     <string name="details_vendor">Fabricant</string>
     <string name="details_wps_on">WPS %1$s</string>
-    <string name="details_section_plan">Ce que fait l’opération</string>
-    <string name="details_step1">1. Ouvre l’adaptateur et capte le handshake WPS M1 → M3.</string>
-    <string name="details_step2">2. Restitue le PIN hors ligne avec Pixie Dust.</string>
-    <string name="details_step3">3. Envoie une seule transaction WPS pour vérifier le PIN et récupérer le PSK.</string>
-    <string name="details_step4">4. Sans nouvelle tentative et sans dépasser le verrou : une seule tentative par lancement.</string>
+    <string name="details_section_plan">Déroulement de l’opération</string>
+    <string name="details_step1">1. Capture de l’échange WPS (M1–M3).</string>
+    <string name="details_step2">2. Recherche du code PIN hors ligne avec Pixie Dust.</string>
+    <string name="details_step3">3. Vérification du code PIN et récupération de la clé PSK.</string>
+    <string name="details_step4">4. Une seule tentative par lancement, sans nouvelle tentative ni dépassement du verrou.</string>
     <string name="details_locked_title">WPS verrouillé signalé</string>
     <string name="details_locked_body">Le point d’accès signale un verrouillage. L’opération peut être rejetée ou épuiser la tentative restante.</string>
     <string name="details_options">Cette exécution</string>
     <string name="details_deep">Recherche hors ligne approfondie</string>
-    <string name="details_deep_hint">Modèles PRNG supplémentaires : plus lent, mais plus large.</string>
-    <string name="details_verify">Récupérer le PSK maintenant</string>
-    <string name="details_verify_hint">Une transaction WPS juste pour confirmer le PIN et en demander le PSK.</string>
+    <string name="details_deep_hint">Modèles PRNG supplémentaires : plus lents, mais couvrant davantage de cas.</string>
+    <string name="details_verify">Récupérer la PSK maintenant</string>
+    <string name="details_verify_hint">Vérifier le code PIN et récupérer la clé PSK.</string>
     <string name="details_start">Lancer l’opération</string>
     <string name="details_blocked_title">Ce réseau ne peut pas être ciblé</string>
     <string name="details_blocked_no_wps">Ce réseau ne propose pas de WPS.</string>
@@ -97,7 +98,7 @@
     <string name="details_consent_start">Lancer l’opération</string>
     <string name="details_footnote">Le PIN et le mot de passe sont conservés sur cet appareil dans votre historique privé ; ils ne sont jamais envoyés sur Internet ni écrits dans les journaux.</string>
 
-    <!-- ================= Attack ================= -->
+    
     <string name="attack_title">L’opération</string>
     <string name="attack_running_title">En cours sur %1$s</string>
     <string name="attack_step_usb">Adaptateur</string>
@@ -113,21 +114,21 @@
     <string name="attack_cancel_body">L’adaptateur se libère immédiatement ; aucune nouvelle tentative n’est faite.</string>
     <string name="attack_keep_open">Laisser cet écran ouvert et l’adaptateur branché.</string>
 
-    <!-- ================= Result ================= -->
+    
     <string name="result_title">Résultat</string>
-    <string name="result_pin_label">WPS PIN</string>
+    <string name="result_pin_label">Code PIN WPS</string>
     <string name="result_psk_label">Mot de passe Wi-Fi</string>
     <string name="result_copy">Copier</string>
     <string name="result_copied">Copié</string>
-    <string name="result_psk_pending">Le PIN a été accepté, mais le point d’accès n’a pas renvoyé de PSK. Lancez la vérification directe pour l’obtenir.</string>
+    <string name="result_psk_pending">Le code PIN a été accepté, mais le routeur n’a pas renvoyé de clé PSK. Lancez la vérification en direct pour tenter de la récupérer.</string>
     <string name="result_psk_none">Aucun PSK obtenu.</string>
-    <string name="result_verify_again">Vérifier le PIN et récupérer le PSK</string>
-    <string name="result_rescan">Nouvelle balade</string>
+    <string name="result_verify_again">Vérifier le PIN et récupérer la PSK</string>
+    <string name="result_rescan">Nouvelle analyse</string>
     <string name="result_status_pin_psk">PIN et PSK récupérés</string>
-    <string name="result_status_pin_only">PIN récupéré · PSK absent</string>
+    <string name="result_status_pin_only">PIN récupéré · PSK non récupérée</string>
     <string name="result_status_failed">L’opération s’est arrêtée</string>
 
-    <!-- ================= Settings ================= -->
+    
     <string name="settings_title">Réglages</string>
     <string name="settings_scan_section">Balayage</string>
     <string name="settings_scan_timeout">Durée du balayage</string>
@@ -146,11 +147,11 @@
     <string name="settings_verify_body">Une transaction WPS de plus quand un PIN est trouvé.</string>
     <string name="settings_language_section">Langue</string>
     <string name="settings_language_system">Suivre le système</string>
-    <string name="settings_language_note">L’anglais, le français, l’arabe, l’espagnol, le portugais, le russe, le chinois et le turc sont inclus. Android 13+ permet aussi de choisir la langue par application.</string>
+    <string name="settings_language_note">L’anglais, le français, l’arabe, l’espagnol, le portugais, le russe, le chinois, l’allemand, l’italien, le japonais et l’indonésien sont inclus. Android 13+ permet aussi de choisir la langue par application.</string>
     <string name="settings_language_change">Modifier</string>
     <string name="settings_driver_section">Adaptateur et pilote</string>
-    <string name="settings_chipset">Surcharge du jeu de puces</string>
-    <string name="settings_chipset_auto">Détection automatique</string>
+    <string name="settings_chipset">Sélection manuelle du chipset</string>
+    <string name="settings_chipset_auto">Détection automatique du chipset</string>
     <string name="settings_reset">Réinitialiser les surcharges</string>
     <string name="settings_open_drivers">Ouvrir le diagnostic de l’adaptateur</string>
     <string name="settings_about_row">À propos de PixieCoreX</string>
@@ -163,11 +164,11 @@
     <string name="lang_zh">中文</string>
     <string name="lang_tr">Türkçe</string>
 
-    <!-- Stockage des handshakes -->
+    
     <string name="settings_storage_section">Stockage des handshakes</string>
     <string name="settings_storage_body">Les fichiers pcap capturés sont écrits ici, hors de Android/data, pour qu’un gestionnaire de fichiers puisse les ouvrir.</string>
     <string name="settings_folder_change">Changer de dossier</string>
-    <string name="settings_folder_default">Download/Hanshake (par défaut)</string>
+    <string name="settings_folder_default">Download/Handshake (par défaut)</string>
     <string name="settings_folder_pick">Choisir un autre dossier…</string>
     <string name="settings_folder_custom">Nom de dossier personnalisé…</string>
     <string name="settings_folder_name_title">Nom du dossier</string>
@@ -179,13 +180,13 @@
     <string name="settings_updates_body">Vérifie GitHub au lancement lorsque vous êtes en ligne. Rien n’est téléchargé ni installé sans votre accord.</string>
     <string name="settings_check_updates">Vérifier les mises à jour</string>
 
-    <!-- ================= Drivers ================= -->
+    
     <string name="drivers_title">Adaptateur</string>
     <string name="drivers_connected_title">Adaptateur connecté</string>
     <string name="drivers_none_title">Aucun adaptateur</string>
     <string name="drivers_none_body">Branchez un adaptateur Wi-Fi USB pris en charge via un câble OTG.</string>
     <string name="drivers_supported">Pris en charge</string>
-    <string name="drivers_unknown">Inconnu</string>
+    <string name="drivers_unknown">Absent de la liste</string>
     <string name="drivers_permission">Autoriser l’accès USB</string>
     <string name="drivers_test">Lancer le test du pilote</string>
     <string name="drivers_testing">Lancement du test du pilote…</string>
@@ -194,7 +195,7 @@
     <string name="drivers_list_hint">Les noms de puces et plages proviennent des pilotes intégrés.</string>
     <string name="drivers_vidpid">0x%1$s</string>
 
-    <!-- ================= Disclaimer ================= -->
+    
     <string name="disclaimer_title">Avant de commencer</string>
     <string name="disclaimer_kicker">Lisez jusqu’à la fin, puis cochez la case - l’appli ne le redemandera plus</string>
     <string name="disclaimer_body">PixieCoreX est un outil d’audit de sécurité Wi-Fi pour la technique WPS Pixie Dust, avec un craqueur WPA hors ligne par dictionnaire. Ces conditions constituent l’intégralité de l’accord entre vous et l’application. Lisez-les jusqu’à la fin, cochez la case, puis continuez.
@@ -254,7 +255,7 @@
     <string name="disclaimer_accept">Continuer</string>
     <string name="disclaimer_decline">Quitter</string>
 
-    <!-- ================= About ================= -->
+    
     <string name="about_title">À propos de PixieCoreX</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_body">Petite appli à usage unique : récupérer le WPS PIN avec Pixie Dust, puis le vérifier une fois sur le point d’accès.</string>
@@ -266,7 +267,7 @@
     <string name="about_licence">GPL-3.0 — la licence complète est fournie avec l’archive source.</string>
     <string name="about_close">Fermer</string>
 
-    <!-- Mise à jour facultative intégrée -->
+    
     <string name="update_channel_name">Mises à jour</string>
     <string name="update_title">Mise à jour disponible</string>
     <string name="update_body">PixieCoreX %1$s est disponible. Vous utilisez %2$s. Rien ne change tant que vous ne l\'installez pas.</string>
@@ -297,7 +298,7 @@
     <string name="about_telegram_support">Rejoindre l’assistance Telegram</string>
     <string name="about_support_project">Soutenir le projet</string>
 
-    <!-- ================= Support / donations ================= -->
+    
     <string name="support_title">Soutenir le projet</string>
     <string name="support_body">Si PixieCoreX vous est utile, vous pouvez aider à le garder indépendant : copiez une adresse ci-dessous et envoyez le montant de votre choix. Merci.</string>
     <string name="support_copy">Copier</string>
@@ -333,7 +334,7 @@
     <string name="install_failed_to_open">Impossible d\'ouvrir l\'installateur.</string>
     <string name="install_starting">Démarrage de l\'installateur…</string>
 
-    <!-- ================= Service ================= -->
+    
     <string name="service_channel">L’opération</string>
     <string name="service_title">PixieCoreX travaille</string>
     <string name="service_text">Garder l’adaptateur branché</string>
@@ -342,7 +343,7 @@
     <string name="generic_cancel">Annuler</string>
     <string name="generic_close">Fermer</string>
 
-    <!-- ================= USB engine ================= -->
+    
     <string name="drivers_engine_title">Moteur USB</string>
     <string name="drivers_engine_ok">libusb %1$s · %2$s</string>
     <string name="drivers_engine_fail">libusb n’a pas chargé</string>
@@ -427,12 +428,12 @@
     <string name="success_hint">Conservé aussi dans l’historique privé de l’appli.</string>
     <string name="success_crack">Casseur WPA</string>
 
-    <!-- ================= Modèle du routeur ================= -->
+    
     <string name="device_vendor_model">%1$s · %2$s</string>
     <string name="result_table_model">Modèle</string>
     <string name="result_model_unknown">Modèle inconnu</string>
 
-    <!-- ================= Validation du handshake ================= -->
+    
     <string name="handshake_valid_title">Handshake valide capturé</string>
     <string name="handshake_valid_sub">Enregistré dans %1$s</string>
     <string name="handshake_pair_line">Paire %1$s · %2$d paire(s) cassable(s) · client %3$s</string>
@@ -440,14 +441,14 @@
     <string name="handshake_no_valid_sub">Rien n’a été enregistré. %1$s</string>
     <string name="handshake_no_valid_reason">Aucune paire de handshake exploitable n’a été capturée.</string>
 
-    <!-- ================= Dialogues de réussite ================= -->
+    
     <string name="hs_dialog_title">Handshake enregistré</string>
     <string name="hs_dialog_body">Un handshake complet a été validé puis écrit dans ce fichier.</string>
     <string name="hs_dialog_open">Ouvrir le fichier</string>
     <string name="hs_dialog_open_failed">Aucune application n’a pu ouvrir ce fichier. Le chemin a été copié.</string>
     <string name="success_dialog_copy">Copier</string>
 
-    <!-- ================= Historique ================= -->
+    
     <string name="history_title">Historique</string>
     <string name="cd_history">Historique</string>
     <string name="history_empty_title">Rien d’enregistré</string>
@@ -468,9 +469,9 @@
     <string name="history_empty_pixie_body">Les réseaux où PixieDust a récupéré un PIN ou le mot de passe apparaissent ici.</string>
     <string name="history_clear_pixie_confirm">Supprimer les résultats PixieDust ?</string>
 
-    <!-- ================= Cracker ================= -->
-    <string name="crack_entry_title">Craqueur WPA hors ligne</string>
-    <string name="crack_entry_sub">Tester un fichier .hc22000 avec une liste de mots</string>
+    
+    <string name="crack_entry_title">Outil de test WPA hors ligne</string>
+    <string name="crack_entry_sub">Tester un fichier .hc22000 avec une liste de mots de passe</string>
     <string name="crack_section">Craqueur WPA par liste de mots</string>
     <string name="crack_hashes_title">Empreintes</string>
     <string name="crack_hashes_none">Aucun fichier d\'empreintes</string>
@@ -540,7 +541,7 @@
     <string name="crack_mask_invalid">Ce masque n\'est pas valide.</string>
     <string name="crack_mask_too_big">Un masque aussi grand prend des heures. Restez sous %1$s candidats.</string>
 
-    <!-- ================= Tools ================= -->
+    
     <string name="tools_section">Outils</string>
     <string name="tools_title">Outils</string>
     <string name="tools_sub">Outils hors ligne et préférences</string>
@@ -603,7 +604,7 @@
     <string name="cd_tools">Outils</string>
     <string name="cd_menu">Menu</string>
 
-    <!-- ================= Test de craquage ================= -->
+    
     <string name="speed_title">Test de craquage</string>
     <string name="speed_running">Test en cours…</string>
     <string name="speed_start">Lancer le test</string>
@@ -612,7 +613,7 @@
     <string name="speed_result_caption">essais par seconde</string>
     <string name="speed_failed">Le test de vitesse a échoué sur cet appareil.</string>
 
-    <!-- ================= PMKID and sheets ================= -->
+    
     <string name="disclaimer_scroll_hint">Faites défiler jusqu’en bas, puis cochez la case</string>
     <string name="handshake_hash_sub">hc22000 : %1$s</string>
     <string name="sheet_sub_pmkid">hashcat -m 22000</string>

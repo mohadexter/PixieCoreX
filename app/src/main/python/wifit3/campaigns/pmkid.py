@@ -119,6 +119,11 @@ class PmkidHarvestAttack(Campaign):
         self.log = log or (lambda m: None)
         self.fail_reason: Optional[PmkidFail] = None
         self.pmkid: Optional[bytes] = None
+        # Raw M1 frame carrying the PMKID plus the AP beacon, so the same
+        # harvest can be saved as a capture (.pcap) as well as a hash line.
+        self.pmkid_frame: Optional[bytes] = None
+        self.pmkid_frame_ts: float = 0.0
+        self.beacon_frame: Optional[bytes] = None
         # The Assoc RSN IE (single AKM=PSK), rebuilt from the AP's ciphers.
         self._assoc_rsn_ie: bytes = GENERIC_RSN_IE
 
@@ -225,6 +230,15 @@ class PmkidHarvestAttack(Campaign):
                                 self.log("[bold]M1[/bold] received: "
                                          "[bright_green]PMKID present[/bright_green]")
                                 self.pmkid = hs.pmkid
+                                self.pmkid_frame = getattr(hs, "pmkid_raw", None)
+                                self.pmkid_frame_ts = float(
+                                    getattr(hs, "pmkid_ts", 0.0) or time.time())
+                                ap_state = self.array.access_points.get(
+                                    self.target.bssid.lower())
+                                beacon = (getattr(hs, "beacon_frame", None)
+                                          or getattr(ap_state, "last_beacon_frame", None)
+                                          or getattr(self.target, "last_beacon_frame", None))
+                                self.beacon_frame = bytes(beacon) if beacon else None
                                 return
                             self.fail_reason = PmkidFail.NO_KDE
                             logger.info(

@@ -3,10 +3,19 @@
 
     <uses-feature
         android:name="android.hardware.usb.host"
-        android:required="true" />
+        android:required="false" />
 
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <!-- The optional update downloads inside the app in a dataSync foreground
+         service; it is not handed to the system DownloadManager. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- Required by Android 14+ for the connectedDevice foreground type; the
+         app actually toggles the radio through root, never through WifiManager. -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <!-- Only needed by the Android 5.x framework scan (no wpa_cli on those
+         ROMs); newer versions keep scanning through the supplicant. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.VIBRATE" />
@@ -124,17 +133,20 @@
             android:exported="false"
             android:launchMode="singleTop" />
 
-        <!-- DownloadManager tells us when the optional update APK has landed.
-             The broadcast comes from the downloads provider, so it must be
-             exported; every field is re-checked against DownloadManager and the
-             APK signature before anything is offered to the installer. -->
+        <!-- PackageInstaller session callback and the Cancel action on the
+             in-app update notification. Only explicit same-app intents reach
+             it, so it is not exported. -->
         <receiver
             android:name=".core.UpdateReceiver"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.DOWNLOAD_COMPLETE" />
-            </intent-filter>
-        </receiver>
+            android:exported="false" />
+
+        <!-- Downloads the optional update APK straight into app-private
+             storage with an ordinary HTTPS request; progress is shown both in
+             the app and in the ongoing notification. -->
+        <service
+            android:name=".service.UpdateService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
 
         <service
             android:name=".service.AttackService"

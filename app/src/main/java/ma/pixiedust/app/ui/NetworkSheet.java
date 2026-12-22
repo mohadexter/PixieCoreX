@@ -42,11 +42,23 @@ public final class NetworkSheet {
                 ? activity.getString(R.string.details_clients, ap.clients)
                 : activity.getString(R.string.details_clients_none));
 
-        boolean capturable = ap.channel >= 1 && ap.channel <= 14;
+        // A row from the phone's own radio runs OneShot (PixieDust via the
+        // supplicant): no adapter, no monitor mode.
+        if (ap.rootRadio) {
+            b.sheetRadioNote.setVisibility(View.VISIBLE);
+            b.sheetRadioNote.setText(R.string.details_root_note);
+            b.sheetAttackTitle.setText(R.string.sheet_attack_root);
+            b.sheetAttackSub.setText(R.string.sheet_attack_root_sub);
+        }
+
+        boolean capturable = !ap.rootRadio && ap.channel >= 1 && ap.channel <= 14;
         b.cardSheetCapture.setEnabled(capturable);
         b.cardSheetCapture.setAlpha(capturable ? 1f : 0.45f);
         b.cardSheetCapture.setOnClickListener(v -> {
             if (!capturable) {
+                Ui.toast(activity, ap.rootRadio
+                        ? R.string.details_root_no_monitor
+                        : R.string.details_blocked_channel);
                 return;
             }
             dialog.dismiss();
@@ -70,7 +82,9 @@ public final class NetworkSheet {
         b.cardSheetPmkid.setAlpha(pmkidable ? 1f : 0.45f);
         b.cardSheetPmkid.setOnClickListener(v -> {
             if (!pmkidable) {
-                Ui.toast(activity, R.string.pmkid_blocked);
+                Ui.toast(activity, ap.rootRadio
+                        ? R.string.details_root_no_monitor
+                        : R.string.pmkid_blocked);
                 return;
             }
             dialog.dismiss();
@@ -80,8 +94,9 @@ public final class NetworkSheet {
         boolean channelOk = ap.channel >= 1 && ap.channel <= 14;
         wireOption(b.cardAuditPbc, channelOk && ap.wps && !ap.isHidden(),
                 () -> openAudit(activity, dialog, ap, "pbc"));
-        wireOption(b.cardAuditDecloak, channelOk && ap.isHidden(),
+        wireOption(b.cardAuditDecloak, !ap.rootRadio && channelOk && ap.isHidden(),
                 () -> openAudit(activity, dialog, ap, "decloak"));
+        // The evil-twin check only compares rows already in the scan.
         wireOption(b.cardAuditEvilTwin, !ap.isHidden(),
                 () -> openAudit(activity, dialog, ap, "eviltwin"));
 
@@ -111,7 +126,10 @@ public final class NetworkSheet {
      * starts the single attempt straight away, there is no plan page any more.
      */
     private static void confirmAttack(Activity activity, Data.AccessPoint ap) {
-        String message = activity.getString(R.string.details_consent_body,
+        int body = ap.rootRadio
+                ? R.string.details_consent_body_root
+                : R.string.details_consent_body;
+        String message = activity.getString(body,
                 ap.displayName(activity.getString(R.string.scan_hidden)));
         if (ap.locked) {
             message = message + "\n\n" + activity.getString(R.string.details_consent_locked);

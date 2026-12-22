@@ -2,11 +2,16 @@ package ma.pixiedust.app.ui;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.res.Configuration;
+import android.os.Build;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.core.content.ContextCompat;
+import androidx.core.widget.TextViewCompat;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -78,14 +83,21 @@ public final class WhatsNewDialog {
         list.setOrientation(LinearLayout.VERTICAL);
         scroll.addView(list);
 
-        boolean french = activity.getResources().getConfiguration()
-                .getLocales().get(0).getLanguage().startsWith("fr");
+        Configuration configuration = activity.getResources().getConfiguration();
+        String language;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            language = configuration.getLocales().get(0).getLanguage();
+        } else {
+            //noinspection deprecation
+            language = configuration.locale.getLanguage();
+        }
+        boolean french = language != null && language.startsWith("fr");
         if (blocks == null || blocks.isEmpty()) {
             list.addView(body(activity, activity.getString(R.string.update_no_notes)));
         } else {
             for (UpdateManifest.Version block : blocks) {
                 TextView header = new TextView(activity);
-                header.setTextAppearance(R.style.TextAppearance_PixieDust_Section);
+                TextViewCompat.setTextAppearance(header, R.style.TextAppearance_PixieDust_Section);
                 header.setText(block.date.isEmpty()
                         ? block.versionName : block.versionName + "  ·  " + block.date);
                 LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
@@ -128,8 +140,8 @@ public final class WhatsNewDialog {
 
     private static TextView body(Context context, String text) {
         TextView view = new TextView(context);
-        view.setTextAppearance(R.style.TextAppearance_PixieDust_Body);
-        view.setTextColor(context.getColor(R.color.ink_soft));
+        TextViewCompat.setTextAppearance(view, R.style.TextAppearance_PixieDust_Body);
+        view.setTextColor(ContextCompat.getColor(context, R.color.ink_soft));
         view.setText(text);
         view.setPadding(0, dp(context, 4), 0, 0);
         view.setLineSpacing(dp(context, 2), 1f);

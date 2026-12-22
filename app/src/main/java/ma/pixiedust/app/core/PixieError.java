@@ -32,11 +32,15 @@ public final class PixieError {
         NO_M1,
         OFFLINE_CRACK,
         ENGINE,
+        ENGINE_START,
         VERIFY_REJECTED,
         PIN_OK_NO_CREDENTIAL,
         M7_DECRYPT,
         VERIFY_TIMEOUT,
         USB_DETACHED,
+        ROOT_UNAVAILABLE,
+        SUPPLICANT_FAILED,
+        WPS_UNSUPPORTED,
         INTERNAL
     }
 
@@ -120,6 +124,8 @@ public final class PixieError {
                 return R.string.err_offline_crack;
             case ENGINE:
                 return R.string.err_engine;
+            case ENGINE_START:
+                return R.string.err_engine_start;
             case VERIFY_REJECTED:
                 return R.string.err_verify_rejected;
             case PIN_OK_NO_CREDENTIAL:
@@ -130,6 +136,12 @@ public final class PixieError {
                 return R.string.err_verify_timeout;
             case USB_DETACHED:
                 return R.string.err_usb_detached;
+            case ROOT_UNAVAILABLE:
+                return R.string.err_root_unavailable;
+            case SUPPLICANT_FAILED:
+                return R.string.err_supplicant_failed;
+            case WPS_UNSUPPORTED:
+                return R.string.err_root_no_wps;
             case INTERNAL:
             default:
                 return R.string.err_internal;

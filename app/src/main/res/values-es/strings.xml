@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
 
-    <!-- ================= Scan ================= -->
+    
     <string name="scan_title">Escanear red</string>
-    <string name="scan_adapter_none">Ningún adaptador conectado</string>
+    <string name="scan_adapter_none">No hay ningún adaptador conectado</string>
     <string name="scan_adapter_unsupported">Adaptador no compatible: %1$s</string>
-    <string name="scan_adapter_unsupported_short">Adaptador conectado no compatible</string>
+    <string name="scan_adapter_unsupported_short">El adaptador conectado no es compatible</string>
     <string name="scan_adapter_named">Adaptador: %1$s</string>
     <string name="scan_count_zero">Aún no hay nada</string>
     <string name="scan_count_many">%1$d redes</string>
@@ -13,8 +13,8 @@
     <string name="scan_btn_scanning">Escaneando…</string>
     <string name="scan_next_in">siguiente en %1$d s</string>
     <string name="scan_waiting">Abriendo el adaptador USB…</string>
-    <string name="scan_empty_title">Aún nada</string>
-    <string name="scan_empty_body">Conecta un adaptador Wi-Fi USB compatible al teléfono con un cable OTG y pulsa Escanear.</string>
+    <string name="scan_empty_title">No se han encontrado redes</string>
+    <string name="scan_empty_body">Conecta al teléfono un adaptador Wi-Fi USB compatible mediante un cable OTG, o usa el Wi-Fi del propio teléfono con acceso root. Después, pulsa «Escanear».</string>
     <string name="scan_hidden">(oculta)</string>
     <string name="scan_ch">canal %1$d</string>
     <string name="scan_dbm">%1$d dBm</string>
@@ -25,8 +25,8 @@
     <string name="btn_settings">Ajustes</string>
     <string name="cd_settings">Ajustes</string>
     <string name="cd_support">Soporte en Telegram</string>
-    <string name="crack_entry_title">Descifrador WPA sin conexión</string>
-    <string name="crack_entry_sub">Prueba un archivo .hc22000 con una lista de palabras</string>
+    <string name="crack_entry_title">Herramienta sin conexión para probar contraseñas WPA</string>
+    <string name="crack_entry_sub">Prueba un archivo .hc22000 con un diccionario de contraseñas</string>
 
     <string name="err_title">Algo salió mal</string>
     <string name="err_details_show">Detalles técnicos</string>
@@ -42,15 +42,15 @@
     <string name="settings_auto_title">Escaneo automático</string>
     <string name="settings_auto_body">Actualiza la lista mientras la app está abierta.</string>
     <string name="settings_all_title">Mostrar todas las redes</string>
-    <string name="settings_all_body">También muestra las redes sin WPS o WPA. Desactivado por defecto.</string>
+    <string name="settings_all_body">También muestra redes que no admiten WPS o WPA. Esta opción está desactivada de forma predeterminada.</string>
     <string name="settings_attack_section">Valores por defecto</string>
     <string name="settings_deep_title">Búsqueda profunda sin conexión</string>
-    <string name="settings_deep_body">Prueba modelos PRNG adicionales. Más lento, a veces decisivo.</string>
+    <string name="settings_deep_body">Prueba modelos PRNG adicionales. Es más lento, pero puede ayudar a encontrar el PIN.</string>
     <string name="settings_verify_title">Obtener la PSK en la misma ejecución</string>
-    <string name="settings_verify_body">Una transacción WPS extra cuando se encuentra un PIN.</string>
+    <string name="settings_verify_body">Realiza una transacción WPS adicional cuando se encuentra un PIN.</string>
     <string name="settings_language_section">Idioma</string>
     <string name="settings_language_system">Seguir el sistema</string>
-    <string name="settings_language_note">Se incluyen inglés, francés, árabe, español, portugués, ruso, chino y turco. Android 13+ también permite elegir el idioma por app.</string>
+    <string name="settings_language_note">Se incluyen inglés, francés, árabe, español, portugués, ruso, chino, alemán, italiano, japonés e indonesio. Android 13 o posterior también permite elegir el idioma de cada aplicación.</string>
     <string name="settings_language_change">Cambiar</string>
     <string name="settings_driver_section">Adaptador y controlador</string>
     <string name="settings_chipset">Forzar chipset</string>
@@ -67,12 +67,12 @@
 
     <string name="crack_section">Descifrador WPA por lista de palabras</string>
     <string name="crack_hashes_title">Hashes</string>
-    <string name="crack_hashes_none">Aún no hay archivo de hash</string>
-    <string name="crack_hashes_hint">Un archivo .hc22000, o un .pcap/.pcapng/.cap que se convierte primero.</string>
-    <string name="crack_pick_hashes">Elegir .hc22000 o captura</string>
+    <string name="crack_hashes_none">Todavía no hay ningún archivo de hashes</string>
+    <string name="crack_hashes_hint">Un archivo .hc22000 o una captura .pcap/.pcapng/.cap que se convertirá primero.</string>
+    <string name="crack_pick_hashes">Seleccionar .hc22000 o archivo de captura</string>
     <string name="crack_words_title">Lista de palabras</string>
-    <string name="crack_words_none">Aún no hay lista</string>
-    <string name="crack_words_hint">Un candidato por línea, texto plano.</string>
+    <string name="crack_words_none">Todavía no hay ningún diccionario</string>
+    <string name="crack_words_hint">Un candidato por línea, en texto sin formato.</string>
     <string name="crack_pick_words">Subir lista de palabras</string>
     <string name="crack_run_title">Ejecutar</string>
     <string name="crack_current_word_label">Palabra actual</string>
@@ -89,20 +89,20 @@
     <string name="crack_convert_failed">Esa captura no tiene un handshake WPA que convertir.</string>
     <string name="crack_source_title">Origen de palabras</string>
     <string name="crack_source_file">Subir lista de palabras</string>
-    <string name="crack_source_rockyou">Listas de palabras desde GitHub</string>
+    <string name="crack_source_rockyou">Diccionarios de GitHub</string>
     <string name="crack_rockyou_title">Listas de palabras</string>
-    <string name="crack_rockyou_body">Se descarga del GitHub del proyecto, se descomprime una vez y se reutiliza.</string>
+    <string name="crack_rockyou_body">Se descarga desde el repositorio de GitHub del proyecto, se descomprime una sola vez y queda listo para reutilizarse.</string>
     <string name="crack_rockyou_failed">No se pudo descargar la lista de palabras. Comprueba la conexión e inténtalo de nuevo.</string>
-    <string name="crack_rockyou_ready">Lista de palabras lista.</string>
+    <string name="crack_rockyou_ready">El diccionario está listo.</string>
     <string name="crack_source_builtin">Lista integrada (contraseñas comunes)</string>
     <string name="crack_source_ssid">Contraseñas derivadas del SSID</string>
-    <string name="crack_source_mask">Máscara (fuerza bruta)</string>
+    <string name="crack_source_mask">Máscara (búsqueda exhaustiva)</string>
     <string name="crack_source_builtin_label">Lista integrada</string>
     <string name="crack_source_ssid_label">Variantes del SSID</string>
     <string name="crack_source_mask_label">Máscara %1$s</string>
-    <string name="crack_source_need_hashes">Elige primero un archivo de hash; estas listas necesitan su SSID.</string>
+    <string name="crack_source_need_hashes">Selecciona primero un archivo de hashes; estas listas necesitan el SSID incluido en él.</string>
     <string name="crack_source_empty">Esa lista no produjo candidatos.</string>
-    <string name="crack_source_ssid_empty">El archivo de hash no tiene un SSID legible.</string>
+    <string name="crack_source_ssid_empty">El archivo de hashes no contiene un SSID legible.</string>
     <string name="crack_mask_title">Máscara</string>
     <string name="crack_mask_use">Usar máscara</string>
     <string name="crack_mask_invalid">Esa máscara no es válida.</string>
@@ -116,16 +116,16 @@
     <string name="tools_hash_title">Gestor de hashes</string>
 
     <string name="sheet_capture">Capturar handshake WPA</string>
-    <string name="sheet_capture_sub">Espera a que un cliente se autentique.</string>
+    <string name="sheet_capture_sub">Espera a que un cliente complete la autenticación.</string>
     <string name="sheet_attack">Ataque PixieDust</string>
-    <string name="sheet_attack_sub">Explota la vulnerabilidad WPS.</string>
+    <string name="sheet_attack_sub">Aprovecha una vulnerabilidad del protocolo WPS.</string>
     <string name="sheet_title">Detalles de la red</string>
-    <string name="details_start">Iniciar el intento único</string>
+    <string name="details_start">Iniciar un único intento</string>
     <string name="details_consent_start">Ejecutar un intento</string>
 
     <string name="success_title">Operación completada</string>
-    <string name="success_psk">Se recuperó la contraseña Wi-Fi</string>
-    <string name="success_pin">Se recuperó el PIN WPS</string>
+    <string name="success_psk">Se ha recuperado la contraseña Wi-Fi</string>
+    <string name="success_pin">Se ha recuperado el PIN de WPS</string>
     <string name="result_title">Resultado</string>
     <string name="result_pin_label">PIN WPS</string>
     <string name="result_psk_label">Contraseña Wi-Fi</string>
@@ -137,10 +137,10 @@
     <string name="update_later">Más tarde</string>
     <string name="update_checking">Buscando actualizaciones…</string>
     <string name="update_check_current">Tienes la última versión.</string>
-    <string name="update_check_failed">No se pudo comprobar. Revisa la conexión e inténtalo de nuevo.</string>
+    <string name="update_check_failed">No se pudieron comprobar las actualizaciones. Comprueba la conexión e inténtalo de nuevo.</string>
 
     <string name="tg_prompt_title">PixieCoreX en Telegram</string>
-    <string name="tg_prompt_body">Noticias, consejos y soporte en el grupo de Telegram. ¿Te unes?</string>
+    <string name="tg_prompt_body">Recibe noticias, consejos y ayuda en el grupo de Telegram. ¿Quieres unirte?</string>
     <string name="tg_prompt_join">Unirse</string>
     <string name="tg_prompt_later">Más tarde</string>
 

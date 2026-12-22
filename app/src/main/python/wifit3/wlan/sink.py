@@ -427,6 +427,8 @@ class WlanSink:
         if pmkid and not hs.pmkid:
             hs.pmkid = pmkid
             hs.pmkid_akm = akm
+            hs.pmkid_raw = raw_frame
+            hs.pmkid_ts = time.time()
             if pkt.key_info is not None:
                 hs.pmkid_key_descriptor_version = pkt.key_info & KEY_DESCRIPTOR_VERSION_MASK
             logger.info(f"[PMKID] {bssid} <-> {client_mac} captured {pmkid.hex()}")

@@ -50,4 +50,13 @@
         android:contentDescription="@string/support_trx"
         android:padding="9dp"
         android:src="@drawable/ic_coin_trx" />
+
+    <ImageButton
+        android:id="@+id/coinUsdt"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/support_usdt"
+        android:padding="9dp"
+        android:src="@drawable/ic_coin_usdt" />
 </LinearLayout>

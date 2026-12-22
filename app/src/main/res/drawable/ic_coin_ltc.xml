@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Litecoin mark drawn with plain line commands.  The previous file was a
+     minified copy whose arc flags had been glued to the numbers that follow
+     them ("a12 12 0 1012 12"); Android 10's PathParser rejects that and the
+     About screen crashed while inflating the row.  Keeping the geometry simple
+     avoids the arc parser entirely. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
@@ -6,5 +11,12 @@
     android:viewportHeight="24">
     <path
         android:fillColor="#345D9D"
-        android:pathData="M12 0a12 12 0 1012 12A12 12 0 0012 0zm-.2617 3.6777h2.584a.3425.3425 0 01.33.4356l-2.0312 6.918 1.9062-.582-.4082 1.3847-1.9238.5605-1.248 4.213h6.6757a.3425.3425 0 01.3282.4374l-.582 2a.4586.4586 0 01-.4395.3301H6.7324l1.7227-5.8223-1.9063.5801.42-1.3613 1.9101-.58 2.4219-8.1798a.4557.4557 0 01.4375-.334Z" />
+        android:pathData="M12,1a11,11 0 1,0 0,22a11,11 0 1,0 0,-22z" />
+    <!-- The "L" with its diagonal stroke. -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M10.1,5h3.2v13h5.7v3H10.1z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M8.2,14.6l10.6,-3.8v2.7L8.2,17.4z" />
 </vector>

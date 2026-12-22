@@ -1,5 +1,6 @@
 package ma.pixiedust.app.ui;
 
+import androidx.core.content.ContextCompat;
 import android.os.Bundle;
 import android.graphics.Typeface;
 import android.text.TextUtils;
@@ -10,6 +11,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.widget.TextViewCompat;
 
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -121,7 +123,7 @@ public class HistoryActivity extends AppCompatActivity {
 
     private void paintTab(TextView tab, boolean selected) {
         tab.setBackgroundResource(selected ? R.drawable.bg_pill_green : R.drawable.bg_pill_soft);
-        tab.setTextColor(getColor(selected ? R.color.green : R.color.ink_soft));
+        tab.setTextColor(ContextCompat.getColor(this, selected ? R.color.green : R.color.ink_soft));
         tab.setTypeface(null, selected ? Typeface.BOLD : Typeface.NORMAL);
     }
 
@@ -134,8 +136,8 @@ public class HistoryActivity extends AppCompatActivity {
         card.setRadius(Ui.dp(this, 16f));
         card.setCardElevation(0f);
         card.setStrokeWidth((int) Ui.dp(this, 1f));
-        card.setStrokeColor(getColor(R.color.line));
-        card.setCardBackgroundColor(getColor(R.color.surface));
+        card.setStrokeColor(ContextCompat.getColor(this, R.color.line));
+        card.setCardBackgroundColor(ContextCompat.getColor(this, R.color.surface));
         card.setContentPadding((int) Ui.dp(this, 16f), (int) Ui.dp(this, 14f),
                 (int) Ui.dp(this, 16f), (int) Ui.dp(this, 14f));
 
@@ -146,7 +148,7 @@ public class HistoryActivity extends AppCompatActivity {
         TextView type = text(getString(entry.isHandshake()
                 ? R.string.history_type_handshake : R.string.history_type_credentials),
                 R.style.TextAppearance_PixieDust_Caption);
-        type.setTextColor(getColor(R.color.indigo));
+        type.setTextColor(ContextCompat.getColor(this, R.color.indigo));
         content.addView(type);
 
         String name = entry.ssid == null || entry.ssid.trim().isEmpty()
@@ -181,6 +183,17 @@ public class HistoryActivity extends AppCompatActivity {
                 file.setOnClickListener(v -> Ui.copy(this, entry.path, R.string.history_copied));
                 content.addView(file);
             }
+            if (!TextUtils.isEmpty(entry.path) || !TextUtils.isEmpty(entry.uri)) {
+                MaterialButton upload = (MaterialButton) getLayoutInflater()
+                        .inflate(R.layout.view_ohc_button, content, false);
+                LinearLayout.LayoutParams uploadParams = new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT);
+                uploadParams.topMargin = (int) Ui.dp(this, 8f);
+                upload.setLayoutParams(uploadParams);
+                upload.setOnClickListener(v -> uploadEntry(entry));
+                content.addView(upload);
+            }
         } else {
             // Each recovered value is a separate copy affordance; no empty credential row.
             if (!TextUtils.isEmpty(entry.pin)) {
@@ -199,6 +212,31 @@ public class HistoryActivity extends AppCompatActivity {
             }
         }
         return card;
+    }
+
+    /** Uploads a saved handshake pcap through the shared email-prompt flow. */
+    private void uploadEntry(HistoryStore.Entry entry) {
+        if (entry == null || !entry.isHandshake()) {
+            return;
+        }
+        String path = entry.path == null ? "" : entry.path;
+        String uri = entry.uri == null ? "" : entry.uri;
+        if (path.trim().isEmpty() && uri.trim().isEmpty()) {
+            Ui.toast(this, R.string.ohc_capture_missing);
+            return;
+        }
+        String name = entry.ssid == null || entry.ssid.trim().isEmpty()
+                ? entry.bssid : entry.ssid;
+        StringBuilder extra = new StringBuilder();
+        extra.append("history: handshake\n");
+        extra.append("capture: ").append(path).append('\n');
+        extra.append("uri: ").append(uri).append('\n');
+        extra.append("frames: ").append(entry.frames)
+                .append(" clients: ").append(entry.clients)
+                .append(" complete: ").append(entry.complete);
+        OhcUploadFlow.upload(this, new OhcUploadFlow.Target(
+                name, entry.bssid == null ? "" : entry.bssid, entry.channel,
+                path, uri, R.string.ohc_capture_missing, extra.toString()));
     }
 
     private TextView text(CharSequence value, int appearance) {

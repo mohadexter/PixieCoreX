@@ -6,10 +6,8 @@ import android.content.Context;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
 
-import com.chaquo.python.Python;
-import com.chaquo.python.android.AndroidPlatform;
-
 import ma.pixiedust.app.core.Prefs;
+import ma.pixiedust.app.core.PythonRuntime;
 import ma.pixiedust.app.core.Repo;
 import ma.pixiedust.app.core.WpaCracker;
 import ma.pixiedust.app.usb.UsbOtg;
@@ -31,13 +29,12 @@ public class PixieApp extends Application {
         // The design is deliberately light-only so contrast stays predictable.
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
 
-        try {
-            if (!Python.isStarted()) {
-                Python.start(new AndroidPlatform(this));
-            }
-        } catch (Throwable ignored) {
-            // Bridge.isAvailable() will report the engine as missing.
-        }
+        // Start the bundled Python engine once on a worker thread; failures are
+        // recorded and the real cause is surfaced by PythonRuntime / Bridge
+        // instead of being swallowed and replaced by Chaquopy's GenericPlatform
+        // message. Keeping it off the main thread avoids a cold-start ANR on
+        // slow phones.
+        PythonRuntime.startAsync(this);
 
         prefs = new Prefs(this);
         String language = prefs.language();

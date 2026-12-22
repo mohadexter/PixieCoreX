@@ -1,4 +1,5 @@
-# PixieCoreX — Android PixieDust WPS & Capture handshake via USB OTG — No Root
+# PixieCoreX — Android Wi-Fi Security Auditing & Handshake Capture, No Root
+
 <p align="center">
   <img src="docs/social-preview.png" alt="PixieCoreX Social Preview" width="100%">
 </p>
@@ -31,7 +32,7 @@
 
 ---
 
-> 📖 **Read the full write-up:** [PixieCoreX: Auditing WPS and WPA Security from an Android Phone, Without Root](ARTICLE.md) — architecture, the libusb-on-Android work, the interface, the safety rules, the offline cracking half, and the honest limits of the project. *(Updated for 1.1.1: capture, PMKID, the three-check Wi-Fi audit and the on-device cracker. The PIN attack removed in 1.1.x is documented, with the reason it is gone.)*
+> 📖 **Read the full write-up:** [Pixie Dust: Auditing WPS and WPA Security from an Android Phone, Without Root](ARTICLE.md) — architecture, the libusb-on-Android work, the interface, the safety rules, and the honest limits of the project. *(The article documents the 1.0.x build; 1.1.1 replaces the PIN attack with the three-check audit and adds the offline cracking tools.)*
 
 ## Download APK 📥
 
@@ -85,7 +86,7 @@ Questions or support: **[t.me/PixieDustapp](https://t.me/PixieDustapp)**
 2. **Capture** a WPA 4-way handshake, or **harvest a PMKID** without waiting for a client.
 3. **Convert** a capture to hashcat's `.hc22000` format.
 4. **Crack** it offline on the phone with a wordlist, the built-in list, SSID-based guesses or a mask.
-5. **PixieDust WPS** and **PBC WPS**
+5. **Audit** the network with three checks: **PBC WPS**, **Reveal a hidden SSID** and **Evil twin**.
 
 The interface is **Java + XML**; the radio engine is embedded **Python 3.11** (Chaquopy) on top of **libusb**. No root, no `wpa_supplicant`, no second machine.
 
@@ -95,7 +96,7 @@ The interface is **Java + XML**; the radio engine is embedded **Python 3.11** (C
 |---|---|
 | 🤝 **WPA 4-way handshake capture** | Validated by the bundled handshake validator before a pcap is ever saved |
 | 🆔 **PMKID harvest** | Forges one association and reads the PMKID the AP returns — no client has to reconnect. WPA2-PSK on 2.4 GHz |
-| 🔑 **Offline WPA cracker** | A `.hc22000` file against a wordlist, on-device; GitHub wordlists, the built-in common-password list, (up to 10,000,000 candidates) |
+| 🔑 **Offline WPA cracker** | A `.hc22000` file against a wordlist, on-device; GitHub wordlists, the built-in common-password list, SSID variants and a mask (up to 10,000,000 candidates) |
 | ⚡ **WPA Cracker hand-off** | After a successful handshake or PMKID capture, one button opens the cracker with the file already loaded |
 | 🔁 **Capture converter** | `.pcap`, `.pcapng` or `.cap` in, hashcat `-m 22000` out, offline; the format is detected from the bytes |
 | 🧰 **Hash manager** | Merge several `.hc22000` files, drop duplicates, inspect the networks, export the set or a CSV |
@@ -109,7 +110,10 @@ The interface is **Java + XML**; the radio engine is embedded **Python 3.11** (C
 | 📶 **Signal-sorted network list** | Strongest first, with manufacturer and (when known) router model, cached on-device |
 | 📁 **Handshake storage** | Saved to `Download/Handshake` (not `Android/data`), configurable in Settings |
 | 📊 **Results & private history** | Split **Handshake** / **PixieDust** tabs, stored locally only |
+| ❌ **Honest failures** | Every failed operation shows a red X and the actual reason, never a fake success |
+| 🔄 **Optional in-app updates** | GitHub changelog check, SHA-256 + signature verified download, install only on tap |
 | 🌍 **12 languages** | English, French, Arabic (RTL), Spanish, Portuguese, Russian, Chinese, Turkish, German, Italian, Japanese, Indonesian |
+| **System typeface** | Roboto (the Android system font); light theme only |
 
 No third-party product name appears in the interface; required license/NOTICE files still ship with the source and app.
 
@@ -220,16 +224,15 @@ Atheros devices using `/dev/random` are generally **not** affected. Vendors re-s
 
 Runs on any Android 7.0–16 phone with USB OTG support (high-power adapters may need a powered hub).
 
-### Screenshots 📸
+### Screenshots (1.0.8)
 
 These frames were captured on a real phone running **1.0.8**; the current build adds the Tools screen, the Wi-Fi audit and the offline cracker.
 
 | Scan screen | Network detail sheet | Capture screen | Success frame |
-
+|---|---|---|---|
 | ![Scan screen](docs/screenshots/screen1.jpg) | ![Network detail sheet](docs/screenshots/screen2.jpg) | ![Capture screen](docs/screenshots/screen3.jpg) | ![Success frame](docs/screenshots/screen4.jpg) |
-![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg). |
 
-- **Scan screen** — app icon in the header, network count, adapter status, Telegram support button, empty state.
+- **Scan screen** - app icon in the header, network count, adapter status, Telegram support button and support (heart) button, empty state.
 - **Network detail sheet** — action cards for capture and the Wi-Fi audit.
 - **Capture screen** — five-stage stepper, live operation log, single Start/Stop button.
 - **Success frame** — small overlay with the file path in heavier monospace.
@@ -352,7 +355,7 @@ Only ARM is shipped — `arm64-v8a` and `armeabi-v7a`.
 - **Tools** — WPA Cracker, Capture converter, Hash manager, Test crack, Rogue AP check, Settings, project link.
 - **Settings** — handshake storage, scan duration, updates, language, adapter driver override, "show all networks".
 - **History** — **Handshake** / **PixieDust** tabs with live counts; Clear removes only the visible tab.
-- 12 languages, the system typeface, light theme only. Telegram support button in the scan header and in About.
+- 12 languages, the system typeface, light theme only. Telegram support button in the scan header and in About, a support (heart) button in the scan header and a Support card in Settings.
 
 ### The five-stage capture pipeline
 
@@ -477,6 +480,7 @@ PixieCoreX is free and independent. If it's useful to you, any amount helps — 
 | <img src="https://cdn.simpleicons.org/litecoin/345D9D" width="18" height="18" alt="Litecoin" /> **Litecoin (LTC)** | `ltc1qpsn499zgzu9sqap67w8l4vumjlda3mk7gnrnfc` |
 | <img src="https://cdn.simpleicons.org/solana/9945FF" width="18" height="18" alt="Solana" /> **Solana (SOL)** | `8xnMikxK2SADx4ZAo46WRZ6cMZ2gdLjhegNi1PBuf1oe` |
 | <img src="docs/icons/tron.png" width="18" height="18" alt="Tron" /> **Tron (TRX)** | `TXUYnmCwXAXV7HRntyKzkkrZSDRaBVTFzK` |
+| <img src="https://cdn.simpleicons.org/tether/26A17B" width="18" height="18" alt="Tether" /> **USDT (TRC20)** | `TDaku4eHSeTWAGYEJWUKj3ujXuYFg5u6Ve` |
 
 Addresses are shown for information only — PixieCoreX never asks for payment to unlock a feature. Questions: [t.me/PixieDustapp](https://t.me/PixieDustapp)
 

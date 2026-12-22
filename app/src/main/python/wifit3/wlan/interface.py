@@ -137,14 +137,14 @@ class WlanInterface:
         bssid_b = str_to_mac(bssid) if bssid is not None else None
         assumed = await self.driver.enter_active_monitor(mac_b, bssid_b)
         assumed_str = mac_to_str(assumed)
-        logger.info("[FAKEMAC] %s now HW-ACKing %s", self._chipset, assumed_str)
+        logger.info("[FAKEMAC] %s using %s as its STA address", self._chipset, assumed_str)
         return assumed_str
 
     async def clear_fake_mac(self) -> None:
         """Inverse of set_fake_mac: stop HW-ACKing the forged MAC."""
         if self.driver.FAKE_MAC in (FakeMacSupport.SPOOFABLE, FakeMacSupport.FIXED_MAC):
             await self.driver.exit_active_monitor()
-            logger.info("[FAKEMAC] %s restored plain monitor", self._chipset)
+            logger.info("[FAKEMAC] %s cleared its STA address", self._chipset)
 
     @property
     def instance_key(self) -> tuple:

@@ -18,6 +18,7 @@ import java.util.List;
 
 import ma.pixiedust.app.PixieApp;
 import ma.pixiedust.app.R;
+import ma.pixiedust.app.core.OhcClient;
 import ma.pixiedust.app.core.Prefs;
 import ma.pixiedust.app.core.Repo;
 import ma.pixiedust.app.core.UpdateFlow;
@@ -63,17 +64,23 @@ public class SettingsActivity extends AppCompatActivity {
         b.btnDrivers.setOnClickListener(v -> startActivity(new Intent(this, DriversActivity.class)));
         b.btnAbout.setOnClickListener(v -> startActivity(new Intent(this, AboutActivity.class)));
         b.btnCheckUpdates.setOnClickListener(v -> UpdateFlow.checkManually(this));
+        b.btnSettingsSupport.setOnClickListener(v ->
+                startActivity(new Intent(this, SupportActivity.class)));
 
         bindSliders();
         bindSwitches();
         bindLanguage();
         bindChipset();
         bindStorage();
+        bindOhc();
+        bindRoot();
 
         binding = false;
         updateChipsetLabel();
         updateLanguageLabel();
         updateFolderLabel();
+        updateOhcLabel();
+        updateRootLabel();
     }
 
     private void bindSliders() {
@@ -198,6 +205,53 @@ public class SettingsActivity extends AppCompatActivity {
         }
     }
 
+    // ------------------------------------------------------ phone Wi-Fi / root
+
+    private void bindRoot() {
+        b.btnRootMode.setOnClickListener(v -> chooseRootMode());
+    }
+
+    private void chooseRootMode() {
+        final String[] modes = {Prefs.ROOT_MODE_ASK, Prefs.ROOT_MODE_ROOT,
+                Prefs.ROOT_MODE_OTG};
+        final int[] labelRes = {R.string.settings_root_mode_ask,
+                R.string.settings_root_mode_root, R.string.settings_root_mode_otg};
+        String[] labels = new String[labelRes.length];
+        for (int i = 0; i < labelRes.length; i++) {
+            labels[i] = getString(labelRes[i]);
+        }
+        int checked = 0;
+        String current = prefs.rootMode();
+        for (int i = 0; i < modes.length; i++) {
+            if (modes[i].equals(current)) {
+                checked = i;
+                break;
+            }
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.settings_root_section)
+                .setSingleChoiceItems(labels, checked, (dialog, which) -> {
+                    prefs.setRootMode(modes[which]);
+                    repo.setRootSessionAllowed(false);
+                    repo.resetRootState();
+                    updateRootLabel();
+                    dialog.dismiss();
+                })
+                .setNegativeButton(R.string.generic_cancel, null)
+                .show();
+    }
+
+    private void updateRootLabel() {
+        String mode = prefs.rootMode();
+        if (Prefs.ROOT_MODE_ROOT.equals(mode)) {
+            b.rootModeValue.setText(R.string.settings_root_mode_root);
+        } else if (Prefs.ROOT_MODE_OTG.equals(mode)) {
+            b.rootModeValue.setText(R.string.settings_root_mode_otg);
+        } else {
+            b.rootModeValue.setText(R.string.settings_root_mode_ask);
+        }
+    }
+
     // ------------------------------------------------------ handshake storage
 
     private void bindStorage() {
@@ -263,6 +317,67 @@ public class SettingsActivity extends AppCompatActivity {
                     updateFolderLabel();
                 })
                 .show();
+    }
+
+    // ------------------------------------------------------ OnlineHashCrack
+
+    private void bindOhc() {
+        b.btnOhcEmail.setOnClickListener(v -> askOhcEmail());
+    }
+
+    private void updateOhcLabel() {
+        String email = prefs.ohcEmail();
+        if (email == null || email.isEmpty()) {
+            b.ohcEmailValue.setText(R.string.settings_ohc_not_set);
+            return;
+        }
+        b.ohcEmailValue.setText(email);
+    }
+
+    private void askOhcEmail() {
+        EditText input = new EditText(this);
+        input.setSingleLine(true);
+        input.setInputType(InputType.TYPE_CLASS_TEXT
+                | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+        input.setHint(R.string.settings_ohc_hint);
+        input.setText(prefs.ohcEmail());
+        input.setSelection(input.getText().length());
+        int pad = (int) Ui.dp(this, 20f);
+        FrameLayout box = new FrameLayout(this);
+        box.setPadding(pad, pad / 2, pad, 0);
+        box.addView(input);
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.settings_ohc_title)
+                .setMessage(R.string.settings_ohc_dialog_note)
+                .setView(box)
+                .setNeutralButton(R.string.settings_ohc_open, (dialog, which) -> openOhc())
+                .setNegativeButton(R.string.generic_cancel, null)
+                .setPositiveButton(R.string.settings_folder_save, (dialog, which) -> {
+                    String raw = input.getText().toString().trim();
+                    if (raw.isEmpty()) {
+                        prefs.setOhcEmail("");
+                        updateOhcLabel();
+                        return;
+                    }
+                    String email = OhcClient.cleanEmail(raw);
+                    if (email.isEmpty()) {
+                        Ui.toast(this, R.string.settings_ohc_invalid);
+                        return;
+                    }
+                    prefs.setOhcEmail(email);
+                    updateOhcLabel();
+                    Ui.toast(this, R.string.settings_ohc_saved);
+                })
+                .show();
+    }
+
+    private void openOhc() {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW,
+                    android.net.Uri.parse(OhcClient.SITE_URL)));
+        } catch (Exception ignored) {
+            Ui.toast(this, R.string.ohc_open_failed);
+        }
     }
 
     private void bindChipset() {

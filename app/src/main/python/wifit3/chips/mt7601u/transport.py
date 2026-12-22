@@ -25,6 +25,7 @@ from typing import Optional
 import usb.core
 import usb.util
 
+from . import host as host_profile
 from .constants import (
     MT_EP_IN_CMD_RESP,
     MT_EP_IN_PKT_RX,
@@ -66,14 +67,15 @@ def _is_device_gone(e: usb.core.USBError) -> bool:
 class MT7601UTransport:
     """Owns the PyUSB handle and the vendor-control encoding usb.c implements."""
 
-    def __init__(self, dev: usb.core.Device, timeout_ms: int = MT_VEND_REQ_TOUT_MS):
+    def __init__(self, dev: usb.core.Device, timeout_ms: Optional[int] = None):
         self.dev = dev
-        self.timeout_ms = timeout_ms
+        self.timeout_ms = timeout_ms if timeout_ms is not None else host_profile.vend_timeout_ms()
         self._interface_claimed = False
         self.in_eps: list[int] = []
         self.in_max_packet: int = 0
         self.out_eps: list[int] = []
         self._in_buf = bytearray(MT_VEND_BUF)   # vend_buf; rr() reads back from here
+        self.ctrl_ops = 0                       # diagnostic: completed control transfers
 
     # ------------------------------------------------------------------
     # Interface lifecycle (usb.c:265 mt7601u_probe -> usb_reset_device)
@@ -88,7 +90,17 @@ class MT7601UTransport:
                 self.dev.detach_kernel_driver(0)
         except (NotImplementedError, usb.core.USBError) as e:
             logger.debug("kernel-driver detach skipped: %s", e)
-        usb.util.claim_interface(self.dev, 0)
+        try:
+            usb.util.claim_interface(self.dev, 0)
+        except usb.core.USBError as e:
+            # UsbOtg.open() already claims interface 0 on the same fd.  usbfs then
+            # answers the second claim with LIBUSB_ERROR_BUSY even though the
+            # interface is ours, and the bulk pipes stay usable.  Any other
+            # error is real and must not be swallowed.
+            if getattr(e, "backend_error_code", None) == -6 or e.errno == errno.EBUSY:
+                logger.debug("interface 0 already claimed on this fd: %s", e)
+            else:
+                raise
         self._interface_claimed = True
 
     def assign_pipes(self) -> None:
@@ -171,6 +183,7 @@ class MT7601UTransport:
                 )
                 # PyUSB returns the bytes themselves for an IN transfer and a
                 # length for an OUT one. Callers all want the count.
+                self.ctrl_ops += 1
                 if isinstance(got, (bytes, bytearray, array)):
                     self._in_buf = bytearray(got)
                     return len(got)
@@ -182,7 +195,11 @@ class MT7601UTransport:
                 if attempt < MT_VEND_REQ_MAX_RETRY - 1:
                     logger.warning("vendor req %02x off %04x attempt %d/%d: %s",
                                    req, offset, attempt + 1, MT_VEND_REQ_MAX_RETRY, e)
-                    time.sleep(_VEND_RETRY_SLEEP_MS / 1000)
+                    # The kernel sleeps a flat 5 ms; on Android a timed-out URB
+                    # can leave the controller backing off much longer, so climb
+                    # instead of hammering the same window.
+                    delay_ms = min(host_profile.vend_retry_sleep_ms() * (attempt + 1), 200)
+                    time.sleep(delay_ms / 1000)
         logger.error("Vendor request req:%02x off:%04x failed:%s", req, offset, last_exc)
         raise last_exc                                   # type: ignore[misc]
 
@@ -241,12 +258,14 @@ class MT7601UTransport:
     # Bulk pipes
     # ------------------------------------------------------------------
 
-    def bulk_out(self, data: bytes, timeout_ms: int = _BULK_TIMEOUT_MS) -> int:
+    def bulk_out(self, data: bytes, timeout_ms: Optional[int] = None) -> int:
         """Write to the inband-command endpoint (MT_EP_OUT_INBAND_CMD)."""
         ep = self.out_eps[MT_EP_OUT_INBAND_CMD]
+        if timeout_ms is None:
+            timeout_ms = host_profile.bulk_timeout_ms()
         return self.dev.write(ep, data, timeout=timeout_ms)
 
-    def bulk_out_tx(self, data: bytes, queue: int, timeout_ms: int = _BULK_TIMEOUT_MS) -> int:
+    def bulk_out_tx(self, data: bytes, queue: int, timeout_ms: Optional[int] = None) -> int:
         """Write one 802.11 frame to the OUT endpoint for ``queue`` (dma.c:310).
 
         The kernel sends each queue on ``dev->out_eps[queue]``, so the queue index
@@ -257,16 +276,31 @@ class MT7601UTransport:
         to stop the packet stream on the receive endpoint.
         """
         ep = self.out_eps[queue]
+        if timeout_ms is None:
+            timeout_ms = host_profile.bulk_timeout_ms()
         return self.dev.write(ep, data, timeout=timeout_ms)
 
-    def bulk_out_inband_fw(self, data: bytes, timeout_ms: int = _FW_BULK_TIMEOUT_MS) -> int:
+    def bulk_out_inband_fw(self, data: bytes, timeout_ms: Optional[int] = None) -> int:
         """The firmware-download URB (mcu.c:311): same endpoint, longer timeout."""
         return self.bulk_out(data, timeout_ms)
 
-    def bulk_in_resp(self, buf: int, timeout_ms: int = _BULK_TIMEOUT_MS) -> bytes:
-        """Read one MCU response from MT_EP_IN_CMD_RESP."""
+    def bulk_in_resp(self, buf: int, timeout_ms: Optional[int] = None) -> bytes:
+        """Read one MCU response from MT_EP_IN_CMD_RESP.
+
+        A timed-out URB is not fatal: the kernel re-submits the response URB
+        ``MCU_RESP_RETRIES`` times (mcu.c:72), and on Android/MediaTek the first
+        window is regularly missed.  Returning b"" keeps ``wait_resp`` in its
+        retry loop instead of aborting bring-up with ``[Errno 110]`` on the very
+        first 300 ms miss.
+        """
         ep = self.in_eps[MT_EP_IN_CMD_RESP]
-        return bytes(self.dev.read(ep, buf, timeout=timeout_ms))
+        if timeout_ms is None:
+            timeout_ms = host_profile.mcu_resp_timeout_ms()
+        try:
+            return bytes(self.dev.read(ep, buf, timeout=timeout_ms))
+        except usb.core.USBTimeoutError as e:
+            logger.debug("MCU response read timed out after %d ms: %s", timeout_ms, e)
+            return b""
 
     def bulk_in_rx(self, buf: int, timeout_ms: int = _RX_TIMEOUT_MS) -> bytes:
         """One blocking bulk-IN read from MT_EP_IN_PKT_RX, or b"" when the interval was quiet.

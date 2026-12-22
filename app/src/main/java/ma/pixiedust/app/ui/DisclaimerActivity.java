@@ -44,7 +44,8 @@ public class DisclaimerActivity extends AppCompatActivity {
             refreshGate();
         }
 
-        b.scroll.setOnScrollChangeListener((v, x, y, oldX, oldY) -> unlockIfAtEnd());
+        // View.setOnScrollChangeListener is API 23+; the observer works on API 21 too.
+        b.scroll.getViewTreeObserver().addOnScrollChangedListener(this::unlockIfAtEnd);
         b.scroll.getViewTreeObserver().addOnGlobalLayoutListener(
                 new ViewTreeObserver.OnGlobalLayoutListener() {
                     @Override

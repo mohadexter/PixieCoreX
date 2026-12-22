@@ -157,6 +157,7 @@ class Association:
         """Open-auth + assoc. Returns True once the AP accepts us (status 0)."""
         if self.iface.current_channel != self.channel:
             await self.iface.set_channel(self.channel)
+        auth_seen = False
         for _ in range(attempts):
             if self.should_stop():
                 return False
@@ -167,6 +168,7 @@ class Association:
             logger.info("-> Auth Req to %s", self.bssid)
             await self._send_until(auth_req(self.bssid_bytes, self.our_mac),
                                    lambda: self._auth_ok, self.auth_timeout)
+            auth_seen = auth_seen or self._auth_ok
             # Send Assoc whether or not the Auth Resp surfaced
             logger.info("-> Assoc Req to %s", self.bssid)
             await self._send_until(assoc_req(self.bssid_bytes, self.our_mac, self.ssid,
@@ -178,7 +180,12 @@ class Association:
                 return True
         self.associated = False
         if not self.fail_reason:
-            self.fail_reason = "no Assoc resp"
+            # Silence, not a refusal: say which half went missing. A missing Auth
+            # Resp on a strong AP means our TX is not heard (or RX is deaf), which
+            # is a very different fault from the AP ignoring the Assoc Req.
+            self.fail_reason = "no Auth resp" if not auth_seen else "no Assoc resp"
+        logger.warning("association with %s failed after %d attempt(s): %s",
+                       self.bssid, attempts, self.fail_reason)
         return False
 
     async def authenticate(self) -> bool:

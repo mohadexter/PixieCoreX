@@ -4,7 +4,6 @@ import android.os.Handler;
 import android.os.Looper;
 
 import com.chaquo.python.PyObject;
-import com.chaquo.python.Python;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -137,7 +136,7 @@ public final class WpaCracker {
         prep.submit(() -> {
             float rate = 0f;
             try {
-                PyObject res = Python.getInstance()
+                PyObject res = PythonRuntime.get()
                         .getModule("pixie_android.wpa_native")
                         .callAttr("bench", 0.25, threads());
                 if (bool(res.callAttr("get", "available"))) {
@@ -210,7 +209,7 @@ public final class WpaCracker {
             String error = "";
             int hashes = 0;
             try {
-                PyObject result = Python.getInstance()
+                PyObject result = PythonRuntime.get()
                         .getModule("pixie_android.capture_convert")
                         .callAttr("convert_to_file", source, dest);
                 ok = bool(result.callAttr("get", "ok"));
@@ -301,7 +300,7 @@ public final class WpaCracker {
 
     private void run() {
         try {
-            PyObject cb = Python.getInstance().getModule("pixie_android.android_cb");
+            PyObject cb = PythonRuntime.get().getModule("pixie_android.android_cb");
             PyObject res = module().callAttr("crack",
                     hashPath, wordPath, threads(), total,
                     cb.callAttr("wrap_progress", this),
@@ -342,7 +341,7 @@ public final class WpaCracker {
     }
 
     private PyObject module() {
-        return Python.getInstance().getModule(MODULE);
+        return PythonRuntime.get().getModule(MODULE);
     }
 
     // ---------------------------------------------------------------- helpers

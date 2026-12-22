@@ -7,11 +7,11 @@ import android.view.View;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.chaquo.python.PyObject;
-import com.chaquo.python.Python;
 
 import java.util.Locale;
 
 import ma.pixiedust.app.R;
+import ma.pixiedust.app.core.PythonRuntime;
 import ma.pixiedust.app.core.WpaCracker;
 import ma.pixiedust.app.databinding.ActivitySpeedTestBinding;
 
@@ -52,7 +52,7 @@ public class SpeedTestActivity extends AppCompatActivity {
         new Thread(() -> {
             Double rate = null;
             try {
-                PyObject bench = Python.getInstance()
+                PyObject bench = PythonRuntime.get()
                         .getModule("pixie_android.wpa_native")
                         .callAttr("bench", 1.2, threads);
                 if (bench.callAttr("get", "available").toBoolean()) {

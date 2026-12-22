@@ -182,8 +182,19 @@ class RTL8812AUDriver(Driver):
         try:
             self.dev.set_configuration()
         except usb.core.USBError as e:
-            raise IOError(f"set_configuration failed: {e}") from e
-        usb.util.claim_interface(self.dev, 0)
+            # Already configured (Android's wrapped fd is claimed before hand-over);
+            # EBUSY here means the device is in the requested configuration already.
+            if getattr(e, "errno", None) != 16:
+                raise IOError(f"set_configuration failed: {e}") from e
+            logger.debug("set_configuration: device already configured (%s)", e)
+        try:
+            usb.util.claim_interface(self.dev, 0)
+        except usb.core.USBError as e:
+            if getattr(e, "errno", None) == 16:
+                raise IOError(
+                    "interface 0 is still claimed by another USB driver; unplug the "
+                    "adapter, wait 5 s, then plug it back in") from e
+            raise
         self._claimed = True
         logger.debug("claimed USB interface 0")
 

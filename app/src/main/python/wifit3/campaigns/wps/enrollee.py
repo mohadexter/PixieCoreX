@@ -24,7 +24,7 @@ import time
 from wifit3.dot11.wsc import messages as M
 from wifit3.dot11.wsc import crypto as wc
 from .registrar import (AttemptOutcome, PinResult, WpsTransport, config_error_name,
-                        describe_frame, disassoc_reason)
+                        describe_frame, disassoc_reason, is_for_us)
 
 logger = logging.getLogger(__name__)
 
@@ -133,9 +133,10 @@ class WpsEnrollee:
 
                 p = M.parse_rx_frame(frame)
                 if p is None:
-                    # A DEAUTH/DISASSOC tore down our EAP session
+                    # A DEAUTH/DISASSOC addressed to us tears down our EAP session;
+                    # another station leaving the channel says nothing about ours.
                     kind = describe_frame(frame)
-                    if kind in ("mgmt/DEAUTH", "mgmt/DISASSOC"):
+                    if kind in ("mgmt/DEAUTH", "mgmt/DISASSOC") and is_for_us(frame, self.our_mac):
                         why = disassoc_reason(frame)
                         self.log(f"[WPS] ← {kind} reason={why} (AP dropped us), abandoning to retry")
                         last_eap_id = None

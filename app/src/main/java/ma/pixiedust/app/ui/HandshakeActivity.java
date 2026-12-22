@@ -1,5 +1,6 @@
 package ma.pixiedust.app.ui;
 
+import androidx.core.content.ContextCompat;
 import android.animation.ValueAnimator;
 import android.content.Intent;
 import android.content.res.ColorStateList;
@@ -12,6 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -19,6 +21,7 @@ import java.util.Locale;
 import ma.pixiedust.app.PixieApp;
 import ma.pixiedust.app.R;
 import ma.pixiedust.app.core.Data;
+import ma.pixiedust.app.core.ErrorReport;
 import ma.pixiedust.app.core.Repo;
 import ma.pixiedust.app.databinding.ActivityHandshakeBinding;
 
@@ -68,6 +71,8 @@ public class HandshakeActivity extends AppCompatActivity implements Repo.Listene
 
         b.btnBack.setOnClickListener(v -> leave());
         b.btnStart.setOnClickListener(v -> primaryAction());
+        b.btnCopyLog.setOnClickListener(v -> copyLog(repo.handshake));
+        b.btnUploadOhc.setOnClickListener(v -> uploadToOhc(repo.handshake));
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
@@ -188,13 +193,15 @@ public class HandshakeActivity extends AppCompatActivity implements Repo.Listene
 
         b.successCard.setVisibility(handshake == null ? View.GONE : View.VISIBLE);
         if (handshake != null) {
+            b.btnUploadOhc.setVisibility(hasFile ? View.VISIBLE : View.GONE);
+            b.btnCopyLog.setVisibility(!hasFile ? View.VISIBLE : View.GONE);
             if (hasFile) {
-                b.successCard.setCardBackgroundColor(getColor(R.color.green_soft));
+                b.successCard.setCardBackgroundColor(ContextCompat.getColor(this, R.color.green_soft));
                 b.successIcon.setImageResource(R.drawable.ic_check);
-                b.successIcon.setImageTintList(ColorStateList.valueOf(getColor(R.color.green)));
+                b.successIcon.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.green)));
                 b.successText.setText(R.string.handshake_valid_title);
-                b.successText.setTextColor(getColor(R.color.green));
-                b.successSub.setTextColor(getColor(R.color.green));
+                b.successText.setTextColor(ContextCompat.getColor(this, R.color.green));
+                b.successSub.setTextColor(ContextCompat.getColor(this, R.color.green));
                 String saved = getString(R.string.handshake_valid_sub, handshake.displayPath());
                 if (handshake.hasHashFile()) {
                     saved += "\n" + getString(R.string.handshake_hash_sub,
@@ -202,20 +209,20 @@ public class HandshakeActivity extends AppCompatActivity implements Repo.Listene
                 }
                 b.successSub.setText(saved);
             } else if (!handshake.error.isEmpty()) {
-                b.successCard.setCardBackgroundColor(getColor(R.color.red_soft));
+                b.successCard.setCardBackgroundColor(ContextCompat.getColor(this, R.color.red_soft));
                 b.successIcon.setImageResource(R.drawable.ic_fail);
-                b.successIcon.setImageTintList(ColorStateList.valueOf(getColor(R.color.red)));
+                b.successIcon.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.red)));
                 b.successText.setText(R.string.handshake_failed_title);
-                b.successText.setTextColor(getColor(R.color.red));
-                b.successSub.setTextColor(getColor(R.color.red));
+                b.successText.setTextColor(ContextCompat.getColor(this, R.color.red));
+                b.successSub.setTextColor(ContextCompat.getColor(this, R.color.red));
                 b.successSub.setText(handshake.error);
             } else {
-                b.successCard.setCardBackgroundColor(getColor(R.color.red_soft));
+                b.successCard.setCardBackgroundColor(ContextCompat.getColor(this, R.color.red_soft));
                 b.successIcon.setImageResource(R.drawable.ic_fail);
-                b.successIcon.setImageTintList(ColorStateList.valueOf(getColor(R.color.red)));
+                b.successIcon.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.red)));
                 b.successText.setText(R.string.handshake_no_valid_title);
-                b.successText.setTextColor(getColor(R.color.red));
-                b.successSub.setTextColor(getColor(R.color.red));
+                b.successText.setTextColor(ContextCompat.getColor(this, R.color.red));
+                b.successSub.setTextColor(ContextCompat.getColor(this, R.color.red));
                 b.successSub.setText(getString(R.string.handshake_no_valid_sub, reason(handshake)));
             }
 
@@ -258,6 +265,42 @@ public class HandshakeActivity extends AppCompatActivity implements Repo.Listene
         }
     }
 
+    // --------------------------------------------------------------- OHC upload
+
+    /** Copies the failure plus the engine log, ready to paste in the chat. */
+    private void copyLog(Data.Handshake h) {
+        String headline = (b.successText.getText() == null ? "" : b.successText.getText())
+                + ": " + (b.successSub.getText() == null ? "" : b.successSub.getText());
+        StringBuilder extra = new StringBuilder();
+        if (ap != null) {
+            extra.append("target: ").append(ap.displayName(getString(R.string.scan_hidden)))
+                    .append(" (").append(ap.bssid).append(") ch ").append(ap.channel).append('\n');
+        }
+        if (h != null) {
+            extra.append("frames: ").append(h.frames)
+                    .append(" eapol: ").append(h.eapolFrames)
+                    .append(" pairs: ").append(h.validPairs).append('\n');
+            extra.append("pcap: ").append(h.displayPath()).append('\n');
+            extra.append("hc22000: ").append(h.displayHashPath());
+        }
+        Ui.copy(this, ErrorReport.build(this, repo, headline,
+                h == null ? "" : h.error, extra.toString()), R.string.err_copy_done);
+    }
+
+    private void uploadToOhc(Data.Handshake h) {
+        if (h == null || !h.hasFile()) {
+            Ui.toast(this, R.string.ohc_capture_missing);
+            return;
+        }
+        StringBuilder extra = new StringBuilder();
+        extra.append("capture: ").append(h.displayPath()).append('\n');
+        extra.append("uri: ").append(h.publicUri).append('\n');
+        extra.append("bytes: ").append(h.path == null ? 0 : new File(h.path).length());
+        OhcUploadFlow.upload(this, new OhcUploadFlow.Target(
+                ap.displayName(getString(R.string.scan_hidden)), ap.bssid, ap.channel,
+                h.path, h.publicUri, R.string.ohc_capture_missing, extra.toString()));
+    }
+
     /**
      * Centered result card with the saved pcap and, when written, the hashcat
      * Paths stay selectable, and the copy action prefers the .hc22000 file.
@@ -277,25 +320,11 @@ public class HandshakeActivity extends AppCompatActivity implements Repo.Listene
         List<SuccessSheet.Action> actions = new ArrayList<>();
         actions.add(new SuccessSheet.Action(getString(R.string.generic_close),
                 R.color.ink_soft, null));
+        actions.add(new SuccessSheet.Action(getString(R.string.ohc_upload_action),
+                R.color.green, () -> uploadToOhc(handshake), true));
         actions.add(new SuccessSheet.Action(getString(R.string.success_crack),
-                R.color.indigo, () -> openCracker(
-                        handshake.publicHc22000Uri, handshake.hc22000Path)));
-        actions.add(new SuccessSheet.Action(getString(R.string.hs_dialog_open),
-                R.color.indigo, () -> {
-                    String path = handshake.displayPath();
-                    if (!Ui.openDocument(this, handshake.publicUri, path,
-                            "application/vnd.tcpdump.pcap")) {
-                        Ui.copy(this, path, R.string.handshake_path_copied);
-                        Ui.toast(this, R.string.hs_dialog_open_failed);
-                    }
-                }));
-        actions.add(new SuccessSheet.Action(getString(R.string.handshake_copy_path),
-                R.color.indigo, () -> {
-                    String path = handshake.hasHashFile()
-                            ? handshake.displayHashPath()
-                            : handshake.displayPath();
-                    Ui.copy(this, path, R.string.handshake_path_copied);
-                }));
+                R.color.amber, () -> openCracker(
+                        handshake.publicHc22000Uri, handshake.hc22000Path), true));
 
         SuccessSheet.show(this, getString(R.string.hs_dialog_title),
                 getString(R.string.sheet_sub_handshake), rows, actions);
@@ -322,7 +351,7 @@ public class HandshakeActivity extends AppCompatActivity implements Repo.Listene
     private void renderDevices(boolean running) {
         if (!running) {
             b.devicesCount.setText("0");
-            b.devicesText.setTextColor(getColor(R.color.terminal_dim));
+            b.devicesText.setTextColor(ContextCompat.getColor(this, R.color.terminal_dim));
             b.devicesText.setText(R.string.handshake_devices_empty);
             return;
         }
@@ -334,11 +363,11 @@ public class HandshakeActivity extends AppCompatActivity implements Repo.Listene
         }
         b.devicesCount.setText(String.valueOf(online.size()));
         if (online.isEmpty()) {
-            b.devicesText.setTextColor(getColor(R.color.terminal_dim));
+            b.devicesText.setTextColor(ContextCompat.getColor(this, R.color.terminal_dim));
             b.devicesText.setText(R.string.handshake_devices_scanning);
             return;
         }
-        b.devicesText.setTextColor(getColor(R.color.terminal_text));
+        b.devicesText.setTextColor(ContextCompat.getColor(this, R.color.terminal_text));
         StringBuilder sb = new StringBuilder();
         for (Data.Client client : online) {
             if (sb.length() > 0) {

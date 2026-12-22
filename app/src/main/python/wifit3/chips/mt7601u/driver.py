@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import time
 from typing import Callable, ClassVar, List, Optional
 
 import usb.core
@@ -40,10 +41,13 @@ from wifit3.chips.mt7601u.constants import (
     MT_MAC_ADDR_DW1,
     MT_MAC_ADDR_DW1_U2ME_MASK,
     MT_MAC_CSR0,
+    MT_RX_STA_CNT0,
+    MT_TX_STA_CNT0,
     MT_USB_DMA_CFG,
 )
 from wifit3.chips.mt7601u.eeprom import MT7601UEeprom, MT7601UEepromParams
 from wifit3.chips.mt7601u.firmware import find_firmware, load_firmware
+from wifit3.chips.mt7601u import host as host_profile
 from wifit3.chips.mt7601u.init import MT7601UInit
 from wifit3.chips.mt7601u.mac import STAT_WORK_INTERVAL_S, MacStats, mac_work
 from wifit3.chips.mt7601u.mcu import MT7601UMcu, McuTimeout
@@ -85,7 +89,20 @@ class MT7601UDriver(Driver):
 
     FAKE_MAC: ClassVar[FakeMacSupport] = FakeMacSupport.SPOOFABLE
     """mac.c:22-24 -- MT_MAC_ADDR_DW0/DW1 are plain writable registers on this silicon, so the
-    autoresponder will HW-ACK whatever MAC is programmed there. Same silicon path as mt76x0u."""
+    autoresponder will HW-ACK whatever MAC is programmed there. Same silicon path as mt76x0u.
+
+    Kept SPOOFABLE even with ``ACTIVE_MONITOR`` off: campaigns still transmit from the chosen
+    MAC (the 802.11 header carries it), they just get no hardware auto-ACK for it."""
+
+    ACTIVE_MONITOR: ClassVar[bool] = True
+    """Whether to program the chosen MAC into MT_MAC_ADDR_DW0/DW1 (the kernel's active-monitor
+    path). Measured on the Redmi Note 9 (diag7, off): TX is healthy -- auth/assoc complete and
+    the AP answers the WPS EAPOL-Start -- but the AP never receives an ACK for its own
+    auth/assoc responses, so its station entry never completes and the next data frame draws
+    ``DEAUTH reason=class2-from-nonauth`` within seconds. The hardware ACK is therefore
+    required for WPS on this chip, and the kernel-bug RX narrowing does not reproduce in this
+    userspace port (the RX filter stays promiscuous either way). Flip to False only to
+    re-measure the class2 failure."""
 
     MAX_ACK_DELAY: ClassVar[float] = 0.25
     """Inherited default 0.02 is wrong for this chip. Measured on two dongles, ch6, armed
@@ -127,6 +144,15 @@ class MT7601UDriver(Driver):
         self._reader: Optional[RxReaderThread] = None
         # One pool per OUT endpoint; injection goes to the best-effort queue.
         self._tx_queues = TxQueues(self.transport, self.mcu)
+        # Bring-up diagnostics for the Android port: the USB buffer shape, the ACK
+        # latency and the chip's own counters are the only way to tell "the frame
+        # never arrived" from "the USB layer held it".  Removed once the port is
+        # stable; cost is one dict update per frame.
+        self._rxc: dict = {}
+        self._rxbuf_seen = 0
+        self._last_buf_at = 0.0
+        self._pending_ack: dict = {}
+        self._diag_task: Optional[asyncio.Task] = None
 
     # ---- callbacks ----------------------------------------------------
 
@@ -172,23 +198,76 @@ class MT7601UDriver(Driver):
         stopped responding reads back as ~0 for every register. Without this gate the
         EEPROM decodes to a garbage MAC, bring-up writes that garbage into the chip and
         connect() returns True -- presenting a dead card as a healthy one.
+
+        On Android a single short read is also what a warm re-bring-up looks like, so
+        the probe is repeated with an escalating window before the card is declared
+        dead.  A card that is really gone fails every probe and still raises.
         """
-        probe = self.transport.rr(MT_USB_DMA_CFG)
-        if probe == 0xFFFFFFFF:
-            raise BringUpError(
-                f"MT7601U: no response from {MT_USB_DMA_CFG:#06x}. The control endpoint is "
-                "not answering, so this card cannot be brought up. Unplug and replug it."
-            )
+        tries = 3 if host_profile.relaxed() else 1
+        for attempt in range(1, tries + 1):
+            probe = self.transport.rr(MT_USB_DMA_CFG)
+            if probe != 0xFFFFFFFF:
+                return
+            if attempt < tries:
+                widened = host_profile.escalate()
+                logger.warning(
+                    "MT7601U: no response from %#06x (probe %d/%d); "
+                    "widening host timings to level %d and retrying",
+                    MT_USB_DMA_CFG, attempt, tries, widened)
+                time.sleep(host_profile.retry_pause_ms() / 1000.0)
+        raise BringUpError(
+            f"MT7601U: no response from {MT_USB_DMA_CFG:#06x} after {tries} probe(s) with "
+            "widened USB timings. The control endpoint is not answering, so this card "
+            "cannot be brought up: unplug it, wait a second, and plug it back in."
+        )
 
     async def connect(self, progress_cb: Optional[ProgressCallback] = None) -> bool:
         """Host-side attach -- kernel-driver refusal, interface claim, pipe map -- plus wifit3's
         own liveness probe, then the ported bring-up. The probe reads a register the kernel
-        never touches here, so it stays outside _bringup()."""
+        never touches here, so it stays outside _bringup().
+
+        A missed USB window is retried, not reported.  "[Errno 110] Operation
+        timed out" is a host-scheduling miss, not a verdict about the card: on
+        some phones (fast Snapdragon parts running a busy usbfs, and every
+        MediaTek) the first control read after ``UsbManager.openDevice()`` --
+        especially the warm re-bring-up a tool start performs -- lands before
+        the port has resumed.  Each timed-out attempt widens the whole profile
+        (host.escalate) and starts over, so the failure only surfaces when the
+        card truly stays silent after every window.
+        """
         self._refuse_kernel_bound_chip()
         self.transport.claim()
-        self.transport.assign_pipes()
-        self._require_live_chip()
-        return await self._bringup(progress_cb)
+        attempts = host_profile.bringup_attempts()
+        last: Optional[BaseException] = None
+        for attempt in range(1, attempts + 1):
+            try:
+                self.transport.assign_pipes()
+                # Android hands us a descriptor the moment UsbDeviceConnection opens the
+                # port; let the controller settle before the first control transfer.  A
+                # cold dongle can NAK that first read, and on MediaTek that NAK becomes
+                # the 300 ms timeout the old code reported as Errno 110.
+                settle_ms = host_profile.settle_ms()
+                if settle_ms:
+                    logger.info("MT7601U: %s -- settling %d ms before the first register read",
+                                host_profile.describe(), settle_ms)
+                    await asyncio.sleep(settle_ms / 1000.0)
+                self._require_live_chip()
+                return await self._bringup(progress_cb)
+            except (usb.core.USBError, OSError, McuTimeout) as exc:
+                if not host_profile.is_timeout(exc) or attempt >= attempts:
+                    raise
+                last = exc
+                widened = host_profile.escalate()
+                logger.warning(
+                    "MT7601U: bring-up attempt %d/%d lost a USB window (%s); "
+                    "widening host timings to level %d and retrying",
+                    attempt, attempts, exc, widened)
+                try:
+                    self.transport.reset()          # usb.c:119 -- back to device mode
+                except Exception as reset_exc:
+                    logger.debug("MT7601U: vendor reset before retry failed: %s", reset_exc)
+                await asyncio.sleep(host_profile.retry_pause_ms() / 1000.0)
+        raise last                                              # type: ignore[misc]
 
     async def _bringup(self, progress_cb: Optional[ProgressCallback] = None) -> bool:
         """init.c:318 mt7601u_init_hardware, including its error path.
@@ -214,6 +293,9 @@ class MT7601UDriver(Driver):
         """The kernel's cold-boot register sequence, in its order (init.c:318
         mt7601u_init_hardware). verify_pcap replays _bringup against this."""
         def step(fraction: float, message: str) -> None:
+            # Mirror the UI progress into logcat: on a phone the result card is the
+            # only other record, and it cannot say which stage a bring-up died in.
+            logger.info("MT7601U [%3.0f%%] %s", fraction * 100, message)
             if progress_cb is not None:
                 progress_cb(fraction, message)
 
@@ -315,27 +397,93 @@ class MT7601UDriver(Driver):
             on_fatal=self._disconnect_callback,
         )
         self._reader.start()
+        if self._diag_task is None:
+            self._diag_task = asyncio.create_task(self._diag_loop())
+
+    async def _diag_loop(self) -> None:
+        """Every 2 s: host-side RX/TX counters plus the chip's own RX/TX counters.
+
+        The chip counters are read-to-clear.  ``mac_work`` also sweeps them, so this
+        steals its display totals for the build; what it buys is the one split that
+        matters here -- frames the radio heard versus frames the host was handed.
+        """
+        try:
+            while True:
+                await asyncio.sleep(2.0)
+                try:
+                    rx = [self.transport.rr(MT_RX_STA_CNT0 + 4 * i) for i in range(3)]
+                    tx = [self.transport.rr(MT_TX_STA_CNT0 + 4 * i) for i in range(3)]
+                except Exception as exc:
+                    logger.info("MT7601U DIAG counters unreadable: %s", exc)
+                    continue
+                ras = self._rxc.get("ackras") or {}
+                top = sorted(ras.items(), key=lambda kv: -kv[1])[:4]
+                logger.info(
+                    "MT7601U DIAG host=%s seg=%d drop=%d ctrl=%d chiprx=%s chiptx=%s "
+                    "ctrlops=%d pend=%d txsub=%d txfail=%d txstat=%s ras=%s",
+                    {k: self._rxc.get(k, 0)
+                     for k in ("bufs", "frames", "acks", "eapol", "ctrl")},
+                    self._rxc.get("seg", 0), self._rxc.get("drop", 0),
+                    self._rxc.get("ctrl", 0),
+                    [f"{v:08x}" for v in rx], [f"{v:08x}" for v in tx],
+                    getattr(self.transport, "ctrl_ops", 0), len(self._pending_ack),
+                    self._rxc.get("txsub", 0), self._rxc.get("txfail", 0),
+                    self.stats.tx_stat,
+                    [f"{k.hex(':')}={v}" for k, v in top])
+        except asyncio.CancelledError:
+            pass
 
     def _read_once(self) -> Optional[bytes]:
         return self.transport.bulk_in_rx(RX_BUFFER_SIZE) or None
 
     def _dispatch(self, buffer: bytes) -> None:
+        now = time.monotonic()
+        dt_ms = (now - self._last_buf_at) * 1000.0 if self._last_buf_at else 0.0
+        self._last_buf_at = now
+        self._rxc["bufs"] = self._rxc.get("bufs", 0) + 1
         if self._rx_callback is None and not self._ack_detect_on:
             return
         offset = self.ee.rssi_offset[0] if self.ee.rssi_offset else 0
-        for frame in iter_frames(buffer, self.ee.lna_gain, offset):
+        segs = acks = eapol = ctrl = 0
+        for frame in iter_frames(buffer, self.ee.lna_gain, offset, self._rxc):
+            segs += 1
             raw = frame.frame
             # A 10-byte 0xD4 frame is an ACK. The parser drops control frames, so it has
             # to be tapped here on the raw bytes; record_ack itself no-ops unless the
             # tally is armed and RA matches a MAC we injected as.
             if len(raw) == 10 and raw[0] == 0xD4:
+                acks += 1
+                ra = bytes(raw[4:10])
+                ras = self._rxc.setdefault("ackras", {})
+                ras[ra] = ras.get(ra, 0) + 1
+                sent_at = self._pending_ack.pop(ra, None)
+                if sent_at is not None:
+                    n = self._rxc.get("acklog", 0)
+                    self._rxc["acklog"] = n + 1
+                    if n < 40 or n % 100 == 0:
+                        logger.info("MT7601U ACK %s after %.0f ms (n=%d)",
+                                    ra.hex(":"), (now - sent_at) * 1000.0, n + 1)
                 self.record_ack(raw)
                 continue
+            if (raw[0] >> 2) & 0x3 == 1:
+                ctrl += 1
+            if len(raw) >= 26 and raw[24:26] == b"\x88\x8e":
+                eapol += 1
             if self._rx_callback is None:
                 continue
             packet = self.parser.parse_80211_frame(raw, frame.rssi)
             if packet is not None:
                 self._rx_callback(packet)
+        self._rxc["frames"] = self._rxc.get("frames", 0) + segs
+        self._rxc["acks"] = self._rxc.get("acks", 0) + acks
+        self._rxc["eapol"] = self._rxc.get("eapol", 0) + eapol
+        self._rxc["ctrl"] = self._rxc.get("ctrl", 0) + ctrl
+        # One line per USB buffer: this is what distinguishes "one frame per USB
+        # transfer" from "twenty frames sitting in the chip's aggregation buffer".
+        if self._rxbuf_seen < 240 or self._rxbuf_seen % 25 == 0:
+            logger.info("MT7601U RXBUF #%d segs=%d acks=%d eapol=%d dt=%.0fms len=%d",
+                        self._rxbuf_seen, segs, acks, eapol, dt_ms, len(buffer))
+        self._rxbuf_seen += 1
 
     # ---- channel ------------------------------------------------------
 
@@ -363,7 +511,7 @@ class MT7601UDriver(Driver):
         The MAC stops before the reader does: init.c:285-296 drains the RX queue, which only
         empties while the host is still consuming bulk-IN.
         """
-        for name in ("_cal_task", "_stats_task"):    # main.c:37-38
+        for name in ("_cal_task", "_stats_task", "_diag_task"):    # main.c:37-38
             task = getattr(self, name)
             if task is not None:
                 task.cancel()
@@ -392,7 +540,19 @@ class MT7601UDriver(Driver):
         Requests the link-layer ACK only for a unicast addr1 (tx.c:158), so the MAC retransmits
         until the peer ACKs; a group addr1 goes out once.
         """
-        return self._tx_queues[DEFAULT_TX_QUEUE].submit(frame_bytes, ack=not frame_bytes[4] & 0x01)
+        ok = self._tx_queues[DEFAULT_TX_QUEUE].submit(
+            frame_bytes, ack=not frame_bytes[4] & 0x01)
+        self._rxc["txsub"] = self._rxc.get("txsub", 0) + 1
+        if not ok:
+            n = self._rxc["txfail"] = self._rxc.get("txfail", 0) + 1
+            if n < 10 or n % 50 == 0:
+                logger.warning("MT7601U TX submit rejected (n=%d)", n)
+        if ok and len(frame_bytes) >= 16:
+            self._pending_ack[bytes(frame_bytes[10:16])] = time.monotonic()
+            if len(self._pending_ack) > 64:
+                self._pending_ack.clear()
+                self._pending_ack[bytes(frame_bytes[10:16])] = time.monotonic()
+        return ok
 
     def tx_statuses(self) -> list[TxStatus]:
         """Per-frame transmit results the MAC has reported since the last reset.
@@ -419,18 +579,30 @@ class MT7601UDriver(Driver):
 
     async def enter_active_monitor(self, mac: bytes,
                                    bssid: Optional[bytes] = None) -> bytes:
-        """Program ``mac`` into MT_MAC_ADDR_DW0/DW1 so the autoresponder HW-ACKs it (mac.c:22-24).
+        """Adopt ``mac`` as the STA identity, staying in plain monitor.
 
-        U2ME stays 0xff throughout: the kernel arms it in mt7601u_set_macaddr, which is the
-        only place this silicon ever gets it, so the monitor baseline already has it set and
-        exit must not diverge. ``bssid`` is unused -- unlike a firmware-offload radio, this
-        autoresponder answers on DW0 alone.
+        With ``ACTIVE_MONITOR`` off this is bookkeeping only: the 802.11 header already
+        names ``mac`` as the source, and the chip keeps its EEPROM address and the
+        promiscuous monitor filter, so it does not turn into the AP-like state kernel
+        bug 217465 describes. The cost is that the card will not HW-ACK frames the AP
+        sends to ``mac``; the AP's own retransmissions cover the exchange.
+
+        With ``ACTIVE_MONITOR`` on it programs MT_MAC_ADDR_DW0/DW1 so the autoresponder
+        HW-ACKs that address (mac.c:22-24). U2ME stays 0xff throughout: the kernel arms
+        it in mt7601u_set_macaddr, which is the only place this silicon ever gets it.
+        ``bssid`` is unused -- unlike a firmware-offload radio, this autoresponder
+        answers on DW0 alone.
         """
+        if not self.ACTIVE_MONITOR:
+            logger.info("MT7601U: plain monitor, no MAC register rewrite (ACTIVE_MONITOR off)")
+            return bytes(mac)
         self._write_self_mac(bytes(mac))
         return bytes(mac)
 
     async def exit_active_monitor(self) -> None:
-        """Restore the EEPROM MAC, keeping U2ME as mac.c set it."""
+        """Restore the EEPROM MAC when it was rewritten; a no-op in plain monitor."""
+        if not self.ACTIVE_MONITOR:
+            return
         if not self.mac_address:
             return
         self._write_self_mac(bytes.fromhex(self.mac_address.replace(":", "")))

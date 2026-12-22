@@ -42,6 +42,8 @@ public final class HistoryStore {
         public String vendor = "";
         public String model = "";
         public String path = "";
+        /** Content URI of the saved pcap when it was published via MediaStore/SAF. */
+        public String uri = "";
         public String pin = "";
         public String psk = "";
         public int channel;
@@ -78,6 +80,7 @@ public final class HistoryStore {
                 e.vendor = o.optString("vendor", "");
                 e.model = o.optString("model", "");
                 e.path = o.optString("path", "");
+                e.uri = o.optString("uri", "");
                 e.pin = o.optString("pin", "");
                 e.psk = o.optString("psk", "");
                 e.channel = o.optInt("channel", 0);
@@ -154,6 +157,7 @@ public final class HistoryStore {
                 o.put("vendor", e.vendor);
                 o.put("model", e.model);
                 o.put("path", e.path);
+                o.put("uri", e.uri);
                 o.put("pin", e.pin);
                 o.put("psk", e.psk);
                 o.put("channel", e.channel);

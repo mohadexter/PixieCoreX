@@ -1,10 +1,77 @@
 {
-  "versionCode": 19,
-  "versionName": "1.1.1",
-  "url": "https://github.com/mohadexter/PixieCoreX/releases/download/v1.1.1/PixieCoreX-1.1.1.apk",
-  "sha256": "776b993f68c47600ab48a99a0908c416c40325c2d62278b12fc52782221e85fb",
-  "size": 32887839,
+  "versionCode": 20,
+  "versionName": "1.1.2",
+  "url": "https://github.com/mohadexter/PixieCoreX/releases/download/v1.1.2/PixieCoreX-1.1.2.apk",
+  "sha256": "1ad7aaee3123236189963f419b27bb75d0d9322693981eb3ac8db1343dca69fb",
+  "size": 33445608,
   "changelog": [
+    {
+      "versionCode": 20,
+      "versionName": "1.1.2",
+      "date": "2026-12-21",
+      "items": [
+        {
+          "type": "new",
+          "en": "Upload a captured handshake or PMKID to OnlineHashCrack right from the app: add your free account email once in Settings, confirm, and the result appears on your OnlineHashCrack dashboard",
+          "fr": "Envoyez une poignée de main ou un PMKID capturé vers OnlineHashCrack depuis l'application : ajoutez une fois l'e-mail de votre compte gratuit dans Réglages, confirmez, et le résultat apparaît sur votre tableau de bord OnlineHashCrack"
+        },
+        {
+          "type": "new",
+          "en": "A rooted phone can use its own Wi-Fi: choose phone Wi-Fi (root) or USB OTG once at launch, with Wi-Fi turned on automatically; change it any time in Settings",
+          "fr": "Un téléphone rooté peut utiliser son propre Wi-Fi : choisissez une fois au lancement le Wi-Fi du téléphone (root) ou l'USB OTG, avec activation automatique du Wi-Fi ; modifiable à tout moment dans Réglages"
+        },
+        {
+          "type": "new",
+          "en": "Updates now download inside PixieCoreX with a progress bar and a progress notification, are verified (SHA-256 + signing certificate), then installed from the in-app installer — nothing is queued in the system Downloads app",
+          "fr": "Les mises à jour se téléchargent désormais dans PixieCoreX avec une barre de progression et une notification, sont vérifiées (SHA-256 + certificat de signature), puis installées depuis l'installateur intégré — rien n'est placé dans l'application Téléchargements du système"
+        },
+        {
+          "type": "new",
+          "en": "Supporting the project is easier: a heart button next to Telegram on the scan screen, a Support card in Settings, a one-time Support link after the first successful result, and USDT (TRC20) added to the donation addresses",
+          "fr": "Soutenir le projet est plus simple : un bouton cœur à côté de Telegram sur l'écran d'analyse, une carte Soutenir dans Réglages, un lien Soutenir proposé une seule fois après la première réussite, et l'USDT (TRC20) ajouté aux adresses de don"
+        },
+        {
+          "type": "improvement",
+          "en": "After a failure, Copy log copies a short diagnostic block (device, adapter, stage, log tail) to paste in the support chat",
+          "fr": "Après un échec, Copier le journal copie un court bloc de diagnostic (appareil, adaptateur, étape, fin du journal) à coller dans le chat d'assistance"
+        },
+        {
+          "type": "improvement",
+          "en": "On a captured handshake or PMKID the WPA Cracker button is now amber and sits right under Upload to OnlineHashCrack",
+          "fr": "Sur une poignée de main ou un PMKID capturé, le bouton Casseur WPA est désormais ambre et placé juste sous Upload to OnlineHashCrack"
+        },
+        {
+          "type": "improvement",
+          "en": "WPS PIN recovery now runs the bundled native pixiewps engine (the same C code OneShot uses) with a forward-Ralink fallback; the Python fallback is also faster and searches recent seeds first",
+          "fr": "La récupération du PIN WPS utilise désormais le moteur natif pixiewps intégré (le même code C que OneShot) avec un repli Ralink avant ; le repli Python est aussi plus rapide et teste d'abord les graines récentes"
+        },
+        {
+          "type": "improvement",
+          "en": "A PMKID harvest now also saves a .pcap file (AP beacon and raw M1 frame) next to the .hc22000",
+          "fr": "Une récolte PMKID enregistre désormais aussi un fichier .pcap (balise AP et trame M1 brute) à côté du .hc22000"
+        },
+        {
+          "type": "fix",
+          "en": "The MT7601U driver now retries timed-out USB control/MCU transfers with widening timeouts instead of failing immediately with [Errno 110] Operation timed out, and accepts an interface already claimed by Android; the RTL8812AU family no longer fails with set_configuration failed on newer Android kernels",
+          "fr": "Le pilote MT7601U réessaie désormais les transferts USB de contrôle/MCU expirés avec des délais élargis au lieu d'échouer immédiatement avec [Errno 110] Operation timed out, et accepte une interface déjà revendiquée par Android ; la famille RTL8812AU n'échoue plus avec set_configuration failed sur les noyaux Android récents"
+        },
+        {
+          "type": "fix",
+          "en": "A single stalled channel hop no longer aborts the whole scan, and a scan no longer closes empty between RX buffers; skipped hops are counted in the scan statistics",
+          "fr": "Un seul saut de canal bloqué n'interrompt plus toute l'analyse, et une analyse ne se termine plus vide entre deux tampons RX ; les sauts ignorés sont comptés dans les statistiques"
+        },
+        {
+          "type": "fix",
+          "en": "DEAUTH/DISASSOC frames from other stations no longer abort a running WPS session, and a failed association now reports whether the Auth response or the Assoc response was missing",
+          "fr": "Les trames DEAUTH/DISASSOC d'autres stations n'interrompent plus une session WPS en cours, et une association échouée indique désormais si la réponse Auth ou la réponse Assoc manquait"
+        },
+        {
+          "type": "fix",
+          "en": "Stale USB permission results for unrelated devices are ignored, unsupported accessories (flash drives, hubs) no longer hide the phone's own Wi-Fi as a radio, and a Python engine startup failure shows the real error instead of Cannot use GenericPlatform on Android",
+          "fr": "Les résultats d'autorisation USB obsolètes pour des appareils sans rapport sont ignorés, les accessoires non pris en charge (clés USB, hubs) ne masquent plus le Wi-Fi du téléphone comme radio, et un échec de démarrage du moteur Python affiche la vraie erreur au lieu de Cannot use GenericPlatform on Android"
+        }
+      ]
+    },
     {
       "versionCode": 19,
       "versionName": "1.1.1",

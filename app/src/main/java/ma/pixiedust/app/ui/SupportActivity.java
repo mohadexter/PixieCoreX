@@ -10,8 +10,6 @@ import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.util.function.IntConsumer;
-
 import ma.pixiedust.app.R;
 import ma.pixiedust.app.databinding.ActivitySupportBinding;
 import ma.pixiedust.app.databinding.ViewDonateRowBinding;
@@ -34,17 +32,24 @@ public class SupportActivity extends AppCompatActivity {
         b.btnCopyLtc.setOnClickListener(v -> copy(R.string.support_ltc_address));
         b.btnCopySol.setOnClickListener(v -> copy(R.string.support_sol_address));
         b.btnCopyTrx.setOnClickListener(v -> copy(R.string.support_trx_address));
+        b.btnCopyUsdt.setOnClickListener(v -> copy(R.string.support_usdt_address));
         b.btnTelegram.setOnClickListener(v -> openTelegram());
         bindDonations(b.donateRow, this::copy);
     }
 
+    /** Java 8's IntConsumer is API 24+, so the donation strip uses this small local one. */
+    interface IntAction {
+        void accept(int value);
+    }
+
     /** One-tap copy for the shared coin strip (About reuses this). */
-    static void bindDonations(ViewDonateRowBinding row, IntConsumer onCopy) {
+    static void bindDonations(ViewDonateRowBinding row, IntAction onCopy) {
         row.coinBtc.setOnClickListener(v -> onCopy.accept(R.string.support_btc_address));
         row.coinEth.setOnClickListener(v -> onCopy.accept(R.string.support_eth_address));
         row.coinLtc.setOnClickListener(v -> onCopy.accept(R.string.support_ltc_address));
         row.coinSol.setOnClickListener(v -> onCopy.accept(R.string.support_sol_address));
         row.coinTrx.setOnClickListener(v -> onCopy.accept(R.string.support_trx_address));
+        row.coinUsdt.setOnClickListener(v -> onCopy.accept(R.string.support_usdt_address));
     }
 
     private void copy(int addressRes) {

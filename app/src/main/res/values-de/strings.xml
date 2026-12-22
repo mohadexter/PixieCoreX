@@ -1,24 +1,24 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="lang_de">Deutsch</string>
     <string name="lang_it">Italiano</string>
     <string name="lang_ja">日本語</string>
     <string name="lang_id">Bahasa Indonesia</string>
 
-    <string name="scan_title">Netzwerk suchen</string>
+    <string name="scan_title">Netzwerke suchen</string>
     <string name="scan_adapter_none">Kein Adapter verbunden</string>
-    <string name="scan_adapter_unsupported">Adapter nicht unterstützt: %1$s</string>
-    <string name="scan_adapter_unsupported_short">Nicht unterstützter Adapter angeschlossen</string>
+    <string name="scan_adapter_unsupported">Nicht unterstützter Adapter: %1$s</string>
+    <string name="scan_adapter_unsupported_short">Ein nicht unterstützter Adapter ist angeschlossen</string>
     <string name="scan_adapter_named">Adapter: %1$s</string>
     <string name="scan_count_zero">Noch nichts gefunden</string>
     <string name="scan_count_many">%1$d Netzwerke</string>
     <string name="scan_btn_scan">Suchen</string>
     <string name="scan_btn_scanning">Suche läuft…</string>
-    <string name="scan_next_in">nächste in %1$d s</string>
+    <string name="scan_next_in">Nächster Scan in %1$d s</string>
     <string name="scan_waiting">USB-Adapter wird geöffnet…</string>
-    <string name="scan_empty_title">Noch nichts da</string>
-    <string name="scan_empty_body">Stecke einen unterstützten USB-WLAN-Adapter per OTG-Kabel ans Handy und tippe auf Suchen.</string>
-    <string name="scan_hidden">(versteckt)</string>
+    <string name="scan_empty_title">Noch keine Netzwerke gefunden</string>
+    <string name="scan_empty_body">Schließe einen unterstützten USB-WLAN-Adapter über ein OTG-Kabel an oder nutze das WLAN des gerooteten Telefons. Tippe anschließend auf „Suchen“.</string>
+    <string name="scan_hidden">(verborgen)</string>
     <string name="scan_ch">Kanal %1$d</string>
     <string name="scan_dbm">%1$d dBm</string>
     <string name="scan_wps">WPS</string>
@@ -41,14 +41,14 @@
 
     <string name="sheet_title">Netzwerkdetails</string>
     <string name="sheet_capture">WPA-Handshake aufnehmen</string>
-    <string name="sheet_capture_sub">Warte, bis sich ein Gerät anmeldet.</string>
+    <string name="sheet_capture_sub">Warte, bis sich ein Client authentifiziert hat.</string>
     <string name="sheet_attack">PixieDust-Angriff</string>
-    <string name="sheet_attack_sub">Nutzt eine WPS-Lücke aus.</string>
-    <string name="details_start">Einzelnen Versuch starten</string>
+    <string name="sheet_attack_sub">Nutzt eine Schwachstelle im WPS-Verfahren.</string>
+    <string name="details_start">Einen einzelnen Versuch starten</string>
 
     <string name="success_title">Erfolgreich</string>
-    <string name="success_psk">Das WLAN-Passwort wurde gefunden</string>
-    <string name="success_pin">Die WPS-PIN wurde gefunden</string>
+    <string name="success_psk">WLAN-Passwort wiederhergestellt</string>
+    <string name="success_pin">WPS-PIN wiederhergestellt</string>
     <string name="result_title">Ergebnis</string>
     <string name="result_pin_label">WPS-PIN</string>
     <string name="result_psk_label">WLAN-Passwort</string>
@@ -60,10 +60,10 @@
     <string name="update_later">Später</string>
     <string name="update_checking">Suche nach Updates…</string>
     <string name="update_check_current">Du hast die neueste Version.</string>
-    <string name="update_check_failed">Update-Suche fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.</string>
+    <string name="update_check_failed">Updates konnten nicht gesucht werden. Prüfe deine Verbindung und versuche es erneut.</string>
 
     <string name="tg_prompt_title">PixieCoreX auf Telegram</string>
-    <string name="tg_prompt_body">Neuigkeiten, Tipps und Hilfe gibt es in der Telegram-Gruppe. Mitmachen?</string>
+    <string name="tg_prompt_body">Neuigkeiten, Tipps und Hilfe findest du in der Telegram-Gruppe. Möchtest du beitreten?</string>
     <string name="tg_prompt_join">Beitreten</string>
     <string name="tg_prompt_later">Später</string>
 
@@ -74,8 +74,8 @@
 
     <string name="audit_title">WLAN-Prüfung</string>
     <string name="audit_pbc">PBC WPS</string>
-    <string name="audit_decloak">Verstecktes WLAN anzeigen</string>
-    <string name="sheet_audit_pbc_sub">WPS-Taste am Router drücken und das Passwort lesen</string>
+    <string name="audit_decloak">Verstecktes WLAN sichtbar machen</string>
+    <string name="sheet_audit_pbc_sub">Drücke die WPS-Taste am Router und lies das Passwort ab.</string>
     <string name="sheet_audit_decloak_sub">Den Namen eines versteckten Netzwerks finden</string>
     <string name="audit_working_title">Wird geladen…</string>
     <string name="audit_working_sub">Ein Versuch. Das kann ein paar Sekunden dauern.</string>
@@ -84,8 +84,8 @@
     <string name="sheet_audit_eviltwin_sub">Erkennt einen anderen Zugangspunkt, der sich als dieser ausgibt</string>
     <string name="audit_result_evil_twin">Evil-Twin-Prüfung</string>
     <string name="audit_result_evil_twin_hint">Starte zuerst eine Suche.</string>
-    <string name="audit_result_evil_twin_none">Kein anderer Zugangspunkt nutzt diesen Namen in der letzten Suche.</string>
-    <string name="audit_result_evil_twin_count">%1$d Zugangspunkte nutzen diesen Namen</string>
+    <string name="audit_result_evil_twin_none">Beim letzten Scan wurde kein anderer Zugangspunkt mit diesem Namen gefunden.</string>
+    <string name="audit_result_evil_twin_count">%1$d Zugangspunkte verwenden diesen Netzwerknamen</string>
     <string name="audit_result_evil_twin_weak">Warnung: Einer davon ist weniger sicher (mögliches Downgrade)</string>
-    <string name="audit_result_evil_twin_vendor">Verschiedene Hersteller antworten auf denselben Namen</string>
+    <string name="audit_result_evil_twin_vendor">Mehrere Hersteller verwenden denselben Netzwerknamen.</string>
 </resources>

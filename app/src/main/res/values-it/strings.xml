@@ -1,23 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="lang_de">Deutsch</string>
     <string name="lang_it">Italiano</string>
     <string name="lang_ja">日本語</string>
     <string name="lang_id">Bahasa Indonesia</string>
 
-    <string name="scan_title">Cerca reti</string>
+    <string name="scan_title">Cerca reti Wi-Fi</string>
     <string name="scan_adapter_none">Nessun adattatore collegato</string>
     <string name="scan_adapter_unsupported">Adattatore non supportato: %1$s</string>
-    <string name="scan_adapter_unsupported_short">Adattatore non supportato collegato</string>
+    <string name="scan_adapter_unsupported_short">È collegato un adattatore non supportato</string>
     <string name="scan_adapter_named">Adattatore: %1$s</string>
     <string name="scan_count_zero">Ancora nessun risultato</string>
     <string name="scan_count_many">%1$d reti</string>
     <string name="scan_btn_scan">Cerca</string>
     <string name="scan_btn_scanning">Ricerca in corso…</string>
-    <string name="scan_next_in">prossima tra %1$d s</string>
+    <string name="scan_next_in">prossima scansione tra %1$d s</string>
     <string name="scan_waiting">Apertura dell\'adattatore USB…</string>
-    <string name="scan_empty_title">Ancora niente</string>
-    <string name="scan_empty_body">Collega un adattatore Wi-Fi USB supportato al telefono con un cavo OTG, poi tocca Cerca.</string>
+    <string name="scan_empty_title">Nessuna rete trovata</string>
+    <string name="scan_empty_body">Collega al telefono un adattatore Wi-Fi USB supportato tramite un cavo OTG oppure usa il Wi-Fi integrato del telefono con i permessi root. Poi tocca «Cerca».</string>
     <string name="scan_hidden">(nascosta)</string>
     <string name="scan_ch">canale %1$d</string>
     <string name="scan_dbm">%1$d dBm</string>
@@ -41,14 +41,14 @@
 
     <string name="sheet_title">Dettagli rete</string>
     <string name="sheet_capture">Cattura handshake WPA</string>
-    <string name="sheet_capture_sub">Attendi che un dispositivo si colleghi.</string>
+    <string name="sheet_capture_sub">Attendi che un client completi l’autenticazione.</string>
     <string name="sheet_attack">Attacco PixieDust</string>
-    <string name="sheet_attack_sub">Sfrutta una falla WPS.</string>
-    <string name="details_start">Avvia un solo tentativo</string>
+    <string name="sheet_attack_sub">Sfrutta una vulnerabilità del protocollo WPS.</string>
+    <string name="details_start">Avvia un singolo tentativo</string>
 
     <string name="success_title">Operazione riuscita</string>
-    <string name="success_psk">La password Wi-Fi è stata recuperata</string>
-    <string name="success_pin">Il PIN WPS è stato recuperato</string>
+    <string name="success_psk">Password Wi-Fi recuperata</string>
+    <string name="success_pin">PIN WPS recuperato</string>
     <string name="result_title">Risultato</string>
     <string name="result_pin_label">PIN WPS</string>
     <string name="result_psk_label">Password Wi-Fi</string>
@@ -60,10 +60,10 @@
     <string name="update_later">Più tardi</string>
     <string name="update_checking">Ricerca aggiornamenti…</string>
     <string name="update_check_current">Hai già l\'ultima versione.</string>
-    <string name="update_check_failed">Impossibile cercare aggiornamenti. Controlla la connessione e riprova.</string>
+    <string name="update_check_failed">Impossibile verificare la presenza di aggiornamenti. Controlla la connessione e riprova.</string>
 
     <string name="tg_prompt_title">PixieCoreX su Telegram</string>
-    <string name="tg_prompt_body">Notizie, consigli e assistenza nel gruppo Telegram. Vuoi unirti?</string>
+    <string name="tg_prompt_body">Novità, consigli e assistenza sono disponibili nel gruppo Telegram. Vuoi unirti?</string>
     <string name="tg_prompt_join">Unisciti</string>
     <string name="tg_prompt_later">Più tardi</string>
 

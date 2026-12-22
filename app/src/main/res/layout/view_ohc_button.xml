@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.button.MaterialButton xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/btnUploadOhc"
+    style="@style/Widget.PixieDust.Button.Outlined"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:minHeight="0dp"
+    android:paddingTop="9dp"
+    android:paddingBottom="9dp"
+    android:text="@string/ohc_upload_action" />

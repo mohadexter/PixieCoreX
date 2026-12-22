@@ -192,12 +192,23 @@ class MT7601UInit:
         self.tp.wr(MT_MAC_SYS_CTRL, 0)
 
     def init_usb_dma(self) -> None:
-        """init.c:99 -- program RX aggregation, then pulse the wireless-drop bit."""
+        """init.c:99 -- program RX aggregation, then pulse the wireless-drop bit.
+
+        The kernel's values are kept exactly. Two Android experiments were measured
+        on the Redmi Note 9 and both wedge the chip: clearing AGG_EN stops RX
+        entirely and makes the MCU inband commands time out, and lowering the
+        aggregate limit to 1 KiB does the same from the first channel tune. The
+        firmware needs the kernel's 28 KiB aggregate path to keep the FCE/MCU
+        response path alive, so the RX batching latency is not a tunable here.
+        """
         val = (_field_prep(MT_USB_DMA_CFG_RX_BULK_AGG_TOUT, MT_USB_AGGR_TIMEOUT)
                | _field_prep(MT_USB_DMA_CFG_RX_BULK_AGG_LMT, MT_USB_AGGR_SIZE_LIMIT)
                | MT_USB_DMA_CFG_RX_BULK_EN | MT_USB_DMA_CFG_TX_BULK_EN)
-        if self.tp.in_max_packet == USB_DMA_AGG_EN_MAX_PACKET:
+        agg_ok = self.tp.in_max_packet == USB_DMA_AGG_EN_MAX_PACKET
+        if agg_ok:
             val |= MT_USB_DMA_CFG_RX_BULK_AGG_EN
+        logger.info("MT7601U USB DMA: rx_bulk_agg=%s lmt=%d (max_packet=%d)",
+                    bool(agg_ok), MT_USB_AGGR_SIZE_LIMIT, self.tp.in_max_packet)
         self.tp.wr(MT_USB_DMA_CFG, val)
 
         val |= MT_USB_DMA_CFG_UDMA_RX_WL_DROP

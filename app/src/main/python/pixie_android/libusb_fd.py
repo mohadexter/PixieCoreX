@@ -302,12 +302,36 @@ def install_fd_backend(fd: int, vid: int, pid: int, native_lib_dir: Optional[str
             except Exception:
                 return 1
 
+        def _set_configuration(dev_handle, config_value):
+            """Accept the configuration Android already selected.
+
+            The fd arrives configured, with interface 0 claimed by
+            ``UsbOtg.configureAndClaim``. Issuing USBDEVFS_SETCONFIGURATION on the
+            wrapped fd then fails with EBUSY ("Resource busy") because the
+            interface belongs to this file, which aborted RTL8812AU bring-up with
+            "claim: set_configuration failed" on newer Android kernels.
+            libusb cannot change the configuration of a wrapped fd reliably
+            anyway, so report success and keep the already-active one.
+            """
+            active = None
+            try:
+                active = _get_configuration(dev_handle)
+            except Exception:
+                pass
+            if active and config_value and active != config_value:
+                logger.warning(
+                    "PIXIE_SCAN: set_configuration(%s) skipped on wrapped fd; active=%s",
+                    config_value, active,
+                )
+            return 0
+
         backend.enumerate_devices = _enumerate
         backend.open_device = _open
         backend.close_device = _close_device
         backend.is_kernel_driver_active = _is_kernel_driver_active
         backend.detach_kernel_driver = _detach_kernel_driver
         backend.get_configuration = _get_configuration
+        backend.set_configuration = _set_configuration
         backend.reset_device = _reset_device
         STATE.backend = backend
 

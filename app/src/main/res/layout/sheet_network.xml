@@ -115,6 +115,15 @@
             android:textColor="@color/ink_soft" />
     </LinearLayout>
 
+    <TextView
+        android:id="@+id/sheetRadioNote"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textAppearance="@style/TextAppearance.PixieDust.Caption"
+        android:textColor="@color/amber"
+        android:visibility="gone" />
+
     <!-- Operations: one vertical stack (capture, attack, PMKID) -->
     <LinearLayout
         android:layout_width="match_parent"
@@ -223,6 +232,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/sheetAttackTitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/sheet_attack"
@@ -230,6 +240,7 @@
                         android:textColor="@color/ink" />
 
                     <TextView
+                        android:id="@+id/sheetAttackSub"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"

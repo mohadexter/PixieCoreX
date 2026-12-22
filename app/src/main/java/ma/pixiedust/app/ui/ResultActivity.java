@@ -16,6 +16,7 @@ import java.util.List;
 import ma.pixiedust.app.PixieApp;
 import ma.pixiedust.app.R;
 import ma.pixiedust.app.core.Data;
+import ma.pixiedust.app.core.ErrorReport;
 import ma.pixiedust.app.core.PixieError;
 import ma.pixiedust.app.core.Repo;
 import ma.pixiedust.app.databinding.ActivityResultBinding;
@@ -55,6 +56,7 @@ public class ResultActivity extends AppCompatActivity implements Repo.Listener {
             }
         });
         b.btnVerify.setOnClickListener(v -> verifyNow());
+        b.btnCopyLog.setOnClickListener(v -> copyLog());
         render();
     }
 
@@ -257,6 +259,19 @@ public class ResultActivity extends AppCompatActivity implements Repo.Listener {
         b.heroMeta.setText(Ui.orDash(ap == null ? "" : ap.bssid) + " \u00B7 " + device);
 
         renderSummary(psk, pin);
+    }
+
+    /** Copies the failure plus the engine log, ready to paste in the chat. */
+    private void copyLog() {
+        String headline = (b.errorTitle.getText() == null ? "" : b.errorTitle.getText())
+                + ": " + (b.errorMessage.getText() == null ? "" : b.errorMessage.getText());
+        String detail = b.errorDetails.getVisibility() == View.VISIBLE
+                && b.errorDetails.getText() != null
+                ? b.errorDetails.getText().toString() : lastLogLine();
+        String target = ap == null ? "" : ap.displayName(getString(R.string.scan_hidden))
+                + " (" + ap.bssid + ")";
+        Ui.copy(this, ErrorReport.build(this, repo, headline, detail, target),
+                R.string.err_copy_done);
     }
 
     /** The newest non-empty engine log line, used as failure detail. */
