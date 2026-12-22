@@ -13,7 +13,7 @@
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-# PixieCoreX — Android で Wi‑Fi セキュリティ監査とハンドシェイク取得
+# PixieCoreX — Android スマホで Wi‑Fi の安全性をチェック＆ハンドシェイクを保存
 
 <p align="center">
   <a href="https://github.com/mohadexter/PixieCoreX/releases/tag/v1.1.2">
@@ -29,7 +29,7 @@
   <a href="https://t.me/PixieDustapp">💬 Telegram</a>
 </p>
 
-**Android スマートフォンから USB OTG で Wi‑Fi をスキャン・取得・クラック・監査 — root 不要。root 化端末ではオプションで内蔵 Wi‑Fi モードも利用可能。**
+**Android スマホに USB OTG でつないで、Wi‑Fi のスキャン・キャプチャ・解析・チェックができます。root は不要。root 化したスマホなら、スマホ内蔵の Wi‑Fi を使うモードも選べます。**
 
 ## APK をダウンロード 📥
 
@@ -37,95 +37,95 @@
 
 - ファイル: `PixieCoreX-1.1.2.apk` — 33,445,608 バイト
 - SHA-256: `1ad7aaee3123236189963f419b27bb75d0d9322693981eb3ac8db1343dca69fb`
-- パッケージ: `ma.pixiedust.app` — 1.1.1 上に上書きインストール可能、設定と履歴は保持
+- パッケージ: `ma.pixiedust.app` — 1.1.1 の上からそのまま入れられて、設定と履歴も残ります
 
 ## 1.1.2 の新機能
 
 **新規**
-- **OnlineHashCrack へのアップロード** — 取得したハンドシェイクや PMKID をアプリから直接送信：Settings で無料アカウントのメールを一度登録し確認すると、結果は OnlineHashCrack のダッシュボードに表示されます。パスワードや API キーは不要。
-- **root による内蔵 Wi‑Fi** *(オプション)* — root 化端末では内蔵 Wi‑Fi を使用可能：初回起動時に「内蔵 Wi‑Fi（root）」か「USB OTG のみ」を一度選択し、必要に応じて Wi‑Fi を自動で有効化。Settings でいつでも変更可能。非 root 端末には影響しません。
-- **アプリ内アップデート** — ダウンロードは PixieCoreX 内でプログレスバーと通知付きで実行され、検証（SHA-256 + 署名証明書）後に内蔵インストーラでインストール — システムのダウンロードアプリには何もキューされません。
-- **プロジェクトを支援** — スキャン画面の Telegram 隣のハートボタン、Settings の Support カード、初回成功後の一度きりの支援リンク、寄付アドレスに USDT (TRC20) を追加。どの機能も課金でロックされません。
+- **OnlineHashCrack にアップロード** — キャプチャしたハンドシェイクや PMKID をアプリからそのまま送れます。Settings で無料アカウントのメールを一度入れて確認すれば、結果は OnlineHashCrack のダッシュボードに表示されます。パスワードも API キーも不要です。
+- **root でスマホ内蔵 Wi‑Fi** *(オプション)* — root 化したスマホなら内蔵 Wi‑Fi を使えます。初回起動時に「スマホ内蔵 Wi‑Fi（root）」か「USB OTG のみ」を一度選べばOK。必要に応じて Wi‑Fi は自動でオンになります。Settings でいつでも変更できます。root 化していないスマホには関係ありません。
+- **アプリ内でアップデート** — ダウンロードは PixieCoreX の中で進捗バーと通知つきで実行され、チェック（SHA-256 + 署名証明書）のあと内蔵インストーラーでインストール — システムのダウンロードアプリには何も残りません。
+- **プロジェクトを応援** — スキャン画面の Telegram の横にハートボタン、Settings に Support カード、初回成功後に一度だけ出る応援リンク、それに寄付アドレスへ USDT (TRC20) を追加。どの機能もお金を払わないと使えない、なんてことはありません。
 
 **改善**
-- **Copy log** — 失敗後に短い診断ブロック（端末、アダプタ、段階、ログ末尾；PIN/PSK はマスク）をコピー。
-- **WPA Cracker ボタン** — アンバー色になり、ハンドシェイクや PMKID 取得時は **Upload to OnlineHashCrack** の真下に配置。
-- **PixieDust の高速化** — 同梱のネイティブ pixiewps エンジン（`libpixie_crack.so`）、forward-Ralink フォールバック付き。
-- **PMKID 取得** — 採取時に `.hc22000` の隣に `.pcap` も保存。
+- **Copy log** — 失敗したときに、短い診断ブロック（端末、アダプター、段階、ログの末尾；PIN/PSK は伏せ字）をコピーして、サポートチャットにそのまま貼れます。
+- **WPA Cracker ボタン** — アンバー色になって、ハンドシェイクや PMKID をキャプチャしたときは **Upload to OnlineHashCrack** のすぐ下に出ます。
+- **PixieDust がもっと速く** — 内蔵のネイティブ pixiewps エンジン（`libpixie_crack.so`）と、forward-Ralink のフォールバック付き。
+- **PMKID のキャプチャ** — 採取時に `.hc22000` の隣に `.pcap` も保存するようになりました。
 
 **修正**
-- **Android での USB アダプタ初期化** — MT7601U の再試行と RTL8812AU の処理。
-- **チャネルスキャン** — チャネルホップの停止でスキャンが中断されなくなりました。
-- **WPS セッション** — セッション処理と終了を改善。
-- **USB 処理と診断** — エラー報告と復旧を明確化。
+- **Android での USB アダプター起動** — MT7601U の再試行と RTL8812AU の扱いを改善。
+- **チャンネルスキャン** — チャンネル切り替えが詰まっても、スキャン全体が止まらなくなりました。
+- **WPS セッション** — セッションの扱いと終了がきれいになりました。
+- **USB と診断** — エラー報告と復旧がもっと分かりやすく。
 
-## 概要
+## かんたんに言うと
 
-**PixieCoreX** は Android 向けの Wi‑Fi セキュリティ監査ツールです。**USB OTG** アダプタで root なしに動作し、root 化端末ではオプションで**内蔵 Wi‑Fi** も使用できます：
+**PixieCoreX** は Android で Wi‑Fi の安全性をチェックするためのツールです。**USB OTG** アダプターを使えば root なしで動きます。root 化したスマホなら、**スマホ内蔵の Wi‑Fi** もオプションで使えます：
 
-1. 近くのアクセスポイントを**スキャン**しターゲットを選択。
-2. WPA 4-way ハンドシェイクを**取得**、またはクライアントを待たずに **PMKID を採取**。
-3. 取得ファイルを `hashcat` 形式（`.hc22000`）に**変換**。
-4. 端末上でオフライン**クラック**：ワードリスト、内蔵リスト、SSID 派生、またはマスク。
-5. ハンドシェイクまたは PMKID を **OnlineHashCrack** に**アップロード**（オプション、パスワード・API キー不要）。
-6. 3 つのチェックでネットワークを**監査**：**PBC WPS**、**隠し SSID の公開**、**Evil twin**。
+1. 近くのアクセスポイントを**スキャン**して、ターゲットを選ぶ。
+2. WPA の 4-way ハンドシェイクを**キャプチャ**するか、クライアントを待たずに **PMKID を採取**。
+3. キャプチャを `hashcat` 形式（`.hc22000`）に**変換**。
+4. スマホの中でオフライン**解析**：ワードリスト、内蔵リスト、SSID のバリエーション、マスク。
+5. ハンドシェイクか PMKID を **OnlineHashCrack** に**アップロード**（オプション、パスワードも API キーも不要）。
+6. 3 つのチェックでネットワークを**点検**：**PBC WPS**、**隠し SSID の公開**、**Evil twin**。
 
-UI は **Java + XML**、無線エンジンは **Python 3.11**（Chaquopy）+ **libusb**。USB OTG モードは root も `wpa_supplicant` も不要。オプションの内蔵 Wi‑Fi モードは root を必要とし端末の supplicant を制御します。第二の端末は不要。
+画面まわりは **Java + XML**、無線まわりは **Python 3.11**（Chaquopy）＋ **libusb**。USB OTG モードは root も `wpa_supplicant` も使いません。オプションのスマホ内蔵 Wi‑Fi モードは root が必要で、スマホの supplicant を動かします。別の端末は要りません。
 
 ## 機能
 
 | 機能 | 詳細 |
 |---|---|
-| 🤝 **WPA 4-way ハンドシェイク取得** | 保存前に内蔵バリデータで検証 |
-| 🆔 **PMKID 採取** | 偽装した 1 回の関連付けで最初の EAPOL から PMKID を読み取り — クライアント待ち不要。2.4 GHz の WPA2-PSK 対応。`.hc22000` の隣に `.pcap`（beacon + M1）も保存 |
-| ☁️ **OnlineHashCrack アップロード** *(オプション)* | Settings に無料アカウントのメールを登録し確認すると、取得ファイルが onlinehashcrack.com に送信され、結果はダッシュボードに表示。パスワード・API キー不要 |
-| 📱 **root による内蔵 Wi‑Fi** *(オプション)* | 初回起動時に一度選択（内蔵 Wi‑Fi または USB OTG のみ、Settings で変更可）：管理スキャン、PBC WPS、PixieDust。非 root 端末は対象外 |
-| ⚡ **PixieDust エンジン** | 同梱のネイティブ **pixiewps**（`libpixie_crack.so`）で WPS PIN を復元、forward-Ralink フォールバック付き、オンライン PIN 攻撃なし |
-| 🔑 **オフライン WPA クラッカー** | 端末上で `.hc22000` をワードリストに照合：GitHub リスト、内蔵リスト、SSID 派生、またはマスク（最大 10,000,000 候補） |
-| ⚡ **WPA Cracker ボタン** | 取得成功後、**Upload to OnlineHashCrack** の下のアンバーボタンからファイルを読み込んだ状態でクラッカーを起動 |
-| 🔁 **キャプチャ変換** | `.pcap`、`.pcapng`、`.cap` をオフラインで `hashcat -m 22000` に変換；形式はバイト列から判定 |
-| 🧰 **ハッシュ管理** | `.hc22000` の結合、重複削除、ネットワーク表示、セットまたは CSV のエクスポート |
-| 🚀 **速度テスト** | 無線を使わずこの端末の PBKDF2 試行回数/秒を測定 |
-| 📶 **PBC WPS 監査** | ルーターの WPS ボタンを押した後に 1 回の push-button セッション；PSK はカードに表示され Copy 可能 |
-| 🕵️ **隠し SSID の公開** | 回数制限付きの probe キャンペーンで隠しネットワーク名を復元 |
-| 👥 **Evil twin チェック** | 前回スキャンの同名 AP を比較し、弱いクローンや別メーカーの OUI を検出 — フレーム送信なし |
-| 🛰️ **Rogue AP チェック** | Tools から前回スキャン全体に対して同じ比較、読み取り専用レポート |
-| 🟢 **既知ルーター** | WPS が弱い 800 以上のルーターのオフライン DB（Ralink / Realtek / Broadcom） |
-| 📡 **ライブクライアント表** | スキャン・取得中に MAC アドレスと信号強度を追跡 |
-| 📶 **信号順リスト** | 強い順に表示、メーカーとモデルは既知なら表示、端末にキャッシュ |
-| 📁 **ハンドシェイク保存** | `Download/Handshake`（`Android/data` ではない）、Settings で変更可能 |
-| 📊 **結果とプライベート履歴** | **Handshake** / **PixieDust** の 2 タブ、ローカルのみ |
-| ❌ **正直な失敗 + Copy log** | 失敗時は赤い X と実際の理由を表示；**Copy log** は短い診断（端末、アダプタ、段階、ログ；PIN/PSK マスク）をコピー |
-| 🔄 **アプリ内更新** | GitHub の changelog を確認；プログレスバーと通知付きのアプリ内ダウンロード；SHA-256 + 証明書検証；内蔵インストーラからワンタップ導入 |
-| ❤️ **プロジェクトを支援** | スキャンヘッダーのハートボタン、Settings の Support カード、初回成功後の一度きりのリンク、BTC / ETH / LTC / SOL / TRX / USDT (TRC20) アドレスのワンタップコピー — 有料機能なし |
+| 🤝 **WPA 4-way ハンドシェイクのキャプチャ** | 保存する前に内蔵のチェッカーがきちんと確認します |
+| 🆔 **PMKID の採取** | 偽の関連付けを 1 回やって、最初の EAPOL から PMKID を読むだけ — クライアントを待たなくてOK。2.4 GHz の WPA2-PSK 向け。`.hc22000` の隣に `.pcap`（beacon + M1）も保存します |
+| ☁️ **OnlineHashCrack にアップロード** *(オプション)* | Settings に無料アカウントのメールを入れて確認すると、キャプチャが onlinehashcrack.com に送られ、結果はダッシュボードで見られます。パスワードも API キーも不要 |
+| 📱 **root でスマホ内蔵 Wi‑Fi** *(オプション)* | 起動時に一度だけ選べます（スマホ内蔵 Wi‑Fi か USB OTG のみ、Settings で変更可）：管理スキャン、PBC WPS、PixieDust。root なしのスマホはそのまま |
+| ⚡ **PixieDust エンジン** | 内蔵のネイティブ **pixiewps**（`libpixie_crack.so`）で WPS PIN を復元。forward-Ralink のフォールバック付きで、オンラインで PIN を総当たりしません |
+| 🔑 **オフライン WPA クラッカー** | スマホの中で `.hc22000` をワードリストに照合：GitHub のリスト、内蔵リスト、SSID のバリエーション、マスク（最大 10,000,000 候補） |
+| ⚡ **WPA Cracker ボタン** | キャプチャに成功したら、**Upload to OnlineHashCrack** のすぐ下にあるアンバーのボタンから、ファイルを読み込んだ状態でクラッカーを開けます |
+| 🔁 **キャプチャ変換** | `.pcap`、`.pcapng`、`.cap` をオフラインで `hashcat -m 22000` に変換；形式は中身のバイトから判定 |
+| 🧰 **ハッシュ管理** | `.hc22000` をまとめる、重複を消す、ネットワークを一覧、セットや CSV で書き出す |
+| 🚀 **速度テスト** | 無線には触らず、このスマホで 1 秒に何回 PBKDF2 を試せるか測ります |
+| 📶 **PBC WPS チェック** | ルーターの WPS ボタンを押してから、push-button セッションを 1 回だけ。PSK はカードに表示され、Copy できます |
+| 🕵️ **隠し SSID の公開** | 回数を絞った probe で、隠されたネットワーク名を割り出します |
+| 👥 **Evil twin チェック** | 前回のスキャンで同じ名前の AP を全部比べて、弱いコピーや別メーカーをマーク — 何も送信しません |
+| 🛰️ **Rogue AP チェック** | Tools から、前回のスキャン全体に対して同じ比べ方をします。読み取り専用レポート |
+| 🟢 **既知のルーター** | WPS が弱いルーター 800 台以上のオフライン DB（Ralink / Realtek / Broadcom） |
+| 📡 **クライアントのライブ表** | スキャンやキャプチャ中に MAC アドレスと電波の強さを追いかけます |
+| 📶 **電波の強い順リスト** | 強い順に並べて、メーカーと型番が分かれば表示。スマホ内にキャッシュ |
+| 📁 **ハンドシェイクの保存先** | `Download/Handshake`（`Android/data` ではない）、Settings で変更可 |
+| 📊 **結果と自分だけの履歴** | **Handshake** / **PixieDust** の 2 タブ、保存はスマホ内だけ |
+| ❌ **失敗は正直に + Copy log** | 失敗したら赤い X と本当の理由を表示；**Copy log** は伏せ字入りの短い診断（端末、アダプター、段階、ログ；PIN/PSK は非表示）をコピー |
+| 🔄 **アプリ内アップデート** | GitHub の changelog を確認；アプリ内で進捗バーと通知つきダウンロード；SHA-256 と証明書をチェック；内蔵インストーラーからワンタップで導入 |
+| ❤️ **プロジェクトを応援** | スキャン画面のハートボタン、Settings の Support カード、初回成功後に一度だけのリンク、BTC / ETH / LTC / SOL / TRX / USDT (TRC20) のアドレスをワンタップでコピー — 有料機能はありません |
 | 🌍 **12 言語** | English, Français, العربية (RTL), Español, Português, Русский, 中文, Türkçe, Deutsch, Italiano, 日本語, Bahasa Indonesia |
 | **システムフォント** | Roboto（Android 標準フォント）；ライトテーマのみ |
 
-## ツールと Wi‑Fi 監査
+## ツールと Wi‑Fi チェック
 
-**Tools 画面**（アダプタ不要）：ワードリストによる WPA Cracker、キャプチャ変換、ハッシュ管理、速度テスト、Rogue AP チェック、Settings、GitHub プロジェクトリンク。
+**Tools 画面**（アダプター不要）：ワードリストで WPA Cracker、キャプチャ変換、ハッシュ管理、速度テスト、Rogue AP チェック、Settings、GitHub プロジェクトへのリンク。
 
-**Wi‑Fi 監査**（ネットワークを開いたとき）：
+**Wi‑Fi チェック**（ネットワークを開いたとき）：
 
-| チェック | 内容 | 制限 |
+| チェック | 何をするか | 制限 |
 |---|---|---|
-| **PBC WPS** | WPS push-button セッション 1 回；ルーターが PSK を返す。先に WPS ボタンを押す | 1 回試行して停止 |
-| **隠し SSID の公開** | 回数制限付き probe キャンペーンと応答照合で名前を復元 | 回数制限あり；フラッドなし |
-| **Evil twin** | 前回スキャンの同名 AP を比較；弱いクローンや別メーカーを検出 | 読み取り専用 |
+| **PBC WPS** | WPS の push-button セッションを 1 回。ルーターが PSK を返します。先に WPS ボタンを押してください | 1 回試したら終了 |
+| **隠し SSID の公開** | 回数を絞った probe と応答の照合で名前を割り出す | 回数制限あり；フラッドなし |
+| **Evil twin** | 前回のスキャンで同じ名前の AP を比べて、弱いコピーや別メーカーをマーク | 読み取り専用 |
 
-USB アダプタでは **PBC WPS** が唯一の WPS 経路。root 化端末の**内蔵 Wi‑Fi** モードでは **PixieDust**（OneShot 方式）を追加：端末の supplicant で WPS を 2 回交換し、pixiewps エンジンでオフラインに PIN を復元 — オンライン PIN 推測も deauth フラッドもありません。内蔵 Wi‑Fi の行では **PBC WPS** と **PixieDust** を提供；取得、PMKID、隠し SSID には引き続き USB アダプタが必要。
+USB アダプターでは、WPS の道は **PBC WPS** だけです。root 化したスマホでは、**スマホ内蔵 Wi‑Fi** モードで **PixieDust**（OneShot 方式）が使えます：スマホの supplicant 経由で WPS を 2 回やり取りして、あとは pixiewps エンジンがオフラインで PIN を復元 — オンラインで PIN を総当たりしたり、deauth をフラッドさせたりしません。スマホ内蔵 Wi‑Fi の行では **PBC WPS** と **PixieDust** が使えます。キャプチャ、PMKID、隠し SSID には今までどおり USB アダプターが必要です。
 
-## 技術アーキテクチャ
+## 技術構成
 
-| 層 | スタック |
+| 層 | 使っているもの |
 |---|---|
-| UI | Java + XML、12 言語 |
-| エンジン | Python 3.11（Chaquopy）+ libusb 1.0.30 |
-| ネイティブ | `libwpa.so` / `libwpa_ce.so`（PBKDF2 / WPA）、`libpixie_crack.so`（pixiewps）、チップセット別ドライバ |
-| root（オプション） | 内蔵 Wi‑Fi：`su` + `wpa_supplicant` / `wpa_cli` + 同梱 `tcpdump`（PixieDust 用） |
-| ABI | `arm64-v8a`、`armeabi-v7a` *（x86・エミュレータなし）* |
+| 画面 | Java + XML、12 言語 |
+| エンジン | Python 3.11（Chaquopy）＋ libusb 1.0.30 |
+| ネイティブ | `libwpa.so` / `libwpa_ce.so`（PBKDF2 / WPA）、`libpixie_crack.so`（pixiewps）、チップごとのドライバー |
+| root（オプション） | スマホ内蔵 Wi‑Fi：`su` ＋ `wpa_supplicant` / `wpa_cli` ＋ PixieDust 用の内蔵 `tcpdump` |
+| ABI | `arm64-v8a`、`armeabi-v7a` *（x86 なし、エミュレーターなし）* |
 | 署名 | Release、v2 — 証明書 SHA-256 `18fab90662b96344e4548c36bcc5eebbb7c714582af2b120b746cdbfcfabb17c` |
-| 更新 | 起動時に `docs/update.json`（オフライン時は静かに）→ プログレスバーと通知付きアプリ内ダウンロード → SHA-256 + 証明書検証 → 内蔵インストーラ |
+| アップデート | 起動時に `docs/update.json`（オフラインなら何も言わずスルー）→ アプリ内で進捗バーと通知つきダウンロード → SHA-256 と証明書をチェック → 内蔵インストーラー |
 
 ## Android 対応
 
@@ -136,59 +136,59 @@ USB アダプタでは **PBC WPS** が唯一の WPS 経路。root 化端末の**
 | ABI | `arm64-v8a`、`armeabi-v7a` |
 | 言語 | 12 |
 | テーマ | ライトのみ |
-| root | オプション — 内蔵 Wi‑Fi モードのみ；USB OTG は root 不要 |
-| インターネット権限 | 更新確認/ダウンロード、ワードリスト取得、オプションの OnlineHashCrack アップロードのみ |
+| root | オプション — スマホ内蔵 Wi‑Fi モードのときだけ；USB OTG は root 不要 |
+| インターネット権限 | アップデートの確認・ダウンロード、ワードリストの取得、オプションの OnlineHashCrack アップロードのみ |
 
-USB OTG 対応の Android 5.0 以降で動作（消費電力の大きいアダプタは給電ハブが必要な場合あり）；root 化端末ではオプションで内蔵 Wi‑Fi を使用可能。
+USB OTG に対応した Android 5.0 以降で動きます（電気をたくさん使うアダプターは、電源付きハブが必要なこともあります）。root 化したスマホなら、内蔵 Wi‑Fi もオプションで使えます。
 
 ## セキュリティとプライバシー
 
-- **USB OTG は root 不要** — `wpa_supplicant` 不使用、第二の端末不要。root を求めるのは内蔵 Wi‑Fi モードを選んだ場合のみ。
-- **PBC WPS は 1 回のみ** — 再試行なし、オンライン PIN 推測なし、既知 PIN リストなし。
-- **内蔵 Wi‑Fi 上の PixieDust（root、オプション）** — 端末の supplicant で WPS を 2 回交換してオフラインに PIN を復元し PSK を読み取る。内蔵 Wi‑Fi モードを選択し同意ダイアログを承認した後でのみ実行。WEP なし。
-- **隠し SSID の公開** — 回数制限付き probe キャンペーン後に停止して報告。
-- **Evil twin** と **Rogue AP** — 前回スキャンの読み取り専用；何も送信しない。
-- **取得時のオプション deauth** — 制限付き・対象限定でフラッドではない。許可されたネットワークでのみ使用。
-- **PMKID 採取** — 偽装した 1 回の関連付けと応答の読み取り；クライアントへの deauth なし。
-- **端末内のデータ**：ハンドシェイク、PIN、パスワードはアプリのプライベート領域に保存され、履歴を消去すると削除されます。**自動アップロードは一切ありません。** 唯一の外部送信は、あなたが確認するオプションの OnlineHashCrack アップロード（入力したメールの onlinehashcrack.com へ選択した取得ファイルを送信）；**Copy log** はマスク済み診断（PIN/PSK 非表示）のみコピー。
-- **ネットワーク通信**：更新確認/ダウンロード、ワードリストのカタログと取得、オプションの OnlineHashCrack アップロード。
+- **USB OTG は root 不要** — `wpa_supplicant` は使わず、別の端末も要りません。root をお願いするのは、スマホ内蔵 Wi‑Fi モードを選んだときだけです。
+- **PBC WPS は 1 回だけ** — やり直しなし、オンラインでの PIN 総当たりなし、PIN リストもなし。
+- **スマホ内蔵 Wi‑Fi での PixieDust（root、オプション）** — スマホの supplicant 経由で WPS を 2 回やり取りし、オフラインで PIN を復元して PSK を読み取ります。スマホ内蔵 Wi‑Fi モードを選んで、同意ダイアログを承認したあとにだけ動きます。WEP は扱いません。
+- **隠し SSID の公開** — 回数を絞った probe を流して、終わったら結果を報告します。
+- **Evil twin** と **Rogue AP** — 前回のスキャンを読み取るだけ。何も送信しません。
+- **キャプチャ中のオプション deauth** — 回数も相手も絞っていて、フラッドはしません。許可されたネットワークだけで使ってください。
+- **PMKID の採取** — 偽の関連付けを 1 回やって応答を読むだけ。クライアントへの deauth はしません。
+- **スマホ内のデータ**：ハンドシェイク、PIN、パスワードはアプリ専用の保存場所に残ります。履歴を消せば一緒に消えます。**勝手にアップロードすることはありません。** 外へ出るのは、あなたが確認したオプションの OnlineHashCrack アップロードだけ（入力したメールの onlinehashcrack.com へ、選んだキャプチャファイルを送ります）；**Copy log** がコピーするのは伏せ字入りの診断だけ（PIN/PSK は非表示）です。
+- **ネットワーク通信**：アップデートの確認・ダウンロード、ワードリストの一覧と取得、オプションの OnlineHashCrack アップロード。
 
-## 仕組み
+## しくみ
 
-### 1. WPA 4-way ハンドシェイク取得
-アプリは対象ネットワークに同調しクライアントのハンドシェイク（M1–M4）を待ちます。クライアントが自動再接続しない場合、その BSSID で既に見たクライアントに**制限付き・対象限定**の deauth バーストを送信（最大 3 クライアント × 3 ラウンド、最大 4 バースト）。バリデータがクラック可能なペアを見つけた場合**のみ** pcap を保存します。
+### 1. WPA 4-way ハンドシェイクのキャプチャ
+アプリはターゲットのネットワークに合わせて、クライアントのハンドシェイク（M1–M4）を待ちます。クライアントが自分からつなぎ直さないときは、その BSSID で見かけたクライアントに**回数と相手を絞った** deauth を送ります（最大 3 クライアント × 3 回、バーストは最大 4 回）。チェッカーが解析できるペアを見つけたとき**だけ** pcap を保存します。
 
-### 2. PMKID 採取
-偽装した 1 回の関連付けで最初の EAPOL から PMKID を読み取ります。AP が公開しない場合は正直に報告。2.4 GHz の WPA2-PSK。`.hc22000` と `.pcap`（beacon + M1）を一緒に保存。
+### 2. PMKID の採取
+偽の関連付けを 1 回やって、最初の EAPOL から PMKID を読みます。AP が教えてくれないときは、そのまま正直に伝えます。2.4 GHz の WPA2-PSK 向け。`.hc22000` と `.pcap`（beacon + M1）を一緒に保存します。
 
-### 3. PBC WPS 監査
-ルーターの WPS ボタンを押すと、アプリがアダプタを開き**1 回のセッション**を開始。成功 = Copy 付き PSK カード、失敗 = 赤い X と理由、再試行ループなし。
+### 3. PBC WPS チェック
+ルーターの WPS ボタンを押したら、アプリがアダプターを開いて**セッションを 1 回だけ**始めます。成功なら Copy 付きの PSK カード、失敗なら赤い X と理由。やり直しループはありません。
 
 ### 4. 隠し SSID の公開
-隠し BSSID への回数制限付き probe キャンペーンと応答照合；結果は名前、または probe 回数と理由。
+隠し BSSID に回数を絞った probe を送って応答を照合；結果は名前か、probe の回数と理由です。
 
 ### 5. Evil twin チェック
-前回スキャンの同名 AP をグループ化し、より弱い暗号化や異なる OUI を検出。読み取り専用。
+前回のスキャンで同じ名前の AP をまとめて、暗号が弱いコピーや OUI が違うものをマーク。読み取り専用です。
 
-### 6. OnlineHashCrack アップロード（オプション）
-1. **Settings → OnlineHashCrack** に無料アカウントのメールを入力（パスワードや API キーは保存しない）。
-2. ハンドシェイクまたは PMKID 取得後、**Upload to OnlineHashCrack** をタップして確認。
-3. ファイル（`.pcap`、`.cap`、`.pcapng`、最大 100 MB）が onlinehashcrack.com に送信され、結果カードに受理・送信済み・拒否されたハッシュ数が表示されます。
+### 6. OnlineHashCrack にアップロード（オプション）
+1. **Settings → OnlineHashCrack** に、無料アカウントのメールを入力（パスワードや API キーは保存しません）。
+2. ハンドシェイクか PMKID をキャプチャしたら、**Upload to OnlineHashCrack** をタップして確認。
+3. ファイル（`.pcap`、`.cap`、`.pcapng`、最大 100 MB）が onlinehashcrack.com に送られ、結果カードに「受理・送信済み・拒否」のハッシュ数が出ます。
 4. タスクと状態は OnlineHashCrack のダッシュボードに表示され、通知はアカウントのメールに届きます。
 
-### 7. root による内蔵 Wi‑Fi（オプション）
-root 化端末では初回起動時に **Use the phone's own Wi-Fi (root)** または **USB OTG only**（「Don't ask again」付き）を提示；**Settings → Phone Wi-Fi (root)** で変更可能。
+### 7. root でスマホ内蔵 Wi‑Fi（オプション）
+root 化したスマホでは、初回起動で **Use the phone's own Wi-Fi (root)** か **USB OTG only**（「Don't ask again」付き）を聞いてきます。**Settings → Phone Wi-Fi (root)** で変更できます。
 
-- **スキャン** — Android の `wpa_supplicant` が管理スキャンを実行（結果に WPS フラグ付き）、OTG アダプタ不要。
-- **PBC WPS** — 端末の supplicant 経由で 1 回の push-button 交換。
-- **PixieDust** — OneShot 方式：専用 supplicant（`-dd -K`）と同梱 `tcpdump` が M1–M3 を取得、pixiewps エンジンがオフラインに PIN を復元し、実際の PIN で 2 回目の交換を行い Network Key を読み取る。システムの supplicant は停止後に再起動。
-- 取得、PMKID、隠し SSID には引き続き USB アダプタが必要；非 root 端末には root の要求は一切表示されません。
+- **スキャン** — Android の `wpa_supplicant` が管理スキャンを行います（結果には WPS フラグ付き）。OTG アダプターは不要。
+- **PBC WPS** — スマホの supplicant 経由で push-button を 1 回。
+- **PixieDust** — OneShot 方式：専用の supplicant（`-dd -K`）と内蔵 `tcpdump` で M1–M3 を取得し、pixiewps エンジンがオフラインで PIN を復元、そのあと本物の PIN でもう一度やり取りして Network Key を読みます。システムの supplicant は止めてから、あとで再起動します。
+- キャプチャ、PMKID、隠し SSID には今までどおり USB アダプターが必要です。root なしのスマホには root のお願いは一切出ません。
 
 ## 対応ハードウェア
 
-**バンド**列はアダプタが 5/6 GHz に対応するか 2.4 GHz のみかを示します。
+**バンド**列は、そのアダプターが 5/6 GHz まで対応するか、2.4 GHz だけかを見分けるためのものです。
 
-| グループ | チップセット | アダプタ / 型番 | バンド |
+| グループ | チップ | アダプター / 型番 | バンド |
 |---|---|---|---|
 | Ralink | RT5370 | — | 2.4 GHz のみ |
 | Ralink | RT5372 | — | 2.4 / 5 GHz |
@@ -217,65 +217,65 @@ root 化端末では初回起動時に **Use the phone's own Wi-Fi (root)** ま�
 
 ARM のみ — `arm64-v8a` と `armeabi-v7a`。
 
-## インターフェースと更新
+## 画面とアップデート
 
-- **Scan** — 近くのアクセスポイント、信号の強い順、メーカーとモデル付き；ヘッダーにハートボタンと Telegram。
-- **ネットワーク** — BSSID、チャネル、暗号化、WPS バージョン、クライアント数のカード、続いて **Wi‑Fi audit**、**Capture WPA handshake**、**PMKID**。
-- **Capture** — 5 段階の分かりやすい説明と 1 つの Start/Stop ボタン。
-- **成功/失敗** — パスと Open/Copy、または赤い X と理由および **Copy log**。
-- **Tools** — WPA Cracker、Capture converter、Hash manager、Test crack、Rogue AP check、Settings、プロジェクトリンク。
-- **Settings** — ハンドシェイク保存先、スキャン時間、OnlineHashCrack メール、更新、言語、アダプタドライバ、内蔵 Wi‑Fi（root）モード、Support カード、「すべてのネットワークを表示」。
-- **履歴** — **Handshake** / **PixieDust** の 2 タブ；Clear は表示中のタブのみ削除。
-- **Support** — ハートボタン、Settings カード、初回成功後の一度きりのリンク。
+- **Scan** — 近くのアクセスポイントを電波の強い順に、メーカーと型番付きで。ヘッダーにハートボタンと Telegram。
+- **ネットワーク** — BSSID、チャンネル、暗号化、WPS のバージョン、クライアント数を表示するカード。その下に **Wi‑Fi audit**、**Capture WPA handshake**、**PMKID**。
+- **Capture** — 5 つの段階をやさしく説明、ボタンは Start/Stop の 1 つだけ。
+- **成功/失敗** — パスと Open/Copy、または赤い X と理由、そして **Copy log**。
+- **Tools** — WPA Cracker、Capture converter、Hash manager、Test crack、Rogue AP check、Settings、プロジェクトへのリンク。
+- **Settings** — ハンドシェイクの保存先、スキャン時間、OnlineHashCrack のメール、アップデート、言語、アダプターのドライバー、スマホ内蔵 Wi‑Fi（root）モード、Support カード、「すべてのネットワークを表示」。
+- **履歴** — **Handshake** / **PixieDust** のタブ；Clear は今見ているタブだけを消します。
+- **Support** — ハートボタン、Settings のカード、初回成功後に一度だけのリンク。
 
-**更新：**
-1. 起動時、接続があれば GitHub の `docs/update.json` を読み取る（オフライン時は静か）。
-2. 新しいバージョン → 低優先度通知 + ダイアログ：**What's new / Later / Download**。
-3. **Download** はアプリ内で APK を取得（フォアグラウンドサービス + プログレスバー + 通知 — `DownloadManager` 不使用）、SHA-256 と署名証明書を検証；不一致時はファイルを削除しインストールを阻止。
-4. 「インストール可能」通知から内蔵インストーラを開き、再検証して Install タップ時にシステムインストーラへ渡す。
-5. **Later** は次バージョンまでそのリリースを非表示；**What's new** は更新後に同梱 changelog からオフライン表示でき、**About → Release notes** からも確認可能。
+**アップデート：**
+1. 起動してネットにつながっていれば、GitHub の `docs/update.json` を読みます（オフラインなら何も言いません）。
+2. 新しいバージョンがあれば → 控えめな通知＋ダイアログ：**What's new / Later / Download**。
+3. **Download** はアプリの中で APK をダウンロード（フォアグラウンドサービス＋進捗バー＋通知 — `DownloadManager` は使いません）。そのあと SHA-256 と署名証明書をチェックし、少しでも違えばファイルを消してインストールを止めます。
+4. 「インストールの準備ができました」の通知から内蔵インストーラーが開き、もう一度チェックしてから、Install をタップするとシステムのインストーラーに渡します。
+5. **Later** は次のバージョンが出るまでそのリリースを隠します。**What's new** はアップデート後に内蔵 changelog からオフラインで見られ、**About → Release notes** からも開けます。
 
-## 正直な制限
+## 正直な限界
 
-- リストの型番は**ヒント**であり保証ではない — チップやファームウェアにより異なり、試行前に脆弱性を主張することはありません。
-- **オンライン PIN 攻撃なし** — 既知 PIN リストとオンライン推測は 1.1.x で削除。USB では PBC WPS が唯一の経路。root 化端末の内蔵 Wi‑Fi モードでは PixieDust を追加：WPS 2 回交換後に pixiewps でオフライン PIN 復元。
-- **ロックアウト回避なし** — PBC を 1 回試行して停止・報告。
-- **PMKID** は 2.4 GHz で実際に PMKID を公開する WPA2-PSK ネットワークが必要。
-- **マスククラックは上限** 10,000,000 候補；スマホは GPU より遅い。
-- **安価なアダプタの多くは 2.4 GHz のみ** — 5/6 GHz は上記のアダプタが必要；非対応チャネルは偽装せず拒否。
-- **USB OTG は root 不要** — USB 経路はアダプタと同梱ドライバを使用。root と端末の `wpa_supplicant` は root 化端末で内蔵 Wi‑Fi モードを有効にした場合のみ使用；すべての内蔵無線が monitor モードに対応するわけではなく、PixieDust は WPS 対応でビルドされた supplicant が必要。
-- **実機テストの主張はありません** — ご自身の端末・アダプタ・ネットワークでビルドしてテストしてください。
+- リストにある型番は**ヒント**であって、保証ではありません。チップもファームウェアもいろいろなので、試す前に「穴がある」とは言いません。
+- **オンラインで PIN を総当たりしない** — PIN リストとオンライン総当たりは 1.1.x でなくなりました。USB では PBC WPS が唯一の道。root 化したスマホでは、スマホ内蔵 Wi‑Fi モードで PixieDust が使えます：WPS を 2 回やり取りして、pixiewps でオフラインに PIN を復元。
+- **ロックアウトを突破しない** — PBC を 1 回試したら止めて報告します。
+- **PMKID** は、2.4 GHz で本当に PMKID を出してくれる WPA2-PSK のネットワークが必要です。
+- **マスク解析の上限** は 10,000,000 候補。スマホは GPU より遅いです。
+- **安いアダプターの多くは 2.4 GHz のみ** — 5/6 GHz には上の表のアダプターが必要です。対応していないチャンネルは、ごまかさずに断ります。
+- **USB OTG は root 不要** — USB の道はアダプターと内蔵ドライバーを通ります。root とスマホの `wpa_supplicant` を使うのは、root 化した端末でスマホ内蔵 Wi‑Fi モードをオンにしたときだけ。内蔵無線が全部 monitor モードに対応しているわけではなく、PixieDust には WPS 対応でビルドされた supplicant が必要です。
+- **実機でテストしたとはここでは言いません** — 自分のスマホ、アダプター、ネットワークでビルドして試してください。
 
 ## FAQ
 
 <details>
 <summary><strong>これは合法ですか？</strong></summary>
-自分のネットワーク、または書面で許可されたネットワークの監査が想定用途です。所有していないネットワークへの攻撃はほとんどの国で違法です。
+自分のネットワーク、または書面で許可をもらったネットワークを調べるのが本来の使い方です。人のネットワークを攻撃するのは、ほとんどの国で違法です。
 </details>
 
 <details>
-<summary><strong>なぜ APK が大きいのですか？</strong></summary>
-Python 3.11（Chaquopy）、libusb、エンジン、ファームウェア、ネイティブ pixiewps、root 用ツール（`tcpdump`）を同梱し、インストール時に展開されます。
+<summary><strong>なぜ APK が大きいの？</strong></summary>
+Python 3.11（Chaquopy）、libusb、エンジン、ファームウェア、ネイティブ pixiewps、root 用ツール（`tcpdump`）が入っていて、インストール時に展開されるからです。
 </details>
 
 <details>
-<summary><strong>インターネットは必要ですか？</strong></summary>
-いいえ — スキャン、取得、PMKID、監査、クラッカーはオフラインで動作。更新確認/ダウンロード、ワードリスト、オプションの OnlineHashCrack アップロードのみ通信します。
+<summary><strong>ネットは必要？</strong></summary>
+いいえ — スキャン、キャプチャ、PMKID、チェック、クラッカーはオフラインで動きます。ネットを使うのは、アップデートの確認・ダウンロード、ワードリスト、オプションの OnlineHashCrack アップロードだけです。
 </details>
 
 <details>
-<summary><strong>パスワードは送信されますか？</strong></summary>
-いいえ。ハンドシェイク、PIN、パスワードは端末のアプリ専用領域に残ります。自動アップロードは一切ありません；唯一の送信はあなたが確認するオプションの OnlineHashCrack アップロードです（選択した取得ファイルを送信し、PIN やパスワードは送信しません）。
+<summary><strong>パスワードは送られる？</strong></summary>
+いいえ。ハンドシェイク、PIN、パスワードはスマホのアプリ専用領域に残ります。自動でアップロードすることはありません。送るのは、あなたが確認したオプションの OnlineHashCrack アップロードだけです（選んだキャプチャファイルを onlinehashcrack.com に送り、PIN やパスワードは送りません）。
 </details>
 
 <details>
-<summary><strong>他のツールのキャプチャをクラックできますか？</strong></summary>
-はい。`.hc22000` をクラッカーで直接開くか、`.pcap` / `.pcapng` / `.cap` をインポートしてコンバータで準備できます。
+<summary><strong>他のツールのキャプチャも解析できる？</strong></summary>
+はい。`.hc22000` をクラッカーで直接開くか、`.pcap` / `.pcapng` / `.cap` を読み込んでコンバーターに準備させてください。
 </details>
 
-## プロジェクトを支援
+## プロジェクトを応援
 
-PixieCoreX は無料で独立しています。役に立ったら、任意の金額が助けになります — ウォレットからアドレスをコピーしてください：
+PixieCoreX は無料で、個人でやっています。役に立ったら、いくらでも励みになります — ウォレットからアドレスをコピーしてください：
 
 | 通貨 | アドレス |
 |---|---|
@@ -286,10 +286,10 @@ PixieCoreX は無料で独立しています。役に立ったら、任意の金
 | <img src="docs/icons/tron.png" width="18" height="18" alt="Tron" /> **Tron (TRX)** | `TXUYnmCwXAXV7HRntyKzkkrZSDRaBVTFzK` |
 | <img src="https://cdn.simpleicons.org/tether/26A17B" width="18" height="18" alt="Tether" /> **USDT (TRC20)** | `TDaku4eHSeTWAGYEJWUKj3ujXuYFg5u6Ve` |
 
-アドレスは情報提供のみ — PixieCoreX は機能の解放のために支払いを求めることはありません。連絡先：[t.me/PixieDustapp](https://t.me/PixieDustapp)
+アドレスは参考まで — PixieCoreX が機能を解放するためにお金を求めることはありません。連絡先：[t.me/PixieDustapp](https://t.me/PixieDustapp)
 
 ## コードとライセンス
 
-完全なソースコード、ビルド手順、リリースノート、署名済み APK：**https://github.com/mohadexter/PixieCoreX**
+ソースコード全体、ビルド手順、リリースノート、署名済み APK：**https://github.com/mohadexter/PixieCoreX**
 
-GPL-2.0 — UI は Java/XML、エンジンは Python、無線は libusb。USB OTG は root 不要；root は内蔵 Wi‑Fi モードのみでオプションです。[LICENSE](LICENSE) と [NOTICE](NOTICE) を参照。
+GPL-2.0 — 画面は Java/XML、エンジンは Python、無線は libusb。USB OTG は root 不要、root はスマホ内蔵 Wi‑Fi モードのときだけオプションです。[LICENSE](LICENSE) と [NOTICE](NOTICE) を見てください。

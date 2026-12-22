@@ -13,7 +13,7 @@
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-# PixieCoreX — Wi‑Fi-Sicherheitsaudit und Handshake-Erfassung von Android aus
+# PixieCoreX — Wi‑Fi-Sicherheit prüfen und Handshakes mitschneiden – direkt vom Android-Handy
 
 <p align="center">
   <a href="https://github.com/mohadexter/PixieCoreX/releases/tag/v1.1.2">
@@ -29,7 +29,7 @@
   <a href="https://t.me/PixieDustapp">💬 Telegram</a>
 </p>
 
-**Scannen, erfassen, knacken und prüfen Sie Wi‑Fi von einem Android-Telefon per USB-OTG — ohne Root, mit optionalem Telefon-WLAN-Modus auf gerooteten Geräten.**
+**Scannen, mitschneiden, knacken und prüfen – Wi‑Fi direkt vom Android-Handy per USB-OTG. Kein Root nötig; auf gerooteten Handys kannst du zusätzlich das eigene WLAN des Handys nutzen.**
 
 ## APK herunterladen 📥
 
@@ -37,83 +37,83 @@
 
 - Datei: `PixieCoreX-1.1.2.apk` — 33.445.608 Bytes
 - SHA-256: `1ad7aaee3123236189963f419b27bb75d0d9322693981eb3ac8db1343dca69fb`
-- Paket: `ma.pixiedust.app` — installiert über 1.1.1 und behält Einstellungen und Verlauf
+- Paket: `ma.pixiedust.app` — installiert sich über 1.1.1 und behält Einstellungen und Verlauf
 
 ## Neu in 1.1.2
 
 **Neu**
-- **OnlineHashCrack-Upload** — senden Sie einen erfassten Handshake oder PMKID direkt aus der App: einmal die E-Mail Ihres kostenlosen Kontos in Settings eintragen, bestätigen, und das Ergebnis erscheint in Ihrem OnlineHashCrack-Dashboard. Ohne Passwort oder API-Schlüssel.
-- **Telefon-WLAN mit Root** *(optional)* — ein gerootetes Telefon kann sein eigenes WLAN nutzen: beim Start einmal Telefon-WLAN (Root) oder nur USB-OTG wählen, WLAN wird bei Bedarf automatisch eingeschaltet. Jederzeit in Settings änderbar. Nicht gerootete Telefone sind nicht betroffen.
-- **Updates in der App** — der Download läuft in PixieCoreX mit Fortschrittsbalken und Benachrichtigung, danach Prüfung (SHA-256 + Signaturzertifikat) und Installation über den integrierten Installer — nichts landet in der System-Download-App.
-- **Projekt unterstützen** — Herz-Button neben Telegram im Scan-Header, Support-Karte in Settings, einmaliger Support-Link nach dem ersten Erfolg und USDT (TRC20) zu den Spendenadressen hinzugefügt. Keine Funktion ist hinter einer Zahlung gesperrt.
+- **OnlineHashCrack-Upload** — schick einen aufgenommenen Handshake oder PMKID direkt aus der App los: einmal in Settings die E-Mail deines kostenlosen Kontos eintragen, bestätigen, und das Ergebnis steht in deinem OnlineHashCrack-Dashboard. Kein Passwort, kein API-Schlüssel.
+- **Handy-WLAN mit Root** *(optional)* — ein gerootetes Handy kann sein eigenes WLAN nutzen: beim ersten Start wählst du einmal Handy-WLAN (Root) oder nur USB-OTG, und das WLAN geht bei Bedarf von selbst an. Lässt sich in Settings jederzeit ändern. Handys ohne Root merken davon nichts.
+- **Updates direkt in der App** — der Download läuft in PixieCoreX mit Fortschrittsbalken und Benachrichtigung, danach wird geprüft (SHA-256 + Signaturzertifikat) und über den eingebauten Installer installiert — in der System-Download-App landet nichts.
+- **Projekt unterstützen** — Herz-Button neben Telegram im Scan-Kopf, Support-Karte in Settings, einmaliger Support-Link nach dem ersten Erfolg und USDT (TRC20) neu bei den Spendenadressen. Keine Funktion ist hinter einer Zahlung gesperrt.
 
 **Verbessert**
-- **Copy log** — kopiert nach einem Fehler einen kurzen Diagnoseblock (Gerät, Adapter, Phase, Log-Ende; PIN/PSK maskiert).
-- **WPA-Cracker-Button** — jetzt bernsteinfarben und direkt unter **Upload to OnlineHashCrack** bei erfasstem Handshake oder PMKID.
-- **Schnelleres PixieDust** — integrierte native pixiewps-Engine (`libpixie_crack.so`) mit forward-Ralink-Fallback.
-- **PMKID-Erfassungen** — die Ernte speichert zusätzlich eine `.pcap` neben der `.hc22000`.
+- **Copy log** — kopiert nach einem Fehlschlag einen kurzen Diagnoseblock (Gerät, Adapter, Phase, Ende des Logs; PIN/PSK sind ausgeblendet), den du einfach in den Support-Chat einfügst.
+- **WPA-Cracker-Button** — jetzt bernsteinfarben und direkt unter **Upload to OnlineHashCrack**, sobald ein Handshake oder PMKID aufgenommen wurde.
+- **PixieDust schneller** — die eingebaute native pixiewps-Engine (`libpixie_crack.so`), mit forward-Ralink-Fallback.
+- **PMKID-Aufnahmen** — beim Ernten wird zusätzlich eine `.pcap` neben der `.hc22000` gespeichert.
 
 **Behoben**
-- **USB-Adapter-Initialisierung unter Android** — MT7601U-Wiederholungen und RTL8812AU-Behandlung.
-- **Kanal-Scans** — hängende Kanalwechsel brechen den Scan nicht mehr ab.
-- **WPS-Sitzungen** — sauberere Sitzungsverwaltung und -beendigung.
-- **USB-Verarbeitung & Diagnose** — klarere Fehlerberichte und Wiederherstellung.
+- **USB-Adapter unter Android starten** — MT7601U versucht es jetzt mehrfach und RTL8812AU wird besser behandelt.
+- **Kanal-Scan** — ein hängender Kanalwechsel bricht den Scan nicht mehr ab.
+- **WPS-Sitzungen** — Sitzungen werden sauberer behandelt und beendet.
+- **USB & Diagnose** — klarere Fehlerberichte und bessere Wiederherstellung.
 
 ## Kurzbeschreibung
 
-**PixieCoreX** ist eine Android-Werkbank für Wi‑Fi-Sicherheitstests. Es arbeitet über einen **USB-OTG**-Adapter ohne Root, und auf einem gerooteten Telefon kann es optional **das eigene WLAN des Telefons** nutzen:
+**PixieCoreX** ist ein Android-Werkzeug zum Prüfen der Wi‑Fi-Sicherheit. Es läuft mit einem **USB-OTG**-Adapter ohne Root, und auf einem gerooteten Handy kann es optional **das eigene WLAN des Handys** nutzen:
 
-1. **Scannen** Sie nahe Zugangspunkte und wählen Sie ein Ziel.
-2. **Erfassen** Sie einen WPA-4-Way-Handshake oder **ernten Sie einen PMKID** ohne auf einen Client zu warten.
-3. **Konvertieren** Sie eine Erfassung in das `hashcat`-Format (`.hc22000`).
-4. **Knacken** Sie die Datei offline auf dem Telefon: Wortliste, integrierte Liste, SSID-Varianten oder Maske.
-5. **Laden** Sie Handshake oder PMKID zu **OnlineHashCrack** hoch (optional, ohne Passwort oder API-Schlüssel).
-6. **Prüfen** Sie das Netzwerk mit drei Checks: **PBC WPS**, **versteckte SSID aufdecken** und **Evil Twin**.
+1. **Scannen** — Zugangspunkte in der Nähe suchen und ein Ziel auswählen.
+2. **Aufnehmen** — einen WPA-4-Way-Handshake mitschneiden oder **einen PMKID ernten**, ohne auf einen Client zu warten.
+3. **Umwandeln** — die Aufnahme ins `hashcat`-Format (`.hc22000`) bringen.
+4. **Knacken** — die Datei offline auf dem Handy durchprobieren: Wortliste, eingebaute Liste, SSID-Varianten oder Maske.
+5. **Hochladen** — Handshake oder PMKID zu **OnlineHashCrack** schicken (optional, ohne Passwort oder API-Schlüssel).
+6. **Prüfen** — das Netz mit drei Checks unter die Lupe nehmen: **PBC WPS**, **versteckte SSID aufdecken** und **Evil Twin**.
 
-Die Oberfläche ist **Java + XML**; die Funk-Engine ist **Python 3.11** (Chaquopy) auf **libusb**. Der USB-OTG-Modus braucht kein Root und kein `wpa_supplicant`; der optionale Telefon-WLAN-Modus benötigt Root und steuert den Supplicant des Telefons. Kein Zweitgerät.
+Die Oberfläche ist **Java + XML**, die Funk-Engine **Python 3.11** (Chaquopy) auf **libusb**. Der USB-OTG-Modus braucht kein Root und fasst `wpa_supplicant` nicht an; der optionale Handy-WLAN-Modus braucht Root und steuert den Supplicant des Handys. Kein zweites Gerät nötig.
 
 ## Funktionen
 
 | Fähigkeit | Details |
 |---|---|
-| 🤝 **WPA-4-Way-Handshake-Erfassung** | Wird vor dem Speichern einer pcap vom integrierten Validator geprüft |
-| 🆔 **PMKID-Ernte** | Eine gefälschte Assoziation und Auslesen des PMKID aus dem ersten EAPOL — ohne auf einen Client zu warten. WPA2-PSK auf 2,4 GHz. Speichert zusätzlich eine `.pcap` (Beacon + M1) neben der `.hc22000` |
-| ☁️ **OnlineHashCrack-Upload** *(optional)* | E-Mail des kostenlosen Kontos in Settings eintragen, bestätigen, die Erfassung geht an onlinehashcrack.com; Ergebnis im Dashboard. Ohne Passwort oder API-Schlüssel |
-| 📱 **Telefon-WLAN mit Root** *(optional)* | Einmalige Wahl beim Start (Telefon-WLAN oder nur USB-OTG, in Settings änderbar): verwalteter Scan, PBC WPS und PixieDust über das Telefon-WLAN. Nicht gerootete Telefone nicht betroffen |
-| ⚡ **PixieDust-Engine** | WPS-PIN-Wiederherstellung mit integriertem nativem **pixiewps** (`libpixie_crack.so`), forward-Ralink-Fallback, kein Online-PIN-Angriff |
-| 🔑 **Offline-WPA-Cracker** | Eine `.hc22000` gegen eine Wortliste auf dem Gerät: GitHub-Listen, integrierte Liste, SSID-Varianten oder Maske (bis 10.000.000 Kandidaten) |
-| ⚡ **WPA-Cracker-Button** | Nach erfolgreicher Erfassung bernsteinfarben direkt unter **Upload to OnlineHashCrack**; öffnet den Cracker mit geladener Datei |
-| 🔁 **Erfassungs-Konverter** | `.pcap`, `.pcapng` oder `.cap` zu `hashcat -m 22000` offline; Format aus den Bytes erkannt |
-| 🧰 **Hash-Manager** | `.hc22000` zusammenführen, Duplikate entfernen, Netzwerke prüfen, Set oder CSV exportieren |
-| 🚀 **Geschwindigkeitstest** | Misst PBKDF2-Versuche/s auf diesem Telefon, ohne das Funkmodul zu berühren |
-| 📶 **PBC-WPS-Audit** | Eine Push-Button-Sitzung nach Drücken der WPS-Taste am Router; der PSK erscheint mit Copy |
-| 🕵️ **Versteckte SSID aufdecken** | Begrenzte Probe-Kampagne, die den Namen des versteckten Netzes wiederherstellt |
-| 👥 **Evil-Twin-Check** | Vergleicht alle APs mit gleichem Namen aus dem letzten Scan und markiert schwächere Klone oder andere Hersteller — sendet nichts |
-| 🛰️ **Rogue-AP-Check** | Dieselbe Auswertung über den gesamten letzten Scan, aus Tools, Nur-Lese-Bericht |
-| 🟢 **Bekannte Router** | Offline-Datenbank mit 800+ WPS-schwachen Routern (Ralink / Realtek / Broadcom) |
-| 📡 **Live-Client-Tabelle** | Verfolgt MAC-Adressen und Signalstärke während Scan/Erfassung |
-| 📶 **Signal-sortierte Liste** | Stärkste zuerst, mit Hersteller und Modell wenn bekannt, lokal zwischengespeichert |
+| 🤝 **WPA-4-Way-Handshake aufnehmen** | Der eingebaute Prüfer schaut sich alles an, bevor eine pcap gespeichert wird |
+| 🆔 **PMKID ernten** | Einmal eine gefälschte Assoziation und den PMKID aus dem ersten EAPOL auslesen — ohne auf einen Client zu warten. WPA2-PSK auf 2,4 GHz. Speichert zusätzlich eine `.pcap` (Beacon + M1) neben der `.hc22000` |
+| ☁️ **OnlineHashCrack-Upload** *(optional)* | E-Mail des kostenlosen Kontos in Settings eintragen, bestätigen, und die Aufnahme geht an onlinehashcrack.com; das Ergebnis steht in deinem Dashboard. Ohne Passwort oder API-Schlüssel |
+| 📱 **Handy-WLAN mit Root** *(optional)* | Einmal beim Start wählen (Handy-WLAN oder nur USB-OTG, änderbar in Settings): verwalteter Scan, PBC WPS und PixieDust über das WLAN des Handys. Handys ohne Root sind nicht betroffen |
+| ⚡ **PixieDust-Engine** | WPS-PIN wiederherstellen mit dem eingebauten nativen **pixiewps** (`libpixie_crack.so`), forward-Ralink-Fallback, kein PIN-Raten online |
+| 🔑 **Offline-WPA-Cracker** | Eine `.hc22000` auf dem Gerät gegen eine Wortliste laufen lassen: GitHub-Listen, eingebaute Liste, SSID-Varianten oder Maske (bis 10.000.000 Kandidaten) |
+| ⚡ **WPA-Cracker-Button** | Nach erfolgreicher Aufnahme sitzt der bernsteinfarbene Button direkt unter **Upload to OnlineHashCrack** und öffnet den Cracker mit der fertig geladenen Datei |
+| 🔁 **Aufnahmen umwandeln** | `.pcap`, `.pcapng` oder `.cap` offline in `hashcat -m 22000` umwandeln; das Format wird an den Bytes erkannt |
+| 🧰 **Hash-Manager** | `.hc22000` zusammenführen, Doppelte löschen, Netze ansehen, das Set oder eine CSV exportieren |
+| 🚀 **Geschwindigkeitstest** | Misst, wie viele PBKDF2-Versuche pro Sekunde dein Handy schafft — ohne das Funkmodul anzufassen |
+| 📶 **PBC-WPS-Check** | Eine Push-Button-Sitzung, nachdem du am Router die WPS-Taste gedrückt hast; der PSK erscheint auf einer Karte mit Copy |
+| 🕵️ **Versteckte SSID aufdecken** | Eine begrenzte Probe-Runde holt den Namen des versteckten Netzes zurück |
+| 👥 **Evil-Twin-Check** | Vergleicht alle APs mit demselben Namen aus dem letzten Scan und markiert schwächere Klone oder andere Hersteller — es wird nichts gesendet |
+| 🛰️ **Rogue-AP-Check** | Dieselbe Auswertung für den ganzen letzten Scan, über Tools, Bericht nur zum Lesen |
+| 🟢 **Bekannte Router** | Offline-Datenbank mit über 800 Routern, die bei WPS schwach sind (Ralink / Realtek / Broadcom) |
+| 📡 **Live-Client-Tabelle** | Zeigt MAC-Adressen und Signalstärke während Scan und Aufnahme |
+| 📶 **Nach Signal sortierte Liste** | Stärkstes zuerst, mit Hersteller und Modell, wenn bekannt, auf dem Gerät zwischengespeichert |
 | 📁 **Handshake-Speicher** | In `Download/Handshake` (nicht `Android/data`), in Settings änderbar |
-| 📊 **Ergebnisse & privater Verlauf** | Zwei Tabs **Handshake** / **PixieDust**, nur lokal gespeichert |
-| ❌ **Ehrliche Fehler + Copy log** | Jeder Fehlschlag zeigt rotes X und den echten Grund; **Copy log** kopiert eine kurze Diagnose (Gerät, Adapter, Phase, Log; PIN/PSK maskiert) |
-| 🔄 **In-App-Updates** | GitHub-Changelog-Prüfung; Download in der App mit Fortschrittsbalken und Benachrichtigung; SHA-256- + Zertifikatsprüfung; Installation per Tipp im integrierten Installer |
-| ❤️ **Projekt unterstützen** | Herz-Button im Scan-Header, Support-Karte in Settings, einmaliger Support-Link nach erstem Erfolg, BTC / ETH / LTC / SOL / TRX / USDT (TRC20)-Adressen per Tipp kopieren — keine kostenpflichtige Funktion |
+| 📊 **Ergebnisse & privater Verlauf** | Zwei Tabs **Handshake** / **PixieDust**, alles bleibt auf dem Gerät |
+| ❌ **Ehrliche Fehler + Copy log** | Jeder Fehlschlag zeigt ein rotes X und den echten Grund; **Copy log** kopiert eine kurze Diagnose (Gerät, Adapter, Phase, Log; PIN/PSK ausgeblendet) |
+| 🔄 **Updates in der App** | Changelog auf GitHub prüfen; Download in der App mit Balken und Benachrichtigung; SHA-256 + Zertifikat prüfen; Installation mit einem Tipp aus dem eingebauten Installer |
+| ❤️ **Projekt unterstützen** | Herz-Button im Scan-Kopf, Support-Karte in Settings, einmaliger Support-Link nach dem ersten Erfolg, BTC / ETH / LTC / SOL / TRX / USDT (TRC20)-Adressen mit einem Tipp kopieren — keine kostenpflichtige Funktion |
 | 🌍 **12 Sprachen** | English, Français, العربية (RTL), Español, Português, Русский, 中文, Türkçe, Deutsch, Italiano, 日本語, Bahasa Indonesia |
-| **Systemschrift** | Roboto (Android-Schrift); nur helles Thema |
+| **Systemschrift** | Roboto (die Android-Schrift); nur helles Design |
 
-## Werkzeuge und Wi‑Fi-Audit
+## Werkzeuge und Wi‑Fi-Check
 
-**Tools-Bildschirm** (ohne Adapter): WPA-Cracker per Wortliste, Erfassungs-Konverter, Hash-Manager, Geschwindigkeitstest, Rogue-AP-Check, Settings und GitHub-Projektlink.
+**Tools-Bildschirm** (braucht keinen Adapter): WPA-Cracker mit Wortliste, Aufnahmen umwandeln, Hash-Manager, Geschwindigkeitstest, Rogue-AP-Check, Settings und der Link zum GitHub-Projekt.
 
-**Wi‑Fi-Audit** beim Öffnen eines Netzes:
+**Wi‑Fi-Check** beim Öffnen eines Netzes:
 
-| Check | Was er tut | Grenze |
+| Check | Was er macht | Grenze |
 |---|---|---|
-| **PBC WPS** | Eine WPS-Push-Button-Sitzung; der Router liefert den PSK. Zuerst die WPS-Taste drücken | Ein Versuch, dann Stopp |
-| **Versteckte SSID aufdecken** | Begrenzte Probe-Kampagne und Abgleich der Antworten zur Namensfindung | Begrenzte Zahl; kein Flood |
-| **Evil Twin** | Vergleicht alle APs mit gleichem Namen im letzten Scan; schwächerer Klon oder anderer Hersteller wird markiert | Nur Lesen |
+| **PBC WPS** | Eine WPS-Push-Button-Sitzung; der Router liefert den PSK. Drück zuerst die WPS-Taste | Ein Versuch, dann ist Schluss |
+| **Versteckte SSID aufdecken** | Begrenzte Probe-Runde und Abgleich der Antworten, um den Namen zu finden | Begrenzte Zahl; kein Flood |
+| **Evil Twin** | Vergleicht alle APs mit demselben Namen aus dem letzten Scan; schwächerer Klon oder anderer Hersteller wird markiert | Nur Lesen |
 
-Auf USB-Adaptern ist **PBC WPS** der einzige WPS-Weg. Auf einem gerooteten Telefon ergänzt der **Telefon-WLAN**-Modus **PixieDust** (OneShot-Stil): zwei WPS-Austausche über den Telefon-Supplicant und danach Offline-PIN-Wiederherstellung mit der pixiewps-Engine — ohne Online-PIN-Angriff und ohne Deauth-Flood. Zeilen aus dem Telefon-WLAN bieten **PBC WPS** und **PixieDust**; Erfassung, PMKID und versteckte SSID brauchen weiterhin einen USB-Adapter.
+Bei USB-Adaptern ist **PBC WPS** der einzige WPS-Weg. Auf einem gerooteten Handy kommt im **Handy-WLAN**-Modus **PixieDust** dazu (wie bei OneShot): zwei WPS-Austausche über den Supplicant des Handys, danach wird der PIN offline mit pixiewps wiederhergestellt — ohne PIN-Raten online und ohne Deauth-Flood. Zeilen aus dem Handy-WLAN bieten **PBC WPS** und **PixieDust**; Aufnahme, PMKID und versteckte SSID brauchen weiterhin einen USB-Adapter.
 
 ## Technische Architektur
 
@@ -122,10 +122,10 @@ Auf USB-Adaptern ist **PBC WPS** der einzige WPS-Weg. Auf einem gerooteten Telef
 | Oberfläche | Java + XML, 12 Sprachen |
 | Engine | Python 3.11 (Chaquopy) + libusb 1.0.30 |
 | Nativ | `libwpa.so` / `libwpa_ce.so` (PBKDF2 / WPA), `libpixie_crack.so` (pixiewps), Treiber pro Chipsatz |
-| Root (optional) | Telefon-WLAN: `su` + `wpa_supplicant` / `wpa_cli` + integriertes `tcpdump` für PixieDust |
+| Root (optional) | Handy-WLAN: `su` + `wpa_supplicant` / `wpa_cli` + eingebautes `tcpdump` für PixieDust |
 | ABIs | `arm64-v8a`, `armeabi-v7a` *(kein x86, kein Emulator)* |
 | Signatur | Release, v2 — Zertifikat-SHA-256 `18fab90662b96344e4548c36bcc5eebbb7c714582af2b120b746cdbfcfabb17c` |
-| Updates | `docs/update.json` beim Start (offline still) → In-App-Download mit Balken und Benachrichtigung → SHA-256- + Zertifikatsprüfung → integrierter Installer |
+| Updates | `docs/update.json` beim Start (offline bleibt es still) → Download in der App mit Balken und Benachrichtigung → SHA-256 + Zertifikat prüfen → eingebauter Installer |
 
 ## Android-Unterstützung
 
@@ -135,58 +135,58 @@ Auf USB-Adaptern ist **PBC WPS** der einzige WPS-Weg. Auf einem gerooteten Telef
 | `targetSdk` / `compileSdk` | 34 — Android 14 |
 | ABIs | `arm64-v8a`, `armeabi-v7a` |
 | Sprachen | 12 |
-| Thema | Nur hell |
-| Root | Optional — nur für den Telefon-WLAN-Modus; USB-OTG braucht kein Root |
-| Internet-Berechtigung | Nur für Update-Prüfung/-Download, Wortlisten und den optionalen OnlineHashCrack-Upload |
+| Design | Nur hell |
+| Root | Optional — nur für den Handy-WLAN-Modus; USB-OTG braucht kein Root |
+| Internet-Berechtigung | Nur für Update-Check/-Download, Wortlisten und den optionalen OnlineHashCrack-Upload |
 
-Läuft auf Android 5.0 und neuer mit USB-OTG (leistungsstarke Adapter brauchen evtl. einen aktiven Hub); ein gerootetes Telefon kann optional sein eigenes WLAN nutzen.
+Läuft auf Android 5.0 und neuer mit USB-OTG (starke Adapter brauchen vielleicht einen Hub mit eigenem Netzteil); ein gerootetes Handy kann optional sein eigenes WLAN nutzen.
 
 ## Sicherheit und Datenschutz
 
-- **USB-OTG ohne Root** — kein `wpa_supplicant`, kein Zweitgerät. Root wird nur verlangt, wenn Sie den Telefon-WLAN-Modus wählen.
-- **PBC WPS: ein Versuch** — keine Wiederholungen, kein Online-PIN-Raten, keine PIN-Liste.
-- **PixieDust im Telefon-WLAN (Root, optional)** — zwei WPS-Austausche über den Telefon-Supplicant zur Offline-PIN-Wiederherstellung und zum Auslesen des PSK. Läuft nur nach Wahl des Telefon-WLAN-Modus und Zustimmung im Dialog. Kein WEP.
-- **Versteckte SSID aufdecken** — begrenzte Probe-Kampagne, dann Stopp und Bericht.
-- **Evil Twin** und **Rogue AP** — nur Lesen des letzten Scans; senden nichts.
-- **Optionales Deauth bei der Erfassung** — begrenzt und gezielt, nie ein Flood. Nur in autorisierten Netzen verwenden.
-- **PMKID-Ernte** — eine gefälschte Assoziation und Auslesen der Antwort; kein Deauth an Clients.
-- **Daten auf dem Gerät**: Handshakes, PINs und Passwörter liegen im privaten App-Speicher; Verlauf löschen entfernt sie. **Nichts wird automatisch hochgeladen.** Der einzige Weg nach draußen ist der optionale OnlineHashCrack-Upload, den Sie bestätigen (sendet die gewählte Erfassungsdatei an onlinehashcrack.com für die eingegebene E-Mail); **Copy log** kopiert nur maskierte Diagnose (PIN/PSK verborgen).
-- **Netzwerkaufrufe**: Update-Prüfung/-Download, Wortlisten-Katalog und -Download, optionaler OnlineHashCrack-Upload.
+- **USB-OTG ohne Root** — kein `wpa_supplicant`, kein zweites Gerät. Root wird nur verlangt, wenn du den Handy-WLAN-Modus wählst.
+- **PBC WPS: ein Versuch** — kein erneuter Versuch, kein PIN-Raten online, keine PIN-Liste.
+- **PixieDust im Handy-WLAN (Root, optional)** — zwei WPS-Austausche über den Supplicant des Handys, um den PIN offline wiederherzustellen und den PSK zu lesen. Läuft nur, wenn du den Handy-WLAN-Modus gewählt und dem Hinweisfenster zugestimmt hast. Kein WEP.
+- **Versteckte SSID aufdecken** — begrenzte Probe-Runde, danach Stopp und Bericht.
+- **Evil Twin** und **Rogue AP** — nur Lesen aus dem letzten Scan; es wird nichts gesendet.
+- **Optionales Deauth beim Aufnehmen** — begrenzt und gezielt, kein Flood. Nur in Netzen, für die du grünes Licht hast.
+- **PMKID ernten** — eine gefälschte Assoziation und die Antwort auslesen; kein Deauth an Clients.
+- **Daten auf dem Gerät**: Handshakes, PINs und Passwörter bleiben im privaten Speicher der App; wenn du den Verlauf löschst, sind sie weg. **Nichts wird von allein hochgeladen.** Der einzige Weg nach draußen ist der optionale OnlineHashCrack-Upload, den du bestätigst (er schickt die ausgewählte Aufnahme für die eingetragene E-Mail an onlinehashcrack.com); **Copy log** kopiert nur eine maskierte Diagnose (PIN/PSK ausgeblendet).
+- **Netzwerkzugriffe**: Update-Check/-Download, Wortlisten-Katalog und -Download, optionaler OnlineHashCrack-Upload.
 
 ## So funktioniert es
 
-### 1. WPA-4-Way-Handshake-Erfassung
-Die App stimmt auf das Zielnetz ab und lauscht auf einen Client-Handshake (M1–M4). Verbindet sich kein Client von selbst, werden **begrenzte und gezielte** Deauth-Bursts an bereits gesehene Clients dieser BSSID gesendet (max. 3 Clients × 3 Runden, max. 4 Bursts). Die pcap wird **nur** gespeichert, wenn der Validator ein knackbares Paar findet.
+### 1. WPA-4-Way-Handshake aufnehmen
+Die App stellt sich auf das Zielnetz ein und lauscht auf einen Client-Handshake (M1–M4). Meldet sich kein Client von selbst zurück, gehen **begrenzte und gezielte** Deauth-Schübe an Clients, die auf dieser BSSID schon zu sehen waren (höchstens 3 Clients × 3 Runden, max. 4 Schübe). Die pcap wird **nur** gespeichert, wenn der Prüfer ein knackbares Paar findet.
 
-### 2. PMKID-Ernte
-Einmalige gefälschte Assoziation und Auslesen des PMKID aus dem ersten EAPOL. Zeigt der AP ihn nicht, wird das ehrlich gemeldet. WPA2-PSK auf 2,4 GHz. `.hc22000` und `.pcap` (Beacon + M1) werden zusammen gespeichert.
+### 2. PMKID ernten
+Einmal eine gefälschte Assoziation und den PMKID aus dem ersten EAPOL auslesen. Zeigt der AP ihn nicht, wird das ehrlich gesagt. WPA2-PSK auf 2,4 GHz. `.hc22000` und `.pcap` (Beacon + M1) werden zusammen gespeichert.
 
-### 3. PBC-WPS-Audit
-WPS-Taste am Router drücken, die App öffnet den Adapter und startet **eine Sitzung**. Erfolg = PSK-Karte mit Copy; Fehler = rotes X mit Grund, keine Wiederholungsschleife.
+### 3. PBC-WPS-Check
+WPS-Taste am Router drücken, die App öffnet den Adapter und startet **eine Sitzung**. Klappt's = PSK-Karte mit Copy; klappt's nicht = rotes X mit Grund, keine Wiederholungsschleife.
 
 ### 4. Versteckte SSID aufdecken
-Begrenzte Probe-Kampagne zur versteckten BSSID und Vergleich der Antworten; Ergebnis ist der Name oder die Anzahl der Probes und der Grund.
+Begrenzte Probe-Runde zur versteckten BSSID und Vergleich der Antworten; das Ergebnis ist der Name oder die Zahl der Probes und der Grund.
 
 ### 5. Evil-Twin-Check
-Gruppiert alle APs mit gleichem Namen im letzten Scan; schwächerer Klon oder andere OUI wird markiert. Nur Lesen.
+Gruppiert alle APs mit demselben Namen aus dem letzten Scan; ein schwächerer Klon oder eine andere OUI wird markiert. Nur Lesen.
 
 ### 6. OnlineHashCrack-Upload (optional)
-1. In **Settings → OnlineHashCrack** die E-Mail des kostenlosen Kontos eintragen (kein Passwort, kein API-Schlüssel gespeichert).
-2. Nach erfasstem Handshake oder PMKID auf **Upload to OnlineHashCrack** tippen und bestätigen.
-3. Die Datei (`.pcap`, `.cap` oder `.pcapng`, bis 100 MB) wird an onlinehashcrack.com gesendet; die Ergebniskarte zeigt akzeptierte, bereits eingereichte und abgelehnte Hashes.
-4. Aufgabe und Status erscheinen im OnlineHashCrack-Dashboard, die Benachrichtigung geht an die Konto-E-Mail.
+1. In **Settings → OnlineHashCrack** die E-Mail deines kostenlosen Kontos eintragen (weder Passwort noch API-Schlüssel werden gespeichert).
+2. Nach einem aufgenommenen Handshake oder PMKID auf **Upload to OnlineHashCrack** tippen und bestätigen.
+3. Die Datei (`.pcap`, `.cap` oder `.pcapng`, bis 100 MB) geht an onlinehashcrack.com; die Ergebniskarte zeigt, wie viele Hashes angenommen, schon eingereicht oder abgelehnt wurden.
+4. Aufgabe und Status stehen in deinem OnlineHashCrack-Dashboard, die Benachrichtigung kommt per E-Mail.
 
-### 7. Telefon-WLAN mit Root (optional)
-Auf einem gerooteten Telefon bietet der erste Start **Use the phone's own Wi-Fi (root)** oder **USB OTG only** (mit „Don't ask again"); änderbar in **Settings → Phone Wi-Fi (root)**.
+### 7. Handy-WLAN mit Root (optional)
+Auf einem gerooteten Handy fragt der erste Start **Use the phone's own Wi-Fi (root)** oder **USB OTG only** (mit „Don't ask again“); änderbar in **Settings → Phone Wi-Fi (root)**.
 
-- **Scan** — Androids `wpa_supplicant` führt einen verwalteten Scan durch (Ergebnisse mit WPS-Flag), ohne OTG-Adapter.
-- **PBC WPS** — ein Push-Button-Austausch über den Telefon-Supplicant.
-- **PixieDust** — OneShot-Stil: ein privater Supplicant (`-dd -K`) und das integrierte `tcpdump` erfassen M1–M3, die pixiewps-Engine stellt den PIN offline wieder her, dann liest ein zweiter Austausch mit dem echten PIN den Network Key. Der System-Supplicant wird gestoppt und danach neu gestartet.
-- Erfassung, PMKID und versteckte SSID brauchen weiterhin USB; nicht gerootete Telefone sehen die Root-Abfrage nie.
+- **Scan** — der `wpa_supplicant` von Android macht einen verwalteten Scan (die Ergebnisse tragen ein WPS-Flag), ganz ohne OTG-Adapter.
+- **PBC WPS** — ein Push-Button-Austausch über den Supplicant des Handys.
+- **PixieDust** — wie bei OneShot: ein eigener Supplicant (`-dd -K`) und das eingebaute `tcpdump` fangen M1–M3 ab, die pixiewps-Engine holt den PIN offline zurück, danach liest ein zweiter Austausch mit dem echten PIN den Network Key. Der System-Supplicant wird gestoppt und danach neu gestartet.
+- Aufnahme, PMKID und versteckte SSID brauchen weiterhin USB; Handys ohne Root sehen die Root-Abfrage nie.
 
 ## Unterstützte Hardware
 
-Die Spalte **Bänder** zeigt, ob der Adapter 5/6 GHz erreicht oder auf 2,4 GHz beschränkt ist.
+Die Spalte **Bänder** sagt, ob der Adapter bis 5/6 GHz kommt oder nur 2,4 GHz kann.
 
 | Gruppe | Chipsatz | Adapter / Variante | Bänder |
 |---|---|---|---|
@@ -219,63 +219,63 @@ Nur ARM — `arm64-v8a` und `armeabi-v7a`.
 
 ## Oberfläche und Updates
 
-- **Scan** — nahe Zugangspunkte, stärkstes Signal zuerst, mit Hersteller und Modell; Herz-Button und Telegram im Header.
-- **Netzwerk** — Karte mit BSSID, Kanal, Verschlüsselung, WPS-Version, Client-Zahl, dann **Wi‑Fi audit**, **Capture WPA handshake**, **PMKID**.
-- **Capture** — fünf Phasen mit einfacher Erklärung und einem Start/Stop-Button.
-- **Erfolg/Fehler** — Pfad mit Open/Copy oder rotes X und Grund mit **Copy log**.
+- **Scan** — Zugangspunkte in der Nähe, stärkstes Signal zuerst, mit Hersteller und Modell; Herz-Button und Telegram oben im Kopf.
+- **Netzwerk** — Karte mit BSSID, Kanal, Verschlüsselung, WPS-Version, Zahl der Clients und dann **Wi‑Fi audit**, **Capture WPA handshake**, **PMKID**.
+- **Capture** — fünf Phasen, einfach erklärt, und ein einziger Start/Stop-Button.
+- **Erfolg/Fehler** — Pfad mit Open/Copy oder rotes X mit Grund und **Copy log**.
 - **Tools** — WPA Cracker, Capture converter, Hash manager, Test crack, Rogue AP check, Settings, Projektlink.
-- **Settings** — Handshake-Speicher, Scan-Dauer, OnlineHashCrack-E-Mail, Updates, Sprache, Adapter-Treiber, Telefon-WLAN (Root)-Modus, Support-Karte, „alle Netze anzeigen".
-- **Verlauf** — Tabs **Handshake** / **PixieDust**; Clear löscht nur den sichtbaren Tab.
-- **Support** — Herz-Button, Karte in Settings, einmaliger Link nach erstem Erfolg.
+- **Settings** — Handshake-Speicher, Scan-Dauer, OnlineHashCrack-E-Mail, Updates, Sprache, Adapter-Treiber, Handy-WLAN (Root)-Modus, Support-Karte, „alle Netze anzeigen“.
+- **Verlauf** — Tabs **Handshake** / **PixieDust**; Clear löscht nur den Tab, den du gerade siehst.
+- **Support** — Herz-Button, Karte in Settings, einmaliger Link nach dem ersten Erfolg.
 
 **Updates:**
-1. Beim Start mit Verbindung liest die App `docs/update.json` von GitHub (offline still).
-2. Neuere Version → unauffällige Benachrichtigung + Dialog: **What's new / Later / Download**.
-3. **Download** lädt die APK in der App (Vordergrunddienst + Fortschrittsbalken + Benachrichtigung — kein `DownloadManager`) und prüft dann SHA-256 + Signaturzertifikat; jede Abweichung löscht die Datei und blockiert die Installation.
-4. Die Benachrichtigung „bereit zur Installation" öffnet den integrierten Installer, der erneut prüft und beim Tippen auf Install an den System-Installer übergibt.
-5. **Later** blendet diese Version bis zur nächsten aus; **What's new** funktioniert nach dem Update offline aus dem integrierten Changelog und unter **About → Release notes**.
+1. Beim Start mit Verbindung liest die App `docs/update.json` von GitHub (offline bleibt sie still).
+2. Neue Version → dezente Benachrichtigung + Dialog: **What's new / Later / Download**.
+3. **Download** lädt die APK in der App (Vordergrunddienst + Fortschrittsbalken + Benachrichtigung — kein `DownloadManager`) und prüft danach SHA-256 + Signaturzertifikat; stimmt irgendwas nicht, wird die Datei gelöscht und die Installation blockiert.
+4. Die Benachrichtigung „bereit zur Installation“ öffnet den eingebauten Installer, der nochmal prüft und beim Tippen auf Install an den System-Installer übergibt.
+5. **Later** blendet diese Version bis zur nächsten aus; **What's new** klappt nach dem Update offline aus dem eingebauten Changelog und unter **About → Release notes**.
 
 ## Ehrliche Grenzen
 
-- Ein Modell in der Liste ist ein **Hinweis**, kein Versprechen — Chipsätze und Firmware variieren, die App behauptet keine Lücke vor dem Versuch.
-- **Kein Online-PIN-Angriff** — PIN-Liste und Online-PIN-Raten wurden in 1.1.x entfernt. Auf USB ist PBC WPS der einzige Weg. Auf einem gerooteten Telefon ergänzt der Telefon-WLAN-Modus PixieDust: zwei WPS-Austausche und Offline-PIN-Wiederherstellung mit pixiewps.
-- **Keine Lockout-Umgehung** — ein PBC-Versuch, dann Stopp und Bericht.
-- **PMKID** braucht ein WPA2-PSK-Netz auf 2,4 GHz, das den PMKID tatsächlich preisgibt.
-- **Masken-Knacken begrenzt** auf 10.000.000 Kandidaten; ein Telefon ist langsamer als eine GPU.
-- **Nur 2,4 GHz** bei den meisten günstigen Adaptern — 5/6 GHz braucht die oben genannten Adapter; nicht unterstützte Kanäle werden abgelehnt, nicht vorgetäuscht.
-- **USB-OTG ohne Root** — der USB-Weg läuft über Adapter und integrierte Treiber. Root und der Telefon-`wpa_supplicant` werden nur genutzt, wenn Sie den Telefon-WLAN-Modus auf einem gerooteten Gerät aktivieren; nicht jedes interne Funkmodul unterstützt Monitor-Modus, und PixieDust braucht einen mit WPS gebauten Supplicant.
-- **Kein Test auf echtem Gerät wird hier behauptet** — selbst bauen und auf eigenem Telefon, Adapter und Netz testen.
+- Ein Modell in der Liste ist ein **Hinweis**, kein Versprechen — Chipsätze und Firmware sind verschieden, und die App behauptet keine Lücke, bevor sie es versucht hat.
+- **Kein PIN-Raten online** — PIN-Liste und Online-Raten wurden in 1.1.x entfernt. Auf USB ist PBC WPS der einzige Weg. Auf einem gerooteten Handy kommt im Handy-WLAN-Modus PixieDust dazu: zwei WPS-Austausche und danach den PIN offline mit pixiewps wiederherstellen.
+- **Keine Umgehung des Lockouts** — ein PBC-Versuch, dann Stopp und Bericht.
+- **PMKID** braucht ein WPA2-PSK-Netz auf 2,4 GHz, das den PMKID wirklich preisgibt.
+- **Masken-Knacken ist begrenzt** auf 10.000.000 Kandidaten; ein Handy ist langsamer als eine GPU.
+- **Nur 2,4 GHz** bei den meisten günstigen Adaptern — 5/6 GHz braucht die Adapter weiter oben; nicht unterstützte Kanäle werden abgelehnt und nicht vorgetäuscht.
+- **USB-OTG ohne Root** — der USB-Weg läuft über den Adapter und die eingebauten Treiber. Root und der `wpa_supplicant` des Handys werden nur genutzt, wenn du auf einem gerooteten Gerät den Handy-WLAN-Modus einschaltest; nicht jedes interne Funkmodul kann Monitor-Modus, und PixieDust braucht einen Supplicant, der mit WPS gebaut wurde.
+- **Hier wird kein Test auf einem echten Gerät behauptet** — bau es selbst und probier es auf deinem Handy, deinem Adapter und deinem Netz aus.
 
 ## FAQ
 
 <details>
 <summary><strong>Ist das legal?</strong></summary>
-Das Prüfen des eigenen Netzes oder eines Netzes mit schriftlicher Erlaubnis ist der vorgesehene Einsatz. Angriffe auf fremde Netze sind in den meisten Ländern illegal.
+Das eigene Netz prüfen oder ein Netz, für das du eine schriftliche Erlaubnis hast — dafür ist die App gedacht. Ein fremdes Netz anzugreifen ist in den meisten Ländern illegal.
 </details>
 
 <details>
 <summary><strong>Warum ist die APK so groß?</strong></summary>
-Sie enthält Python 3.11 (Chaquopy), libusb, die Engine, Firmware, natives pixiewps und Root-Werkzeuge (`tcpdump`), die bei der Installation entpackt werden.
+Darin stecken Python 3.11 (Chaquopy), libusb, die Engine, Firmware, das native pixiewps und die Root-Werkzeuge (`tcpdump`), die beim Installieren entpackt werden.
 </details>
 
 <details>
-<summary><strong>Braucht es Internet?</strong></summary>
-Nein — Scan, Erfassung, PMKID, Audit und Cracker funktionieren offline. Nur Update-Prüfung/-Download, Wortlisten und der optionale OnlineHashCrack-Upload nutzen das Netz.
+<summary><strong>Braucht man Internet?</strong></summary>
+Nein — Scan, Aufnahme, PMKID, Check und Cracker laufen offline. Nur Update-Check/-Download, Wortlisten und der optionale OnlineHashCrack-Upload gehen ins Netz.
 </details>
 
 <details>
-<summary><strong>Werden meine Passwörter gesendet?</strong></summary>
-Nein. Handshakes, PINs und Passwörter bleiben im privaten App-Speicher des Geräts. Nichts wird automatisch hochgeladen; der einzige Upload ist der optionale OnlineHashCrack-Upload, den Sie bestätigen (sendet die gewählte Erfassungsdatei, nicht Ihre PINs oder Passwörter, an onlinehashcrack.com).
+<summary><strong>Werden meine Passwörter verschickt?</strong></summary>
+Nein. Handshakes, PINs und Passwörter bleiben im privaten Speicher der App auf dem Gerät. Nichts wird von allein hochgeladen; der einzige Upload ist der optionale OnlineHashCrack-Upload, den du bestätigst (er schickt die ausgewählte Aufnahmedatei, nicht deine PINs oder Passwörter, an onlinehashcrack.com).
 </details>
 
 <details>
-<summary><strong>Kann ich eine Erfassung eines anderen Tools knacken?</strong></summary>
-Ja. Öffnen Sie die `.hc22000` direkt im Cracker oder importieren Sie `.pcap` / `.pcapng` / `.cap` und lassen Sie den Konverter vorbereiten.
+<summary><strong>Kann ich eine Aufnahme von einem anderen Tool knacken?</strong></summary>
+Ja. Öffne die `.hc22000` direkt im Cracker oder importiere `.pcap` / `.pcapng` / `.cap` und lass den Konverter sie vorbereiten.
 </details>
 
 ## Projekt unterstützen
 
-PixieCoreX ist kostenlos und unabhängig. Wenn es Ihnen hilft, hilft jeder Betrag — kopieren Sie eine Adresse aus Ihrer Wallet:
+PixieCoreX ist kostenlos und unabhängig. Wenn es dir hilft, freut sich jedes bisschen — kopier dir eine Adresse aus deiner Wallet:
 
 | Coin | Adresse |
 |---|---|
@@ -286,10 +286,10 @@ PixieCoreX ist kostenlos und unabhängig. Wenn es Ihnen hilft, hilft jeder Betra
 | <img src="docs/icons/tron.png" width="18" height="18" alt="Tron" /> **Tron (TRX)** | `TXUYnmCwXAXV7HRntyKzkkrZSDRaBVTFzK` |
 | <img src="https://cdn.simpleicons.org/tether/26A17B" width="18" height="18" alt="Tether" /> **USDT (TRC20)** | `TDaku4eHSeTWAGYEJWUKj3ujXuYFg5u6Ve` |
 
-Adressen nur zur Information — PixieCoreX verlangt nie eine Zahlung zum Freischalten einer Funktion. Kontakt: [t.me/PixieDustapp](https://t.me/PixieDustapp)
+Die Adressen sind nur zur Info — PixieCoreX verlangt nie Geld, um eine Funktion freizuschalten. Kontakt: [t.me/PixieDustapp](https://t.me/PixieDustapp)
 
 ## Code und Lizenz
 
-Vollständiger Quellcode, Build-Anleitung, Versionshinweise und signierte APK: **https://github.com/mohadexter/PixieCoreX**
+Kompletter Quellcode, Build-Anleitung, Versionshinweise und signierte APK: **https://github.com/mohadexter/PixieCoreX**
 
-GPL-2.0 — Java/XML für die Oberfläche, Python für die Engine, libusb für das Funkmodul. USB-OTG braucht kein Root; Root ist optional und nur für den Telefon-WLAN-Modus nötig. Siehe [LICENSE](LICENSE) und [NOTICE](NOTICE).
+GPL-2.0 — Java/XML für die Oberfläche, Python für die Engine, libusb fürs Funkmodul. USB-OTG braucht kein Root; Root ist optional und nur für den Handy-WLAN-Modus nötig. Siehe [LICENSE](LICENSE) und [NOTICE](NOTICE).
