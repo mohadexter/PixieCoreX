@@ -1,3 +1,18 @@
+<p align="center">
+  <b>English</b> •
+  <a href="README.ar.md">العربية</a> •
+  <a href="README.de.md">Deutsch</a> •
+  <a href="README.es.md">Español</a> •
+  <a href="README.fr.md">Français</a> •
+  <a href="README.id.md">Bahasa Indonesia</a> •
+  <a href="README.it.md">Italiano</a> •
+  <a href="README.ja.md">日本語</a> •
+  <a href="README.pt.md">Português</a> •
+  <a href="README.ru.md">Русский</a> •
+  <a href="README.tr.md">Türkçe</a> •
+  <a href="README.zh-CN.md">简体中文</a>
+</p>
+
 # PixieCoreX — Android Wi-Fi Security Auditing & Handshake Capture, No Root
 
 <p align="center">
@@ -32,7 +47,7 @@
 
 ---
 
-> 📖 **Read the full write-up:** [Pixie Dust: Auditing WPS and WPA Security from an Android Phone, Without Root](ARTICLE.md) — architecture, the libusb-on-Android work, the interface, the safety rules, and the honest limits of the project. *(The article documents the 1.0.x build; 1.1.2 adds the three-check audit, the offline cracker, OnlineHashCrack upload, optional phone Wi-Fi with root and in-app updates.)*
+> 📖 **Read the full write-up:** [PixieCoreX: Auditing WPS and WPA Security from an Android Phone, Without Root](ARTICLE.md) — architecture, the libusb-on-Android work, the interface, the safety rules, and the honest limits of the project. *(Covers the 1.1.2 build: capture, PMKID, OnlineHashCrack upload, optional phone Wi-Fi with root and in-app updates.)*
 
 ## Download APK 📥
 
