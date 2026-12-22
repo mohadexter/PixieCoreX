@@ -29,8 +29,6 @@
   <a href="https://t.me/PixieDustapp">💬 Telegram</a>
 </p>
 
-**Scansiona, cattura, cracca e controlla il Wi‑Fi dal telefono Android via USB OTG — senza root; se il telefono è rootato, puoi usare anche il Wi‑Fi del telefono.**
-
 ## Scarica l'APK 📥
 
 **[PixieCoreX 1.1.2 — releases/tag/v1.1.2](https://github.com/mohadexter/PixieCoreX/releases/tag/v1.1.2)**
@@ -63,12 +61,12 @@
 
 **PixieCoreX** è un attrezzo Android per controllare la sicurezza del Wi‑Fi. Funziona con un adattatore **USB OTG** senza root e, su un telefono rootato, può usare in più **il Wi‑Fi del telefono stesso**:
 
-1. **Scansiona** gli access point intorno e scegli il bersaglio.
-2. **Cattura** un handshake WPA a 4 vie, oppure **raccogli un PMKID** senza aspettare un client.
-3. **Converti** la cattura nel formato `hashcat` (`.hc22000`).
-4. **Cracca** il file offline sul telefono: wordlist, lista integrata, varianti dello SSID o maschera.
-5. **Carica** handshake o PMKID su **OnlineHashCrack** (opzionale, senza password né chiave API).
-6. **Controlla** la rete con tre verifiche: **PBC WPS**, **scopri SSID nascosto** ed **Evil twin**.
+1. Scansiona gli access point intorno e scegli il bersaglio.
+2. Cattura un handshake WPA a 4 vie, oppure **raccogli un PMKID** senza aspettare un client.
+3. Converti la cattura nel formato `hashcat` (`.hc22000`).
+4. Cracca il file offline sul telefono: wordlist, lista integrata, varianti dello SSID o maschera.
+5. Carica handshake o PMKID su **OnlineHashCrack** (opzionale, senza password né chiave API).
+6. Controlla la rete con tre verifiche: **PBC WPS**, **scopri SSID nascosto** ed **Evil twin**.
 
 L'interfaccia è **Java + XML**; il motore radio è **Python 3.11** (Chaquopy) su **libusb**. La modalità USB OTG non chiede root e non tocca `wpa_supplicant`; la modalità Wi‑Fi del telefono, opzionale, vuole root e pilota il supplicant del telefono. Niente secondo dispositivo.
 

@@ -29,8 +29,6 @@
   <a href="https://t.me/PixieDustapp">💬 Telegram</a>
 </p>
 
-**Android telefonundan USB OTG ile Wi‑Fi'yi tara, yakala, kır ve kontrol et — root gerekmez; telefonun root'luysa bir de kendi Wi‑Fi'sini kullanabilirsin.**
-
 ## APK İndir 📥
 
 **[PixieCoreX 1.1.2 — releases/tag/v1.1.2](https://github.com/mohadexter/PixieCoreX/releases/tag/v1.1.2)**
@@ -63,12 +61,12 @@
 
 **PixieCoreX**, Wi‑Fi güvenliğini kontrol etmek için bir Android aracı. **USB OTG** adaptörüyle root'suz çalışır; root'lu bir telefonda istersen **telefonun kendi Wi‑Fi'sini** de kullanabilir:
 
-1. **Tara** — etraftaki erişim noktalarına bak ve hedefini seç.
-2. **Yakala** — WPA 4 yollu el sıkışmasını kaydet ya da istemci beklemeden **PMKID topla**.
-3. **Dönüştür** — yakalamayı `hashcat` biçimine (`.hc22000`) çevir.
-4. **Kır** — dosyayı telefonda çevrimdışı dene: kelime listesi, yerleşik liste, SSID varyantları ya da maske.
-5. **Yükle** — el sıkışmayı ya da PMKID'yi **OnlineHashCrack**'e gönder (isteğe bağlı, şifre ya da API anahtarı yok).
-6. **Kontrol et** — ağı üç bakımdan geçir: **PBC WPS**, **gizli SSID'yi ortaya çıkar** ve **Evil twin**.
+1. Tara — etraftaki erişim noktalarına bak ve hedefini seç.
+2. Yakala — WPA 4 yollu el sıkışmasını kaydet ya da istemci beklemeden **PMKID topla**.
+3. Dönüştür — yakalamayı `hashcat` biçimine (`.hc22000`) çevir.
+4. Kır — dosyayı telefonda çevrimdışı dene: kelime listesi, yerleşik liste, SSID varyantları ya da maske.
+5. Yükle — el sıkışmayı ya da PMKID'yi **OnlineHashCrack**'e gönder (isteğe bağlı, şifre ya da API anahtarı yok).
+6. Kontrol et — ağı üç bakımdan geçir: **PBC WPS**, **gizli SSID'yi ortaya çıkar** ve **Evil twin**.
 
 Arayüz **Java + XML**; radyo motoru **libusb** üstünde **Python 3.11** (Chaquopy). USB OTG modu root istemez, `wpa_supplicant`'a dokunmaz; isteğe bağlı telefon Wi‑Fi modu root ister ve telefonun supplicant'ını sürer. İkinci cihaza gerek yok.
 

@@ -29,8 +29,6 @@
   <a href="https://t.me/PixieDustapp">💬 Telegram</a>
 </p>
 
-**Scannen, mitschneiden, knacken und prüfen – Wi‑Fi direkt vom Android-Handy per USB-OTG. Kein Root nötig; auf gerooteten Handys kannst du zusätzlich das eigene WLAN des Handys nutzen.**
-
 ## APK herunterladen 📥
 
 **[PixieCoreX 1.1.2 — releases/tag/v1.1.2](https://github.com/mohadexter/PixieCoreX/releases/tag/v1.1.2)**
@@ -63,12 +61,12 @@
 
 **PixieCoreX** ist ein Android-Werkzeug zum Prüfen der Wi‑Fi-Sicherheit. Es läuft mit einem **USB-OTG**-Adapter ohne Root, und auf einem gerooteten Handy kann es optional **das eigene WLAN des Handys** nutzen:
 
-1. **Scannen** — Zugangspunkte in der Nähe suchen und ein Ziel auswählen.
-2. **Aufnehmen** — einen WPA-4-Way-Handshake mitschneiden oder **einen PMKID ernten**, ohne auf einen Client zu warten.
-3. **Umwandeln** — die Aufnahme ins `hashcat`-Format (`.hc22000`) bringen.
-4. **Knacken** — die Datei offline auf dem Handy durchprobieren: Wortliste, eingebaute Liste, SSID-Varianten oder Maske.
-5. **Hochladen** — Handshake oder PMKID zu **OnlineHashCrack** schicken (optional, ohne Passwort oder API-Schlüssel).
-6. **Prüfen** — das Netz mit drei Checks unter die Lupe nehmen: **PBC WPS**, **versteckte SSID aufdecken** und **Evil Twin**.
+1. Scannen — Zugangspunkte in der Nähe suchen und ein Ziel auswählen.
+2. Aufnehmen — einen WPA-4-Way-Handshake mitschneiden oder **einen PMKID ernten**, ohne auf einen Client zu warten.
+3. Umwandeln — die Aufnahme ins `hashcat`-Format (`.hc22000`) bringen.
+4. Knacken — die Datei offline auf dem Handy durchprobieren: Wortliste, eingebaute Liste, SSID-Varianten oder Maske.
+5. Hochladen — Handshake oder PMKID zu **OnlineHashCrack** schicken (optional, ohne Passwort oder API-Schlüssel).
+6. Prüfen — das Netz mit drei Checks unter die Lupe nehmen: **PBC WPS**, **versteckte SSID aufdecken** und **Evil Twin**.
 
 Die Oberfläche ist **Java + XML**, die Funk-Engine **Python 3.11** (Chaquopy) auf **libusb**. Der USB-OTG-Modus braucht kein Root und fasst `wpa_supplicant` nicht an; der optionale Handy-WLAN-Modus braucht Root und steuert den Supplicant des Handys. Kein zweites Gerät nötig.
 

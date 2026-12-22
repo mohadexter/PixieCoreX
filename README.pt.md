@@ -29,8 +29,6 @@
   <a href="https://t.me/PixieDustapp">💬 Telegram</a>
 </p>
 
-**Escaneia, captura, quebra e audita o Wi‑Fi direto do celular Android pelo USB OTG — sem root; e se o celular tiver root, dá pra usar também o Wi‑Fi dele.**
-
 ## Baixar o APK 📥
 
 **[PixieCoreX 1.1.2 — releases/tag/v1.1.2](https://github.com/mohadexter/PixieCoreX/releases/tag/v1.1.2)**
@@ -63,12 +61,12 @@
 
 **PixieCoreX** é uma ferramenta Android pra checar a segurança do Wi‑Fi. Funciona com um adaptador **USB OTG** sem root e, num celular com root, pode usar também **o Wi‑Fi do próprio celular**:
 
-1. **Escaneia** os pontos de acesso por perto e escolhe o alvo.
-2. **Captura** um handshake WPA de 4 vias ou **coleta um PMKID** sem esperar cliente.
-3. **Converte** a captura pro formato do `hashcat` (`.hc22000`).
-4. **Quebra** o arquivo offline no celular: wordlist, lista integrada, variações do SSID ou máscara.
+1. Escaneia os pontos de acesso por perto e escolhe o alvo.
+2. Captura um handshake WPA de 4 vias ou **coleta um PMKID** sem esperar cliente.
+3. Converte a captura pro formato do `hashcat` (`.hc22000`).
+4. Quebra o arquivo offline no celular: wordlist, lista integrada, variações do SSID ou máscara.
 5. **Envia** o handshake ou o PMKID pro **OnlineHashCrack** (opcional, sem senha nem chave de API).
-6. **Audita** a rede com três checagens: **PBC WPS**, **revelar SSID oculto** e **Evil twin**.
+6. Audita a rede com três checagens: **PBC WPS**, **revelar SSID oculto** e **Evil twin**.
 
 A interface é **Java + XML**; o motor de rádio é **Python 3.11** (Chaquopy) em cima do **libusb**. O modo USB OTG não precisa de root nem mexe no `wpa_supplicant`; o modo Wi‑Fi do celular, opcional, precisa de root e controla o supplicant do celular. Sem segundo aparelho.
 

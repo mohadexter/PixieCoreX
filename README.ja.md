@@ -63,11 +63,11 @@
 
 **PixieCoreX** は Android で Wi‑Fi の安全性をチェックするためのツールです。**USB OTG** アダプターを使えば root なしで動きます。root 化したスマホなら、**スマホ内蔵の Wi‑Fi** もオプションで使えます：
 
-1. 近くのアクセスポイントを**スキャン**して、ターゲットを選ぶ。
-2. WPA の 4-way ハンドシェイクを**キャプチャ**するか、クライアントを待たずに **PMKID を採取**。
-3. キャプチャを `hashcat` 形式（`.hc22000`）に**変換**。
-4. スマホの中でオフライン**解析**：ワードリスト、内蔵リスト、SSID のバリエーション、マスク。
-5. ハンドシェイクか PMKID を **OnlineHashCrack** に**アップロード**（オプション、パスワードも API キーも不要）。
+1. 近くのアクセスポイントをスキャンして、ターゲットを選ぶ。
+2. WPA の 4-way ハンドシェイクをキャプチャするか、クライアントを待たずに **PMKID を採取**。
+3. キャプチャを `hashcat` 形式（`.hc22000`）に変換。
+4. スマホの中でオフライン解析：ワードリスト、内蔵リスト、SSID のバリエーション、マスク。
+5. ハンドシェイクか PMKID を **OnlineHashCrack** にアップロード（オプション、パスワードも API キーも不要）。
 6. 3 つのチェックでネットワークを**点検**：**PBC WPS**、**隠し SSID の公開**、**Evil twin**。
 
 画面まわりは **Java + XML**、無線まわりは **Python 3.11**（Chaquopy）＋ **libusb**。USB OTG モードは root も `wpa_supplicant` も使いません。オプションのスマホ内蔵 Wi‑Fi モードは root が必要で、スマホの supplicant を動かします。別の端末は要りません。
@@ -179,7 +179,7 @@ USB OTG に対応した Android 5.0 以降で動きます（電気をたくさ�
 ### 7. root でスマホ内蔵 Wi‑Fi（オプション）
 root 化したスマホでは、初回起動で **Use the phone's own Wi-Fi (root)** か **USB OTG only**（「Don't ask again」付き）を聞いてきます。**Settings → Phone Wi-Fi (root)** で変更できます。
 
-- **スキャン** — Android の `wpa_supplicant` が管理スキャンを行います（結果には WPS フラグ付き）。OTG アダプターは不要。
+- スキャン — Android の `wpa_supplicant` が管理スキャンを行います（結果には WPS フラグ付き）。OTG アダプターは不要。
 - **PBC WPS** — スマホの supplicant 経由で push-button を 1 回。
 - **PixieDust** — OneShot 方式：専用の supplicant（`-dd -K`）と内蔵 `tcpdump` で M1–M3 を取得し、pixiewps エンジンがオフラインで PIN を復元、そのあと本物の PIN でもう一度やり取りして Network Key を読みます。システムの supplicant は止めてから、あとで再起動します。
 - キャプチャ、PMKID、隠し SSID には今までどおり USB アダプターが必要です。root なしのスマホには root のお願いは一切出ません。

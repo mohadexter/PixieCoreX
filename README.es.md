@@ -29,8 +29,6 @@
   <a href="https://t.me/PixieDustapp">💬 Telegram</a>
 </p>
 
-**Escanea, captura, rompe y revisa tu Wi‑Fi desde un teléfono Android por USB OTG — sin root y, si el teléfono tiene root, puedes usar también su propio Wi‑Fi.**
-
 ## Descargar el APK 📥
 
 **[PixieCoreX 1.1.2 — releases/tag/v1.1.2](https://github.com/mohadexter/PixieCoreX/releases/tag/v1.1.2)**
@@ -63,12 +61,12 @@
 
 **PixieCoreX** es una herramienta para Android para revisar la seguridad de tu Wi‑Fi. Funciona con un adaptador **USB OTG** sin root y, en un teléfono con root, puede usar además **el Wi‑Fi del propio teléfono**:
 
-1. **Escanea** los puntos de acceso de alrededor y elige uno.
-2. **Captura** un handshake WPA de 4 vías o **saca un PMKID** sin esperar a que se conecte un cliente.
-3. **Convierte** la captura al formato de `hashcat` (`.hc22000`).
-4. **Rompe** el archivo sin conexión en el teléfono: diccionario, lista integrada, variantes del SSID o máscara.
-5. **Sube** el handshake o el PMKID a **OnlineHashCrack** (opcional, sin contraseña ni clave API).
-6. **Revisa** la red con tres comprobaciones: **PBC WPS**, **descubrir SSID oculto** y **Evil twin**.
+1. Escanea los puntos de acceso de alrededor y elige uno.
+2. Captura un handshake WPA de 4 vías o **saca un PMKID** sin esperar a que se conecte un cliente.
+3. Convierte la captura al formato de `hashcat` (`.hc22000`).
+4. Rompe el archivo sin conexión en el teléfono: diccionario, lista integrada, variantes del SSID o máscara.
+5. Sube el handshake o el PMKID a **OnlineHashCrack** (opcional, sin contraseña ni clave API).
+6. Revisa la red con tres comprobaciones: **PBC WPS**, **descubrir SSID oculto** y **Evil twin**.
 
 La interfaz es **Java + XML**; el motor de radio es **Python 3.11** (Chaquopy) sobre **libusb**. El modo USB OTG no necesita root ni toca `wpa_supplicant`; el modo Wi‑Fi del teléfono, opcional, sí necesita root y maneja el supplicant del teléfono. Sin un segundo equipo.
 

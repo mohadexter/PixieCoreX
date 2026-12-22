@@ -63,12 +63,12 @@
 
 **PixieCoreX** 是个在 Android 上检查 Wi‑Fi 安全的工具。插个 **USB OTG** 网卡就能用，不用 root；手机已经 root 的话，还可以选**手机自带的 Wi‑Fi**：
 
-1. **扫描** — 看看周围有哪些热点，挑一个目标。
-2. **抓包** — 抓一个 WPA 四次握手，或者不用等客户端，直接**收 PMKID**。
-3. **转换** — 把抓到的包转成 `hashcat` 格式（`.hc22000`）。
-4. **跑包** — 在手机里离线跑：字典、内置列表、SSID 变形或者掩码。
-5. **上传** — 把握手或 PMKID 发到 **OnlineHashCrack**（可选，不用密码和 API 密钥）。
-6. **检查** — 给网络做三项检查：**PBC WPS**、**找出隐藏 SSID**、**Evil twin**。
+1. 扫描 — 看看周围有哪些热点，挑一个目标。
+2. 抓包 — 抓一个 WPA 四次握手，或者不用等客户端，直接**收 PMKID**。
+3. 转换 — 把抓到的包转成 `hashcat` 格式（`.hc22000`）。
+4. 跑包 — 在手机里离线跑：字典、内置列表、SSID 变形或者掩码。
+5. 上传 — 把握手或 PMKID 发到 **OnlineHashCrack**（可选，不用密码和 API 密钥）。
+6. 检查 — 给网络做三项检查：**PBC WPS**、**找出隐藏 SSID**、**Evil twin**。
 
 界面是 **Java + XML**，射频引擎是 **Python 3.11**（Chaquopy）跑在 **libusb** 上。USB OTG 模式不用 root，也不碰 `wpa_supplicant`；可选的手机 Wi‑Fi 模式需要 root，会去驱动手机的 supplicant。不用第二台设备。
 
@@ -179,7 +179,7 @@ App 调到目标网络，等客户端握手（M1–M4）。要是没客户端自
 ### 7. 用 root 跑手机自带 Wi‑Fi（可选）
 已 root 的手机第一次打开会问 **Use the phone's own Wi-Fi (root)** 还是 **USB OTG only**（带"Don't ask again"）；在 **Settings → Phone Wi-Fi (root)** 里能改。
 
-- **扫描** — Android 的 `wpa_supplicant` 做受管扫描（结果带 WPS 标记），不用 OTG 网卡。
+- 扫描 — Android 的 `wpa_supplicant` 做受管扫描（结果带 WPS 标记），不用 OTG 网卡。
 - **PBC WPS** — 通过手机 supplicant 做一次 push-button 交换。
 - **PixieDust** — OneShot 那套：起一个自己的 supplicant（`-dd -K`），加上内置 `tcpdump` 抓 M1–M3，pixiewps 引擎离线恢复 PIN，然后再用真 PIN 交换一次读出 Network Key。系统 supplicant 先停掉，之后再拉起来。
 - 抓包、PMKID 和隐藏 SSID 还是得插 USB；没 root 的手机根本看不到 root 提示。

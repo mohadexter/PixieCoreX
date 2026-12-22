@@ -29,8 +29,6 @@
   <a href="https://t.me/PixieDustapp">💬 Telegram</a>
 </p>
 
-**Pindai, tangkap, pecahkan, dan periksa Wi‑Fi langsung dari HP Android lewat USB OTG — tanpa root, dan kalau HP-nya sudah root, kamu juga bisa pakai Wi‑Fi bawaan HP.**
-
 ## Unduh APK 📥
 
 **[PixieCoreX 1.1.2 — releases/tag/v1.1.2](https://github.com/mohadexter/PixieCoreX/releases/tag/v1.1.2)**
@@ -63,12 +61,12 @@
 
 **PixieCoreX** itu alat Android buat ngecek keamanan Wi‑Fi. Jalan pakai adaptor **USB OTG** tanpa root, dan di HP yang sudah root bisa opsional pakai **Wi‑Fi bawaannya sendiri**:
 
-1. **Pindai** titik akses di sekitar dan pilih target.
-2. **Tangkap** handshake WPA 4 arah, atau **panen PMKID** tanpa nunggu klien.
-3. **Konversi** tangkapan ke format `hashcat` (`.hc22000`).
-4. **Pecahkan** berkasnya offline di HP: wordlist, daftar bawaan, variasi SSID, atau mask.
-5. **Unggah** handshake atau PMKID ke **OnlineHashCrack** (opsional, tanpa kata sandi atau kunci API).
-6. **Periksa** jaringannya dengan tiga cek: **PBC WPS**, **ungkap SSID tersembunyi**, dan **Evil twin**.
+1. Pindai titik akses di sekitar dan pilih target.
+2. Tangkap handshake WPA 4 arah, atau **panen PMKID** tanpa nunggu klien.
+3. Konversi tangkapan ke format `hashcat` (`.hc22000`).
+4. Pecahkan berkasnya offline di HP: wordlist, daftar bawaan, variasi SSID, atau mask.
+5. Unggah handshake atau PMKID ke **OnlineHashCrack** (opsional, tanpa kata sandi atau kunci API).
+6. Periksa jaringannya dengan tiga cek: **PBC WPS**, **ungkap SSID tersembunyi**, dan **Evil twin**.
 
 Antarmukanya **Java + XML**; mesin radionya **Python 3.11** (Chaquopy) di atas **libusb**. Mode USB OTG nggak butuh root dan nggak nyentuh `wpa_supplicant`; mode Wi‑Fi HP opsional butuh root dan menggerakkan supplicant HP. Nggak perlu perangkat kedua.
 
@@ -179,7 +177,7 @@ Kelompokin semua AP bernama sama di pindaian terakhir; klon yang lebih lemah ata
 ### 7. Wi‑Fi HP dengan root (opsional)
 Di HP yang sudah root, waktu pertama buka bakal ditawarin **Use the phone's own Wi-Fi (root)** atau **USB OTG only** (dengan "Don't ask again"); bisa diubah di **Settings → Phone Wi-Fi (root)**.
 
-- **Pindai** — `wpa_supplicant` Android ngelakuin pindaian terkelola (hasilnya bawa flag WPS), tanpa adaptor OTG.
+- Pindai — `wpa_supplicant` Android ngelakuin pindaian terkelola (hasilnya bawa flag WPS), tanpa adaptor OTG.
 - **PBC WPS** — satu pertukaran push-button lewat supplicant HP.
 - **PixieDust** — gaya OneShot: supplicant khusus (`-dd -K`) dan `tcpdump` bawaan nangkep M1–M3, mesin pixiewps memulihkan PIN offline, lalu pertukaran kedua pakai PIN asli buat baca Network Key. Supplicant sistem dihentikan lalu dinyalakan lagi.
 - Tangkap, PMKID, dan SSID tersembunyi tetap butuh adaptor USB; HP tanpa root nggak bakal lihat permintaan root.
