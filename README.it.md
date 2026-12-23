@@ -219,18 +219,18 @@ Solo ARM — `arm64-v8a` e `armeabi-v7a`.
 
 Questi screenshot sono stati fatti su un vero telefono con **1.1.2** — mostrano la schermata Tools, l'audit Wi‑Fi, il cracker offline, l'invio a OnlineHashCrack, il Wi‑Fi del telefono con root e gli aggiornamenti in‑app.
 
-| Schermata scansione | Scheda rete | Schermata cattura | Frame successo |
+| Scheda rete | Schermata cattura | Risultato | Schermata scansione |
 |---|---|---|---|
-| ![Schermata scansione](docs/screenshots/screen1.jpg) | ![Scheda rete](docs/screenshots/screen2.jpg) | ![Schermata cattura](docs/screenshots/screen3.jpg) | ![Frame successo](docs/screenshots/screen4.jpg) |
+| ![Scheda rete](docs/screenshots/screen1.jpg) | ![Schermata cattura](docs/screenshots/screen2.jpg) | ![Risultato](docs/screenshots/screen3.jpg) | ![Schermata scansione](docs/screenshots/screen4.jpg) |
 
 | Schermata Tools | WPA Cracker |
 |---|---|
 | ![Schermata Tools](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
-- **Schermata scansione** — icona app nell'header, conto reti, stato adattatore, pulsanti Telegram e supporto (cuore), stato vuoto.
-- **Scheda rete** — schede azione per cattura e audit Wi‑Fi.
-- **Schermata cattura** — stepper a cinque step, log operazioni live, unico pulsante Start/Stop.
-- **Frame successo** — piccolo overlay con percorso file in monospazio più spesso.
+- **Scheda rete** — schede azione per catturare l'handshake e l'attacco PixieDust, con sicurezza, canale e WPS della rete.
+- **Schermata cattura** — vista di cattura in cinque step con la finestra "Handshake saved" e il percorso del file.
+- **Risultato** — riepilogo di PIN e PSK recuperati con pulsanti di copia e "New scan".
+- **Schermata scansione** — elenco reti con segnale, badge WPS, numero di client e pulsanti Adapter/Scan.
 - **Schermata Tools** — WPA Cracker, Convertitore catture, Gestore hash, Test crack, Controllo Rogue AP, Impostazioni, link GitHub.
 - **WPA Cracker** — cracking offline con dizionario: selezione hash e wordlist, percentuale live, velocità e tempo rimanente.
 

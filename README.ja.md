@@ -221,18 +221,18 @@ ARM のみ — `arm64-v8a` と `armeabi-v7a`。
 
 これらのスクリーンショットは **1.1.2** を実行している実機で撮影されたものです — Tools画面、Wi‑Fi監査、オフラインクラッカー、OnlineHashCrackアップロード、ルート化した端末のWi‑Fi、アプリ内アップデートを示しています。
 
-| スキャン画面 | ネットワーク詳細 | キャプチャ画面 | 成功フレーム |
+| ネットワーク詳細 | キャプチャ画面 | 結果 | スキャン画面 |
 |---|---|---|---|
-| ![スキャン画面](docs/screenshots/screen1.jpg) | ![ネットワーク詳細](docs/screenshots/screen2.jpg) | ![キャプチャ画面](docs/screenshots/screen3.jpg) | ![成功フレーム](docs/screenshots/screen4.jpg) |
+| ![ネットワーク詳細](docs/screenshots/screen1.jpg) | ![キャプチャ画面](docs/screenshots/screen2.jpg) | ![結果](docs/screenshots/screen3.jpg) | ![スキャン画面](docs/screenshots/screen4.jpg) |
 
 | Tools画面 | WPA Cracker |
 |---|---|
 | ![Tools画面](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
-- **スキャン画面** — ヘッダーのアプリアイコン、ネットワーク数、アダプタステータス、Telegramとサポート(ハート)ボタン、空の状態。
-- **ネットワーク詳細** — キャプチャとWi‑Fi監査のアクションカード。
-- **キャプチャ画面** — 5段階のステッパー、ライブ操作ログ、単一のStart/Stopボタン。
-- **成功フレーム** — 太めの等幅フォントでファイルパスを示す小さなオーバーレイ。
+- **ネットワーク詳細** — ハンドシェイクキャプチャとPixieDust攻撃のアクションカード。ネットワークのセキュリティ、チャネル、WPS情報を表示。
+- **キャプチャ画面** — 保存したファイルパスを示す「Handshake saved」ダイアログ付きの5段階キャプチャ画面。
+- **結果** — 復元したPINとPSKの概要、コピーボタンと「New scan」。
+- **スキャン画面** — シグナル、WPSバッジ、クライアント数、Adapter/Scanボタンを備えたネットワーク一覧。
 - **Tools画面** — WPA Cracker、キャプチャ変換、ハッシュ管理、クラックテスト、Rogue APチェック、設定、GitHubリンク。
 - **WPA Cracker** — オフライン単語リストクラック：ハッシュと単語リストの選択、リアルタイムの進捗、速度、残り時間。
 

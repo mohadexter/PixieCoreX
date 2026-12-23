@@ -219,18 +219,18 @@ Solo ARM — `arm64-v8a` y `armeabi-v7a`.
 
 Estas capturas se hicieron en un teléfono real con **1.1.2** — muestran la pantalla Tools, la auditoría Wi‑Fi, el cracker offline, el envío a OnlineHashCrack, el Wi‑Fi del teléfono con root y las actualizaciones in‑app.
 
-| Pantalla de escaneo | Ficha de red | Pantalla de captura | Marco de éxito |
+| Ficha de red | Pantalla de captura | Resultado | Pantalla de escaneo |
 |---|---|---|---|
-| ![Pantalla de escaneo](docs/screenshots/screen1.jpg) | ![Ficha de red](docs/screenshots/screen2.jpg) | ![Pantalla de captura](docs/screenshots/screen3.jpg) | ![Marco de éxito](docs/screenshots/screen4.jpg) |
+| ![Ficha de red](docs/screenshots/screen1.jpg) | ![Pantalla de captura](docs/screenshots/screen2.jpg) | ![Resultado](docs/screenshots/screen3.jpg) | ![Pantalla de escaneo](docs/screenshots/screen4.jpg) |
 
 | Pantalla Tools | WPA Cracker |
 |---|---|
 | ![Pantalla Tools](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
-- **Pantalla de escaneo** — icono de la app en la cabecera, conteo de redes, estado del adaptador, botones Telegram y soporte (corazón), estado vacío.
-- **Ficha de red** — tarjetas de acción para captura y auditoría Wi‑Fi.
-- **Pantalla de captura** — stepper de cinco pasos, registro de operación en vivo, un solo botón Start/Stop.
-- **Marco de éxito** — pequeño overlay con la ruta del archivo en monoespacio más grueso.
+- **Ficha de red** — tarjetas de acción para capturar el handshake y el ataque PixieDust, con seguridad, canal y WPS de la red.
+- **Pantalla de captura** — vista de captura en cinco pasos con el diálogo «Handshake saved» y la ruta del archivo.
+- **Resultado** — resumen del PIN y la PSK recuperados con botones de copiar y «New scan».
+- **Pantalla de escaneo** — lista de redes con señal, chapas WPS, clientes y botones Adapter/Scan.
 - **Pantalla Tools** — WPA Cracker, Conversor de capturas, Gestor de hash, Test de crack, Comprobación Rogue AP, Ajustes, enlace GitHub.
 - **WPA Cracker** — crackeo offline por diccionario: selección de hash y lista de palabras, porcentaje en vivo, velocidad y tiempo restante.
 

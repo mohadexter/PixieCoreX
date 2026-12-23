@@ -219,18 +219,18 @@ Nur ARM — `arm64-v8a` und `armeabi-v7a`.
 
 Diese Screenshots wurden auf einem echten Handy mit **1.1.2** gemacht — sie zeigen den Tools-Screen, das Wi‑Fi-Audit, den Offline-Cracker, den OnlineHashCrack-Upload, das Telefon-Wi‑Fi mit Root und In-App-Updates.
 
-| Scan‑Screen | Netzwerk‑Detail | Capture‑Screen | Erfolgs‑Frame |
+| Netzwerk‑Detail | Capture‑Screen | Ergebnis | Scan‑Screen |
 |---|---|---|---|
-| ![Scan‑Screen](docs/screenshots/screen1.jpg) | ![Netzwerk‑Detail](docs/screenshots/screen2.jpg) | ![Capture‑Screen](docs/screenshots/screen3.jpg) | ![Erfolgs‑Frame](docs/screenshots/screen4.jpg) |
+| ![Netzwerk‑Detail](docs/screenshots/screen1.jpg) | ![Capture‑Screen](docs/screenshots/screen2.jpg) | ![Ergebnis](docs/screenshots/screen3.jpg) | ![Scan‑Screen](docs/screenshots/screen4.jpg) |
 
 | Tools‑Screen | WPA Cracker |
 |---|---|
 | ![Tools‑Screen](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
-- **Scan‑Screen** — App‑Icon im Header, Netzwerk‑Anzahl, Adapter‑Status, Telegram‑ und Support‑Button (Herz), Leerzustand.
-- **Netzwerk‑Detail** — Aktionskarten für Capture und Wi‑Fi‑Audit.
-- **Capture‑Screen** — Fünf‑Stufen‑Stepper, Live‑Operationslog, einziger Start/Stop‑Button.
-- **Erfolgs‑Frame** — kleines Overlay mit Dateipfad in dickerer Monospace.
+- **Netzwerk‑Detail** — Aktionskarten für Handshake‑Capture und PixieDust‑Angriff, mit Sicherheits‑, Kanal‑ und WPS‑Details des Netzwerks.
+- **Capture‑Screen** — fünfstufige Capture‑Ansicht mit dem Dialog „Handshake saved“ und dem Speicherpfad.
+- **Ergebnis** — Übersicht über gefundene PIN und PSK mit Kopier‑Buttons und „New scan“.
+- **Scan‑Screen** — Netzwerkliste mit Signal, WPS‑Badges, Client‑Anzahl und Adapter/Scan‑Buttons.
 - **Tools‑Screen** — WPA Cracker, Capture‑Konverter, Hash‑Manager, Crack‑Test, Rogue‑AP‑Check, Einstellungen, GitHub‑Link.
 - **WPA Cracker** — Offline-Wörterbuch-Angriff: Hash- und Wortlistenauswahl, Live-Fortschritt, Geschwindigkeit und Restzeit.
 

@@ -274,18 +274,18 @@ Runs on Android 5.0 and newer phones with USB OTG support (high-power adapters m
 
 These frames were captured on a real phone running **1.1.2** — showing the Tools screen, Wi-Fi audit, offline cracker, OnlineHashCrack upload, phone Wi-Fi with root and in-app updates.
 
-| Scan screen | Network detail sheet | Capture screen | Success frame |
+| Network detail sheet | Capture screen | Result | Scan screen |
 |---|---|---|---|
-| ![Scan screen](docs/screenshots/screen1.jpg) | ![Network detail sheet](docs/screenshots/screen2.jpg) | ![Capture screen](docs/screenshots/screen3.jpg) | ![Success frame](docs/screenshots/screen4.jpg) |
+| ![Network detail sheet](docs/screenshots/screen1.jpg) | ![Capture screen](docs/screenshots/screen2.jpg) | ![Result](docs/screenshots/screen3.jpg) | ![Scan screen](docs/screenshots/screen4.jpg) |
 
 | Tools screen | WPA Cracker |
 |---|---|
 | ![Tools screen](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
-- **Scan screen** — app icon in the header, network count, adapter status, Telegram support button and support (heart) button, empty state.
-- **Network detail sheet** — action cards for capture and the Wi-Fi audit.
-- **Capture screen** — five-stage stepper, live operation log, single Start/Stop button.
-- **Success frame** — small overlay with the file path in heavier monospace.
+- **Network detail sheet** — action cards for handshake capture and the PixieDust attack, with the network's security, channel and WPS details.
+- **Capture screen** — five-stage capture view with the Handshake saved dialog showing the written file path.
+- **Result** — recovered PIN and PSK summary with copy buttons and New scan.
+- **Scan screen** — network list with signal, WPS badges, client count and Adapter/Scan buttons.
 - **Tools screen** — WPA Cracker, Capture converter, Hash manager, Test crack, Rogue AP check, Settings, GitHub link.
 - **WPA Cracker** — offline wordlist cracking: hash and wordlist selection, live progress, speed and remaining time.
 

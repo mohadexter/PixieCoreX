@@ -219,18 +219,18 @@ ARM uniquement — `arm64-v8a` et `armeabi-v7a`.
 
 Ces captures ont été faites sur un vrai téléphone sous **1.1.2** — elles montrent l'écran Tools, l'audit Wi‑Fi, le cracker hors ligne, l'envoi OnlineHashCrack, le Wi‑Fi du téléphone avec root et les mises à jour in‑app.
 
-| Écran de scan | Fiche réseau | Écran de capture | Cadre de succès |
+| Fiche réseau | Écran de capture | Résultat | Écran de scan |
 |---|---|---|---|
-| ![Écran de scan](docs/screenshots/screen1.jpg) | ![Fiche réseau](docs/screenshots/screen2.jpg) | ![Écran de capture](docs/screenshots/screen3.jpg) | ![Cadre de succès](docs/screenshots/screen4.jpg) |
+| ![Fiche réseau](docs/screenshots/screen1.jpg) | ![Écran de capture](docs/screenshots/screen2.jpg) | ![Résultat](docs/screenshots/screen3.jpg) | ![Écran de scan](docs/screenshots/screen4.jpg) |
 
 | Écran Tools | WPA Cracker |
 |---|---|
 | ![Écran Tools](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
-- **Écran de scan** — icône de l'app dans l'en-tête, nombre de réseaux, état de l'adaptateur, boutons Telegram et support (cœur), état vide.
-- **Fiche réseau** — cartes d'action pour la capture et l'audit Wi‑Fi.
-- **Écran de capture** — stepper en cinq étapes, journal d'opération en direct, un seul bouton Start/Stop.
-- **Cadre de succès** — petit overlay avec le chemin du fichier en police monospace plus épaisse.
+- **Fiche réseau** — cartes d'action pour capturer le handshake et l'attaque PixieDust, avec sécurité, canal et WPS du réseau.
+- **Écran de capture** — vue de capture en cinq étapes avec la boîte « Handshake saved » et le chemin du fichier.
+- **Résultat** — récapitulatif du PIN et du PSK récupérés avec boutons de copie et « New scan ».
+- **Écran de scan** — liste des réseaux avec signal, badges WPS, nombre de clients et boutons Adapter/Scan.
 - **Écran Tools** — WPA Cracker, Convertisseur de captures, Gestionnaire de hash, Test de crack, Vérification Rogue AP, Réglages, lien GitHub.
 - **WPA Cracker** — cassage hors ligne par dictionnaire : choix du hash et de la wordlist, pourcentage en direct, vitesse et temps restant.
 

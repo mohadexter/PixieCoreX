@@ -219,18 +219,18 @@ Sadece ARM — `arm64-v8a` ve `armeabi-v7a`.
 
 Bu ekran görüntüleri **1.1.2** çalışan gerçek bir telefonda alındı — Tools ekranı, Wi‑Fi denetimi, çevrimdışı cracker, OnlineHashCrack yüklemesi, root ile telefon Wi‑Fi'si ve uygulama içi güncellemeleri gösterir.
 
-| Tarama ekranı | Ağ detayı | Yakalama ekranı | Başarı çerçevesi |
+| Ağ detayı | Yakalama ekranı | Sonuç | Tarama ekranı |
 |---|---|---|---|
-| ![Tarama ekranı](docs/screenshots/screen1.jpg) | ![Ağ detayı](docs/screenshots/screen2.jpg) | ![Yakalama ekranı](docs/screenshots/screen3.jpg) | ![Başarı çerçevesi](docs/screenshots/screen4.jpg) |
+| ![Ağ detayı](docs/screenshots/screen1.jpg) | ![Yakalama ekranı](docs/screenshots/screen2.jpg) | ![Sonuç](docs/screenshots/screen3.jpg) | ![Tarama ekranı](docs/screenshots/screen4.jpg) |
 
 | Tools ekranı | WPA Cracker |
 |---|---|
 | ![Tools ekranı](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
-- **Tarama ekranı** — üst kısımda uygulama simgesi, ağ sayısı, adaptör durumu, Telegram ve destek (kalp) butonları, boş durum.
-- **Ağ detayı** — yakalama ve Wi‑Fi denetimi için eylem kartları.
-- **Yakalama ekranı** — beş aşamalı stepper, canlı işlem günlüğü, tek Start/Stop butonu.
-- **Başarı çerçevesi** — dosya yolu olan daha kalın monospace küçük bir overlay.
+- **Ağ detayı** — handshake yakalama ve PixieDust saldırısı için eylem kartları; ağın güvenliği, kanalı ve WPS bilgileriyle.
+- **Yakalama ekranı** — kaydedilen dosya yolunu gösteren "Handshake saved" penceresiyle beş aşamalı yakalama görünümü.
+- **Sonuç** — kurtarılan PIN ve PSK özeti, kopyalama düğmeleri ve "New scan".
+- **Tarama ekranı** — sinyal, WPS rozetleri, istemci sayısı ve Adapter/Scan düğmeleriyle ağ listesi.
 - **Tools ekranı** — WPA Cracker, Yakalama dönüştürücü, Hash yöneticisi, Crack testi, Rogue AP kontrolü, Ayarlar, GitHub bağlantısı.
 - **WPA Cracker** — çevrimdışı kelime listesi kırma: hash ve kelime listesi seçimi, canlı yüzde, hız ve kalan süre.
 
