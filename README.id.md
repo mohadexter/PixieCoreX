@@ -223,16 +223,16 @@ Tangkapan layar ini diambil di telepon asli dengan **1.1.2** — menampilkan lay
 |---|---|---|---|
 | ![Layar pemindaian](docs/screenshots/screen1.jpg) | ![Detail jaringan](docs/screenshots/screen2.jpg) | ![Layar tangkapan](docs/screenshots/screen3.jpg) | ![Bingkai sukses](docs/screenshots/screen4.jpg) |
 
-| Layar Tools | Audit Wi‑Fi / Wi‑Fi telepon (root) |
+| Layar Tools | WPA Cracker |
 |---|---|
-| ![Layar Tools](docs/screenshots/screen5.jpg) | ![Wi‑Fi telepon root](docs/screenshots/IMG_20261204_225415.jpg) |
+| ![Layar Tools](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
 - **Layar pemindaian** — ikon app di header, jumlah jaringan, status adapter, tombol Telegram dan dukungan (hati), kondisi kosong.
 - **Detail jaringan** — kartu aksi untuk tangkapan dan audit Wi‑Fi.
 - **Layar tangkapan** — stepper lima tahap, log operasi langsung, satu tombol Start/Stop.
 - **Bingkai sukses** — overlay kecil dengan path file di monospace lebih tebal.
 - **Layar Tools** — WPA Cracker, Konverter tangkapan, Manajer hash, Uji crack, Cek Rogue AP, Pengaturan, tautan GitHub.
-- **Wi‑Fi telepon (root)** — pemindaian terkelola, PBC WPS, PixieDust via Wi‑Fi sendiri telepon (hanya root).
+- **WPA Cracker** — cracking offline dengan wordlist: pilihan hash dan wordlist, persentase langsung, kecepatan, dan sisa waktu.
 
 ## Antarmuka dan pembaruan
 

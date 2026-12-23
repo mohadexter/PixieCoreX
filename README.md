@@ -278,16 +278,16 @@ These frames were captured on a real phone running **1.1.2** — showing the Too
 |---|---|---|---|
 | ![Scan screen](docs/screenshots/screen1.jpg) | ![Network detail sheet](docs/screenshots/screen2.jpg) | ![Capture screen](docs/screenshots/screen3.jpg) | ![Success frame](docs/screenshots/screen4.jpg) |
 
-| Tools screen | Wi‑Fi audit / phone Wi‑Fi (root) |
+| Tools screen | WPA Cracker |
 |---|---|
-| ![Tools screen](docs/screenshots/screen5.jpg) | ![Phone Wi‑Fi root](docs/screenshots/IMG_20261204_225415.jpg) |
+| ![Tools screen](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
 - **Scan screen** — app icon in the header, network count, adapter status, Telegram support button and support (heart) button, empty state.
 - **Network detail sheet** — action cards for capture and the Wi-Fi audit.
 - **Capture screen** — five-stage stepper, live operation log, single Start/Stop button.
 - **Success frame** — small overlay with the file path in heavier monospace.
 - **Tools screen** — WPA Cracker, Capture converter, Hash manager, Test crack, Rogue AP check, Settings, GitHub link.
-- **Phone Wi‑Fi (root)** — managed scan, PBC WPS, PixieDust via phone's own Wi-Fi (root only).
+- **WPA Cracker** — offline wordlist cracking: hash and wordlist selection, live progress, speed and remaining time.
 
 ### What the app actually does
 

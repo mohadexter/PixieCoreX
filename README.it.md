@@ -223,16 +223,16 @@ Questi screenshot sono stati fatti su un vero telefono con **1.1.2** — mostran
 |---|---|---|---|
 | ![Schermata scansione](docs/screenshots/screen1.jpg) | ![Scheda rete](docs/screenshots/screen2.jpg) | ![Schermata cattura](docs/screenshots/screen3.jpg) | ![Frame successo](docs/screenshots/screen4.jpg) |
 
-| Schermata Tools | Audit Wi‑Fi / Wi‑Fi telefono (root) |
+| Schermata Tools | WPA Cracker |
 |---|---|
-| ![Schermata Tools](docs/screenshots/screen5.jpg) | ![Wi‑Fi telefono root](docs/screenshots/IMG_20261204_225415.jpg) |
+| ![Schermata Tools](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
 - **Schermata scansione** — icona app nell'header, conto reti, stato adattatore, pulsanti Telegram e supporto (cuore), stato vuoto.
 - **Scheda rete** — schede azione per cattura e audit Wi‑Fi.
 - **Schermata cattura** — stepper a cinque step, log operazioni live, unico pulsante Start/Stop.
 - **Frame successo** — piccolo overlay con percorso file in monospazio più spesso.
 - **Schermata Tools** — WPA Cracker, Convertitore catture, Gestore hash, Test crack, Controllo Rogue AP, Impostazioni, link GitHub.
-- **Wi‑Fi telefono (root)** — scansione gestita, PBC WPS, PixieDust via Wi‑Fi proprio del telefono (solo root).
+- **WPA Cracker** — cracking offline con dizionario: selezione hash e wordlist, percentuale live, velocità e tempo rimanente.
 
 ## Interfaccia e aggiornamenti
 

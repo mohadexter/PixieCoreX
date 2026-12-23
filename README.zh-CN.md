@@ -225,16 +225,16 @@ App 调到目标网络，等客户端握手（M1–M4）。要是没客户端自
 |---|---|---|---|
 | ![扫描界面](docs/screenshots/screen1.jpg) | ![网络详情](docs/screenshots/screen2.jpg) | ![捕获界面](docs/screenshots/screen3.jpg) | ![成功帧](docs/screenshots/screen4.jpg) |
 
-| Tools 界面 | Wi‑Fi 审计 / 手机 Wi‑Fi (Root) |
+| Tools 界面 | WPA Cracker |
 |---|---|
-| ![Tools 界面](docs/screenshots/screen5.jpg) | ![手机 Wi‑Fi Root](docs/screenshots/IMG_20261204_225415.jpg) |
+| ![Tools 界面](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
 - **扫描界面** — 标题栏应用图标、网络数量、适配器状态、Telegram 和支持(爱心)按钮、空状态。
 - **网络详情** — 捕获和 Wi‑Fi 审计的操作卡片。
 - **捕获界面** — 五阶段步进器、实时操作日志、单一 Start/Stop 按钮。
 - **成功帧** — 以更粗等宽字体显示文件路径的小型覆盖层。
 - **Tools 界面** — WPA Cracker、捕获转换器、哈希管理器、破解测试、Rogue AP 检查、设置、GitHub 链接。
-- **手机 Wi‑Fi (Root)** — 托管扫描、PBC WPS、通过手机自身 Wi‑Fi 的 PixieDust (仅限 Root)。
+- **WPA Cracker** — 离线字典破解：选择哈希和字典、实时进度、速度与剩余时间。
 
 ## 界面和更新
 

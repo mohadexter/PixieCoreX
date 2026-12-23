@@ -223,16 +223,16 @@ Estas capturas foram feitas em um telefone real rodando **1.1.2** — mostram a 
 |---|---|---|---|
 | ![Tela de escaneamento](docs/screenshots/screen1.jpg) | ![Ficha de rede](docs/screenshots/screen2.jpg) | ![Tela de captura](docs/screenshots/screen3.jpg) | ![Frame de sucesso](docs/screenshots/screen4.jpg) |
 
-| Tela Tools | Auditoria Wi‑Fi / Wi‑Fi do telefone (root) |
+| Tela Tools | WPA Cracker |
 |---|---|
-| ![Tela Tools](docs/screenshots/screen5.jpg) | ![Wi‑Fi do telefone root](docs/screenshots/IMG_20261204_225415.jpg) |
+| ![Tela Tools](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
 - **Tela de escaneamento** — ícone do app no cabeçalho, contagem de redes, status do adaptador, botões Telegram e suporte (coração), estado vazio.
 - **Ficha de rede** — cards de ação para captura e auditoria Wi‑Fi.
 - **Tela de captura** — stepper de cinco etapas, log de operação ao vivo, único botão Start/Stop.
 - **Frame de sucesso** — pequeno overlay com o caminho do arquivo em monoespaço mais grosso.
 - **Tela Tools** — WPA Cracker, Conversor de capturas, Gerenciador de hash, Teste de crack, Verificação Rogue AP, Configurações, link GitHub.
-- **Wi‑Fi do telefone (root)** — escaneamento gerenciado, PBC WPS, PixieDust via Wi‑Fi próprio do telefone (apenas root).
+- **WPA Cracker** — quebra offline por dicionário: seleção de hash e wordlist, porcentagem ao vivo, velocidade e tempo restante.
 
 ## Interface e atualizações
 

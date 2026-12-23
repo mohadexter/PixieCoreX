@@ -225,16 +225,16 @@ ARM のみ — `arm64-v8a` と `armeabi-v7a`。
 |---|---|---|---|
 | ![スキャン画面](docs/screenshots/screen1.jpg) | ![ネットワーク詳細](docs/screenshots/screen2.jpg) | ![キャプチャ画面](docs/screenshots/screen3.jpg) | ![成功フレーム](docs/screenshots/screen4.jpg) |
 
-| Tools画面 | Wi‑Fi監査 / 端末Wi‑Fi (root) |
+| Tools画面 | WPA Cracker |
 |---|---|
-| ![Tools画面](docs/screenshots/screen5.jpg) | ![端末Wi‑Fi root](docs/screenshots/IMG_20261204_225415.jpg) |
+| ![Tools画面](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
 - **スキャン画面** — ヘッダーのアプリアイコン、ネットワーク数、アダプタステータス、Telegramとサポート(ハート)ボタン、空の状態。
 - **ネットワーク詳細** — キャプチャとWi‑Fi監査のアクションカード。
 - **キャプチャ画面** — 5段階のステッパー、ライブ操作ログ、単一のStart/Stopボタン。
 - **成功フレーム** — 太めの等幅フォントでファイルパスを示す小さなオーバーレイ。
 - **Tools画面** — WPA Cracker、キャプチャ変換、ハッシュ管理、クラックテスト、Rogue APチェック、設定、GitHubリンク。
-- **端末Wi‑Fi (root)** — 管理スキャン、PBC WPS、端末自身のWi‑Fi経由のPixieDust (rootのみ)。
+- **WPA Cracker** — オフライン単語リストクラック：ハッシュと単語リストの選択、リアルタイムの進捗、速度、残り時間。
 
 ## 画面とアップデート
 

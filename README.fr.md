@@ -223,16 +223,16 @@ Ces captures ont été faites sur un vrai téléphone sous **1.1.2** — elles m
 |---|---|---|---|
 | ![Écran de scan](docs/screenshots/screen1.jpg) | ![Fiche réseau](docs/screenshots/screen2.jpg) | ![Écran de capture](docs/screenshots/screen3.jpg) | ![Cadre de succès](docs/screenshots/screen4.jpg) |
 
-| Écran Tools | Audit Wi‑Fi / Wi‑Fi téléphone (root) |
+| Écran Tools | WPA Cracker |
 |---|---|
-| ![Écran Tools](docs/screenshots/screen5.jpg) | ![Wi‑Fi téléphone root](docs/screenshots/IMG_20261204_225415.jpg) |
+| ![Écran Tools](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
 - **Écran de scan** — icône de l'app dans l'en-tête, nombre de réseaux, état de l'adaptateur, boutons Telegram et support (cœur), état vide.
 - **Fiche réseau** — cartes d'action pour la capture et l'audit Wi‑Fi.
 - **Écran de capture** — stepper en cinq étapes, journal d'opération en direct, un seul bouton Start/Stop.
 - **Cadre de succès** — petit overlay avec le chemin du fichier en police monospace plus épaisse.
 - **Écran Tools** — WPA Cracker, Convertisseur de captures, Gestionnaire de hash, Test de crack, Vérification Rogue AP, Réglages, lien GitHub.
-- **Wi‑Fi téléphone (root)** — scan géré, PBC WPS, PixieDust via le Wi‑Fi propre du téléphone (root uniquement).
+- **WPA Cracker** — cassage hors ligne par dictionnaire : choix du hash et de la wordlist, pourcentage en direct, vitesse et temps restant.
 
 ## Interface et mises à jour
 

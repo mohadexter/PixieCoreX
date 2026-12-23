@@ -236,16 +236,16 @@
 |---|---|---|---|
 | ![شاشة المسح](docs/screenshots/screen1.jpg) | ![ورقة تفاصيل الشبكة](docs/screenshots/screen2.jpg) | ![شاشة الالتقاط](docs/screenshots/screen3.jpg) | ![إطار النجاح](docs/screenshots/screen4.jpg) |
 
-| شاشة Tools | فحص Wi‑Fi / Wi‑Fi الهاتف (root) |
+| شاشة Tools | WPA Cracker |
 |---|---|
-| ![شاشة Tools](docs/screenshots/screen5.jpg) | ![Wi‑Fi الهاتف root](docs/screenshots/IMG_20261204_225415.jpg) |
+| ![شاشة Tools](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
 - **شاشة المسح** — أيقونة التطبيق في الرأس، عدد الشبكات، حالة المحول، زر Telegram ودعم (قلب)، الحالة الفارغة.
 - **ورقة تفاصيل الشبكة** — بطاقات إجراء للالتقاط وفحص Wi‑Fi.
 - **شاشة الالتقاط** — مُقسّم لخمس مراحل، سجل عملية حي، زر Start/Stop واحد.
 - **إطار النجاح** — تراكب صغير مع مسار الملف بخط موحد أثقل.
 - **شاشة Tools** — كاسر WPA، محول الالتقاطات، مدير الـ hash، اختبار الكسر، فحص Rogue AP، الإعدادات، رابط GitHub.
-- **Wi‑Fi الهاتف (root)** — مسح مُدار، PBC WPS، PixieDust عبر Wi‑Fi الهاتف الخاص (root فقط).
+- **WPA Cracker** — كسر محلي بقائمة كلمات: اختيار الـ hash وقائمة الكلمات، نسبة التقدم، السرعة والوقت المتبقي.
 
 **التحديثات:**
 1. عند الفتح مع وجود اتصال، يقرأ التطبيق `docs/update.json` من GitHub (صامت إذا كان أوفلاين).
