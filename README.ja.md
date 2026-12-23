@@ -35,8 +35,8 @@
 
 **[PixieCoreX 1.1.2 — releases/tag/v1.1.2](https://github.com/mohadexter/PixieCoreX/releases/tag/v1.1.2)**
 
-- ファイル: `PixieCoreX-1.1.2.apk` — 33,445,608 バイト
-- SHA-256: `1ad7aaee3123236189963f419b27bb75d0d9322693981eb3ac8db1343dca69fb`
+- ファイル: `PixieCoreX-1.1.2.apk` — 33,450,906 バイト
+- SHA-256: `018cd928f9b4e53a258634ead5d558ceaa57eb640caf43be967d38a5ee0308eb`
 - パッケージ: `ma.pixiedust.app` — 1.1.1 の上からそのまま入れられて、設定と履歴も残ります
 
 ## 1.1.2 の新機能

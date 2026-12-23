@@ -33,8 +33,8 @@
 
 **[PixieCoreX 1.1.2 — releases/tag/v1.1.2](https://github.com/mohadexter/PixieCoreX/releases/tag/v1.1.2)**
 
-- Archivo: `PixieCoreX-1.1.2.apk` — 33 445 608 bytes
-- SHA-256: `1ad7aaee3123236189963f419b27bb75d0d9322693981eb3ac8db1343dca69fb`
+- Archivo: `PixieCoreX-1.1.2.apk` — 33 450 906 bytes
+- SHA-256: `018cd928f9b4e53a258634ead5d558ceaa57eb640caf43be967d38a5ee0308eb`
 - Paquete: `ma.pixiedust.app` — se instala encima de 1.1.1 y conserva los ajustes y el historial
 
 ## Novedades de 1.1.2
