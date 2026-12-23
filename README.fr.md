@@ -219,15 +219,14 @@ ARM uniquement — `arm64-v8a` et `armeabi-v7a`.
 
 Ces captures ont été faites sur un vrai téléphone sous **1.1.2** — elles montrent l'écran Tools, l'audit Wi‑Fi, le cracker hors ligne, l'envoi OnlineHashCrack, le Wi‑Fi du téléphone avec root et les mises à jour in‑app.
 
-| Fiche réseau | Écran de capture | Résultat | Écran de scan |
-|---|---|---|---|
-| ![Fiche réseau](docs/screenshots/screen1.jpg) | ![Écran de capture](docs/screenshots/screen2.jpg) | ![Résultat](docs/screenshots/screen3.jpg) | ![Écran de scan](docs/screenshots/screen4.jpg) |
+| Écran de capture | Résultat | Écran de scan |
+|---|---|---|
+| ![Écran de capture](docs/screenshots/screen2.jpg) | ![Résultat](docs/screenshots/screen3.jpg) | ![Écran de scan](docs/screenshots/screen4.jpg) |
 
 | Écran Tools | WPA Cracker |
 |---|---|
 | ![Écran Tools](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
-- **Fiche réseau** — cartes d'action pour capturer le handshake et l'attaque PixieDust, avec sécurité, canal et WPS du réseau.
 - **Écran de capture** — vue de capture en cinq étapes avec la boîte « Handshake saved » et le chemin du fichier.
 - **Résultat** — récapitulatif du PIN et du PSK récupérés avec boutons de copie et « New scan ».
 - **Écran de scan** — liste des réseaux avec signal, badges WPS, nombre de clients et boutons Adapter/Scan.

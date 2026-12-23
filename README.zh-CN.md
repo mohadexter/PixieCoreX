@@ -221,15 +221,14 @@ App 调到目标网络，等客户端握手（M1–M4）。要是没客户端自
 
 这些截图在运行 **1.1.2** 的真机上拍摄 — 展示 Tools 界面、Wi‑Fi 审计、离线破解器、OnlineHashCrack 上传、手机 Wi‑Fi (Root) 和应用内更新。
 
-| 网络详情 | 捕获界面 | 结果 | 扫描界面 |
-|---|---|---|---|
-| ![网络详情](docs/screenshots/screen1.jpg) | ![捕获界面](docs/screenshots/screen2.jpg) | ![结果](docs/screenshots/screen3.jpg) | ![扫描界面](docs/screenshots/screen4.jpg) |
+| 捕获界面 | 结果 | 扫描界面 |
+|---|---|---|
+| ![捕获界面](docs/screenshots/screen2.jpg) | ![结果](docs/screenshots/screen3.jpg) | ![扫描界面](docs/screenshots/screen4.jpg) |
 
 | Tools 界面 | WPA Cracker |
 |---|---|
 | ![Tools 界面](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
-- **网络详情** — 用于抓取握手和 PixieDust 攻击的操作卡片，显示网络的安全类型、信道和 WPS 信息。
 - **捕获界面** — 五阶段捕获界面，以及显示已保存文件路径的“Handshake saved”对话框。
 - **结果** — 恢复的 PIN 与 PSK 摘要，带复制按钮和“New scan”。
 - **扫描界面** — 网络列表，显示信号、WPS 标记、客户端数量以及 Adapter/Scan 按钮。

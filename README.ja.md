@@ -221,15 +221,14 @@ ARM のみ — `arm64-v8a` と `armeabi-v7a`。
 
 これらのスクリーンショットは **1.1.2** を実行している実機で撮影されたものです — Tools画面、Wi‑Fi監査、オフラインクラッカー、OnlineHashCrackアップロード、ルート化した端末のWi‑Fi、アプリ内アップデートを示しています。
 
-| ネットワーク詳細 | キャプチャ画面 | 結果 | スキャン画面 |
-|---|---|---|---|
-| ![ネットワーク詳細](docs/screenshots/screen1.jpg) | ![キャプチャ画面](docs/screenshots/screen2.jpg) | ![結果](docs/screenshots/screen3.jpg) | ![スキャン画面](docs/screenshots/screen4.jpg) |
+| キャプチャ画面 | 結果 | スキャン画面 |
+|---|---|---|
+| ![キャプチャ画面](docs/screenshots/screen2.jpg) | ![結果](docs/screenshots/screen3.jpg) | ![スキャン画面](docs/screenshots/screen4.jpg) |
 
 | Tools画面 | WPA Cracker |
 |---|---|
 | ![Tools画面](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
-- **ネットワーク詳細** — ハンドシェイクキャプチャとPixieDust攻撃のアクションカード。ネットワークのセキュリティ、チャネル、WPS情報を表示。
 - **キャプチャ画面** — 保存したファイルパスを示す「Handshake saved」ダイアログ付きの5段階キャプチャ画面。
 - **結果** — 復元したPINとPSKの概要、コピーボタンと「New scan」。
 - **スキャン画面** — シグナル、WPSバッジ、クライアント数、Adapter/Scanボタンを備えたネットワーク一覧。

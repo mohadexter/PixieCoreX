@@ -232,15 +232,14 @@
 
 تم التقاط هذه اللقطات على هاتف حقيقي يعمل بإصدار **1.1.2** — تُظهر شاشة Tools، فحص Wi‑Fi، الكاسر المحلي، رفع OnlineHashCrack، Wi‑Fi الهاتف مع root، والتحديثات من داخل التطبيق.
 
-| ورقة تفاصيل الشبكة | شاشة الالتقاط | النتيجة | شاشة المسح |
-|---|---|---|---|
-| ![ورقة تفاصيل الشبكة](docs/screenshots/screen1.jpg) | ![شاشة الالتقاط](docs/screenshots/screen2.jpg) | ![النتيجة](docs/screenshots/screen3.jpg) | ![شاشة المسح](docs/screenshots/screen4.jpg) |
+| شاشة الالتقاط | النتيجة | شاشة المسح |
+|---|---|---|
+| ![شاشة الالتقاط](docs/screenshots/screen2.jpg) | ![النتيجة](docs/screenshots/screen3.jpg) | ![شاشة المسح](docs/screenshots/screen4.jpg) |
 
 | شاشة Tools | WPA Cracker |
 |---|---|
 | ![شاشة Tools](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
-- **ورقة تفاصيل الشبكة** — بطاقات إجراء لالتقاط الهاندشيك وهجوم PixieDust، مع تفاصيل أمان الشبكة والقناة وWPS.
 - **شاشة الالتقاط** — واجهة الالتقاط بخمس مراحل مع نافذة «Handshake saved» التي تعرض مسار الملف المحفوظ.
 - **النتيجة** — ملخص PIN وPSK المسترجعين مع أزرار النسخ و«New scan».
 - **شاشة المسح** — قائمة الشبكات مع الإشارة وشارات WPS وعدد العملاء وزرّي Adapter/Scan.

@@ -219,15 +219,14 @@ Nur ARM — `arm64-v8a` und `armeabi-v7a`.
 
 Diese Screenshots wurden auf einem echten Handy mit **1.1.2** gemacht — sie zeigen den Tools-Screen, das Wi‑Fi-Audit, den Offline-Cracker, den OnlineHashCrack-Upload, das Telefon-Wi‑Fi mit Root und In-App-Updates.
 
-| Netzwerk‑Detail | Capture‑Screen | Ergebnis | Scan‑Screen |
-|---|---|---|---|
-| ![Netzwerk‑Detail](docs/screenshots/screen1.jpg) | ![Capture‑Screen](docs/screenshots/screen2.jpg) | ![Ergebnis](docs/screenshots/screen3.jpg) | ![Scan‑Screen](docs/screenshots/screen4.jpg) |
+| Capture‑Screen | Ergebnis | Scan‑Screen |
+|---|---|---|
+| ![Capture‑Screen](docs/screenshots/screen2.jpg) | ![Ergebnis](docs/screenshots/screen3.jpg) | ![Scan‑Screen](docs/screenshots/screen4.jpg) |
 
 | Tools‑Screen | WPA Cracker |
 |---|---|
 | ![Tools‑Screen](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
-- **Netzwerk‑Detail** — Aktionskarten für Handshake‑Capture und PixieDust‑Angriff, mit Sicherheits‑, Kanal‑ und WPS‑Details des Netzwerks.
 - **Capture‑Screen** — fünfstufige Capture‑Ansicht mit dem Dialog „Handshake saved“ und dem Speicherpfad.
 - **Ergebnis** — Übersicht über gefundene PIN und PSK mit Kopier‑Buttons und „New scan“.
 - **Scan‑Screen** — Netzwerkliste mit Signal, WPS‑Badges, Client‑Anzahl und Adapter/Scan‑Buttons.

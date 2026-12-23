@@ -274,15 +274,14 @@ Runs on Android 5.0 and newer phones with USB OTG support (high-power adapters m
 
 These frames were captured on a real phone running **1.1.2** — showing the Tools screen, Wi-Fi audit, offline cracker, OnlineHashCrack upload, phone Wi-Fi with root and in-app updates.
 
-| Network detail sheet | Capture screen | Result | Scan screen |
-|---|---|---|---|
-| ![Network detail sheet](docs/screenshots/screen1.jpg) | ![Capture screen](docs/screenshots/screen2.jpg) | ![Result](docs/screenshots/screen3.jpg) | ![Scan screen](docs/screenshots/screen4.jpg) |
+| Capture screen | Result | Scan screen |
+|---|---|---|
+| ![Capture screen](docs/screenshots/screen2.jpg) | ![Result](docs/screenshots/screen3.jpg) | ![Scan screen](docs/screenshots/screen4.jpg) |
 
 | Tools screen | WPA Cracker |
 |---|---|
 | ![Tools screen](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
-- **Network detail sheet** — action cards for handshake capture and the PixieDust attack, with the network's security, channel and WPS details.
 - **Capture screen** — five-stage capture view with the Handshake saved dialog showing the written file path.
 - **Result** — recovered PIN and PSK summary with copy buttons and New scan.
 - **Scan screen** — network list with signal, WPS badges, client count and Adapter/Scan buttons.

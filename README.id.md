@@ -219,15 +219,14 @@ Khusus ARM — `arm64-v8a` dan `armeabi-v7a`.
 
 Tangkapan layar ini diambil di telepon asli dengan **1.1.2** — menampilkan layar Tools, audit Wi‑Fi, cracker offline, unggahan OnlineHashCrack, Wi‑Fi telepon dengan root, dan pembaruan in‑app.
 
-| Detail jaringan | Layar tangkapan | Hasil | Layar pemindaian |
-|---|---|---|---|
-| ![Detail jaringan](docs/screenshots/screen1.jpg) | ![Layar tangkapan](docs/screenshots/screen2.jpg) | ![Hasil](docs/screenshots/screen3.jpg) | ![Layar pemindaian](docs/screenshots/screen4.jpg) |
+| Layar tangkapan | Hasil | Layar pemindaian |
+|---|---|---|
+| ![Layar tangkapan](docs/screenshots/screen2.jpg) | ![Hasil](docs/screenshots/screen3.jpg) | ![Layar pemindaian](docs/screenshots/screen4.jpg) |
 
 | Layar Tools | WPA Cracker |
 |---|---|
 | ![Layar Tools](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
-- **Detail jaringan** — kartu aksi untuk menangkap handshake dan serangan PixieDust, lengkap dengan keamanan, kanal, dan WPS jaringan.
 - **Layar tangkapan** — tampilan tangkapan lima tahap dengan dialog "Handshake saved" yang menunjukkan path file.
 - **Hasil** — ringkasan PIN dan PSK yang dipulihkan dengan tombol salin dan "New scan".
 - **Layar pemindaian** — daftar jaringan dengan sinyal, lencana WPS, jumlah klien, dan tombol Adapter/Scan.

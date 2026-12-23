@@ -219,15 +219,14 @@ Só ARM — `arm64-v8a` e `armeabi-v7a`.
 
 Estas capturas foram feitas em um telefone real rodando **1.1.2** — mostram a tela Tools, a auditoria Wi‑Fi, o cracker offline, o envio ao OnlineHashCrack, o Wi‑Fi do telefone com root e as atualizações in‑app.
 
-| Ficha de rede | Tela de captura | Resultado | Tela de escaneamento |
-|---|---|---|---|
-| ![Ficha de rede](docs/screenshots/screen1.jpg) | ![Tela de captura](docs/screenshots/screen2.jpg) | ![Resultado](docs/screenshots/screen3.jpg) | ![Tela de escaneamento](docs/screenshots/screen4.jpg) |
+| Tela de captura | Resultado | Tela de escaneamento |
+|---|---|---|
+| ![Tela de captura](docs/screenshots/screen2.jpg) | ![Resultado](docs/screenshots/screen3.jpg) | ![Tela de escaneamento](docs/screenshots/screen4.jpg) |
 
 | Tela Tools | WPA Cracker |
 |---|---|
 | ![Tela Tools](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
-- **Ficha de rede** — cards de ação para capturar o handshake e o ataque PixieDust, com segurança, canal e WPS da rede.
 - **Tela de captura** — visão de captura em cinco etapas com o diálogo "Handshake saved" e o caminho do arquivo.
 - **Resultado** — resumo do PIN e da PSK recuperados com botões de copiar e "New scan".
 - **Tela de escaneamento** — lista de redes com sinal, selos WPS, número de clientes e botões Adapter/Scan.

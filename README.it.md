@@ -219,15 +219,14 @@ Solo ARM — `arm64-v8a` e `armeabi-v7a`.
 
 Questi screenshot sono stati fatti su un vero telefono con **1.1.2** — mostrano la schermata Tools, l'audit Wi‑Fi, il cracker offline, l'invio a OnlineHashCrack, il Wi‑Fi del telefono con root e gli aggiornamenti in‑app.
 
-| Scheda rete | Schermata cattura | Risultato | Schermata scansione |
-|---|---|---|---|
-| ![Scheda rete](docs/screenshots/screen1.jpg) | ![Schermata cattura](docs/screenshots/screen2.jpg) | ![Risultato](docs/screenshots/screen3.jpg) | ![Schermata scansione](docs/screenshots/screen4.jpg) |
+| Schermata cattura | Risultato | Schermata scansione |
+|---|---|---|
+| ![Schermata cattura](docs/screenshots/screen2.jpg) | ![Risultato](docs/screenshots/screen3.jpg) | ![Schermata scansione](docs/screenshots/screen4.jpg) |
 
 | Schermata Tools | WPA Cracker |
 |---|---|
 | ![Schermata Tools](docs/screenshots/screen5.jpg) | ![WPA Cracker](docs/screenshots/IMG_20261204_225415.jpg) |
 
-- **Scheda rete** — schede azione per catturare l'handshake e l'attacco PixieDust, con sicurezza, canale e WPS della rete.
 - **Schermata cattura** — vista di cattura in cinque step con la finestra "Handshake saved" e il percorso del file.
 - **Risultato** — riepilogo di PIN e PSK recuperati con pulsanti di copia e "New scan".
 - **Schermata scansione** — elenco reti con segnale, badge WPS, numero di client e pulsanti Adapter/Scan.
