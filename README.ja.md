@@ -217,6 +217,25 @@ root 化したスマホでは、初回起動で **Use the phone's own Wi-Fi (roo
 
 ARM のみ — `arm64-v8a` と `armeabi-v7a`。
 
+## スクリーンショット (1.1.2)
+
+これらのスクリーンショットは **1.1.2** を実行している実機で撮影されたものです — Tools画面、Wi‑Fi監査、オフラインクラッカー、OnlineHashCrackアップロード、ルート化した端末のWi‑Fi、アプリ内アップデートを示しています。
+
+| スキャン画面 | ネットワーク詳細 | キャプチャ画面 | 成功フレーム |
+|---|---|---|---|
+| ![スキャン画面](docs/screenshots/screen1.jpg) | ![ネットワーク詳細](docs/screenshots/screen2.jpg) | ![キャプチャ画面](docs/screenshots/screen3.jpg) | ![成功フレーム](docs/screenshots/screen4.jpg) |
+
+| Tools画面 | Wi‑Fi監査 / 端末Wi‑Fi (root) |
+|---|---|
+| ![Tools画面](docs/screenshots/screen5.jpg) | ![端末Wi‑Fi root](docs/screenshots/IMG_20261204_225415.jpg) |
+
+- **スキャン画面** — ヘッダーのアプリアイコン、ネットワーク数、アダプタステータス、Telegramとサポート(ハート)ボタン、空の状態。
+- **ネットワーク詳細** — キャプチャとWi‑Fi監査のアクションカード。
+- **キャプチャ画面** — 5段階のステッパー、ライブ操作ログ、単一のStart/Stopボタン。
+- **成功フレーム** — 太めの等幅フォントでファイルパスを示す小さなオーバーレイ。
+- **Tools画面** — WPA Cracker、キャプチャ変換、ハッシュ管理、クラックテスト、Rogue APチェック、設定、GitHubリンク。
+- **端末Wi‑Fi (root)** — 管理スキャン、PBC WPS、端末自身のWi‑Fi経由のPixieDust (rootのみ)。
+
 ## 画面とアップデート
 
 - **Scan** — 近くのアクセスポイントを電波の強い順に、メーカーと型番付きで。ヘッダーにハートボタンと Telegram。

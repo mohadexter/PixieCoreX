@@ -215,6 +215,25 @@ La colonne **Bandes** dit si l'adaptateur va jusqu'au 5/6 GHz ou reste en 2,4 GH
 
 ARM uniquement — `arm64-v8a` et `armeabi-v7a`.
 
+## Captures d'écran (1.1.2)
+
+Ces captures ont été faites sur un vrai téléphone sous **1.1.2** — elles montrent l'écran Tools, l'audit Wi‑Fi, le cracker hors ligne, l'envoi OnlineHashCrack, le Wi‑Fi du téléphone avec root et les mises à jour in‑app.
+
+| Écran de scan | Fiche réseau | Écran de capture | Cadre de succès |
+|---|---|---|---|
+| ![Écran de scan](docs/screenshots/screen1.jpg) | ![Fiche réseau](docs/screenshots/screen2.jpg) | ![Écran de capture](docs/screenshots/screen3.jpg) | ![Cadre de succès](docs/screenshots/screen4.jpg) |
+
+| Écran Tools | Audit Wi‑Fi / Wi‑Fi téléphone (root) |
+|---|---|
+| ![Écran Tools](docs/screenshots/screen5.jpg) | ![Wi‑Fi téléphone root](docs/screenshots/IMG_20261204_225415.jpg) |
+
+- **Écran de scan** — icône de l'app dans l'en-tête, nombre de réseaux, état de l'adaptateur, boutons Telegram et support (cœur), état vide.
+- **Fiche réseau** — cartes d'action pour la capture et l'audit Wi‑Fi.
+- **Écran de capture** — stepper en cinq étapes, journal d'opération en direct, un seul bouton Start/Stop.
+- **Cadre de succès** — petit overlay avec le chemin du fichier en police monospace plus épaisse.
+- **Écran Tools** — WPA Cracker, Convertisseur de captures, Gestionnaire de hash, Test de crack, Vérification Rogue AP, Réglages, lien GitHub.
+- **Wi‑Fi téléphone (root)** — scan géré, PBC WPS, PixieDust via le Wi‑Fi propre du téléphone (root uniquement).
+
 ## Interface et mises à jour
 
 - **Scan** — points d'accès autour, les plus forts d'abord, avec fabricant et modèle ; bouton cœur et Telegram dans l'en-tête.

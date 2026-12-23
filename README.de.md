@@ -215,6 +215,25 @@ Die Spalte **Bänder** sagt, ob der Adapter bis 5/6 GHz kommt oder nur 2,4 GHz k
 
 Nur ARM — `arm64-v8a` und `armeabi-v7a`.
 
+## Screenshots (1.1.2)
+
+Diese Screenshots wurden auf einem echten Handy mit **1.1.2** gemacht — sie zeigen den Tools-Screen, das Wi‑Fi-Audit, den Offline-Cracker, den OnlineHashCrack-Upload, das Telefon-Wi‑Fi mit Root und In-App-Updates.
+
+| Scan‑Screen | Netzwerk‑Detail | Capture‑Screen | Erfolgs‑Frame |
+|---|---|---|---|
+| ![Scan‑Screen](docs/screenshots/screen1.jpg) | ![Netzwerk‑Detail](docs/screenshots/screen2.jpg) | ![Capture‑Screen](docs/screenshots/screen3.jpg) | ![Erfolgs‑Frame](docs/screenshots/screen4.jpg) |
+
+| Tools‑Screen | Wi‑Fi‑Audit / Telefon‑Wi‑Fi (Root) |
+|---|---|
+| ![Tools‑Screen](docs/screenshots/screen5.jpg) | ![Telefon‑Wi‑Fi Root](docs/screenshots/IMG_20261204_225415.jpg) |
+
+- **Scan‑Screen** — App‑Icon im Header, Netzwerk‑Anzahl, Adapter‑Status, Telegram‑ und Support‑Button (Herz), Leerzustand.
+- **Netzwerk‑Detail** — Aktionskarten für Capture und Wi‑Fi‑Audit.
+- **Capture‑Screen** — Fünf‑Stufen‑Stepper, Live‑Operationslog, einziger Start/Stop‑Button.
+- **Erfolgs‑Frame** — kleines Overlay mit Dateipfad in dickerer Monospace.
+- **Tools‑Screen** — WPA Cracker, Capture‑Konverter, Hash‑Manager, Crack‑Test, Rogue‑AP‑Check, Einstellungen, GitHub‑Link.
+- **Telefon‑Wi‑Fi (Root)** — verwalteter Scan, PBC WPS, PixieDust über das eigene Wi‑Fi des Telefons (nur Root).
+
 ## Oberfläche und Updates
 
 - **Scan** — Zugangspunkte in der Nähe, stärkstes Signal zuerst, mit Hersteller und Modell; Herz-Button und Telegram oben im Kopf.

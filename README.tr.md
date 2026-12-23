@@ -215,6 +215,25 @@ Root'lu bir telefonda ilk açılış **Use the phone's own Wi-Fi (root)** ya da 
 
 Sadece ARM — `arm64-v8a` ve `armeabi-v7a`.
 
+## Ekran Görüntüleri (1.1.2)
+
+Bu ekran görüntüleri **1.1.2** çalışan gerçek bir telefonda alındı — Tools ekranı, Wi‑Fi denetimi, çevrimdışı cracker, OnlineHashCrack yüklemesi, root ile telefon Wi‑Fi'si ve uygulama içi güncellemeleri gösterir.
+
+| Tarama ekranı | Ağ detayı | Yakalama ekranı | Başarı çerçevesi |
+|---|---|---|---|
+| ![Tarama ekranı](docs/screenshots/screen1.jpg) | ![Ağ detayı](docs/screenshots/screen2.jpg) | ![Yakalama ekranı](docs/screenshots/screen3.jpg) | ![Başarı çerçevesi](docs/screenshots/screen4.jpg) |
+
+| Tools ekranı | Wi‑Fi denetimi / Telefon Wi‑Fi (root) |
+|---|---|
+| ![Tools ekranı](docs/screenshots/screen5.jpg) | ![Telefon Wi‑Fi root](docs/screenshots/IMG_20261204_225415.jpg) |
+
+- **Tarama ekranı** — üst kısımda uygulama simgesi, ağ sayısı, adaptör durumu, Telegram ve destek (kalp) butonları, boş durum.
+- **Ağ detayı** — yakalama ve Wi‑Fi denetimi için eylem kartları.
+- **Yakalama ekranı** — beş aşamalı stepper, canlı işlem günlüğü, tek Start/Stop butonu.
+- **Başarı çerçevesi** — dosya yolu olan daha kalın monospace küçük bir overlay.
+- **Tools ekranı** — WPA Cracker, Yakalama dönüştürücü, Hash yöneticisi, Crack testi, Rogue AP kontrolü, Ayarlar, GitHub bağlantısı.
+- **Telefon Wi‑Fi (root)** — yönetilen tarama, PBC WPS, telefonun kendi Wi‑Fi'si üzerinden PixieDust (sadece root).
+
 ## Arayüz ve Güncellemeler
 
 - **Scan** — yakındaki erişim noktaları, en güçlü sinyal en üstte, üretici ve modeliyle; başlıkta kalp düğmesi ve Telegram.

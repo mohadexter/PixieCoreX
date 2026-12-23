@@ -215,6 +215,25 @@ La columna **Bandas** dice si el adaptador llega a 5/6 GHz o solo puede con 2,4 
 
 Solo ARM — `arm64-v8a` y `armeabi-v7a`.
 
+## Capturas de pantalla (1.1.2)
+
+Estas capturas se hicieron en un teléfono real con **1.1.2** — muestran la pantalla Tools, la auditoría Wi‑Fi, el cracker offline, el envío a OnlineHashCrack, el Wi‑Fi del teléfono con root y las actualizaciones in‑app.
+
+| Pantalla de escaneo | Ficha de red | Pantalla de captura | Marco de éxito |
+|---|---|---|---|
+| ![Pantalla de escaneo](docs/screenshots/screen1.jpg) | ![Ficha de red](docs/screenshots/screen2.jpg) | ![Pantalla de captura](docs/screenshots/screen3.jpg) | ![Marco de éxito](docs/screenshots/screen4.jpg) |
+
+| Pantalla Tools | Auditoría Wi‑Fi / Wi‑Fi teléfono (root) |
+|---|---|
+| ![Pantalla Tools](docs/screenshots/screen5.jpg) | ![Wi‑Fi teléfono root](docs/screenshots/IMG_20261204_225415.jpg) |
+
+- **Pantalla de escaneo** — icono de la app en la cabecera, conteo de redes, estado del adaptador, botones Telegram y soporte (corazón), estado vacío.
+- **Ficha de red** — tarjetas de acción para captura y auditoría Wi‑Fi.
+- **Pantalla de captura** — stepper de cinco pasos, registro de operación en vivo, un solo botón Start/Stop.
+- **Marco de éxito** — pequeño overlay con la ruta del archivo en monoespacio más grueso.
+- **Pantalla Tools** — WPA Cracker, Conversor de capturas, Gestor de hash, Test de crack, Comprobación Rogue AP, Ajustes, enlace GitHub.
+- **Wi‑Fi teléfono (root)** — escaneo gestionado, PBC WPS, PixieDust vía Wi‑Fi propio del teléfono (solo root).
+
 ## Interfaz y actualizaciones
 
 - **Scan** — puntos de acceso cerca, la señal más fuerte primero, con fabricante y modelo; botón de corazón y Telegram arriba.

@@ -215,6 +215,25 @@ La colonna **Bande** dice se l'adattatore arriva a 5/6 GHz o si ferma a 2,4 GHz.
 
 Solo ARM — `arm64-v8a` e `armeabi-v7a`.
 
+## Screenshot (1.1.2)
+
+Questi screenshot sono stati fatti su un vero telefono con **1.1.2** — mostrano la schermata Tools, l'audit Wi‑Fi, il cracker offline, l'invio a OnlineHashCrack, il Wi‑Fi del telefono con root e gli aggiornamenti in‑app.
+
+| Schermata scansione | Scheda rete | Schermata cattura | Frame successo |
+|---|---|---|---|
+| ![Schermata scansione](docs/screenshots/screen1.jpg) | ![Scheda rete](docs/screenshots/screen2.jpg) | ![Schermata cattura](docs/screenshots/screen3.jpg) | ![Frame successo](docs/screenshots/screen4.jpg) |
+
+| Schermata Tools | Audit Wi‑Fi / Wi‑Fi telefono (root) |
+|---|---|
+| ![Schermata Tools](docs/screenshots/screen5.jpg) | ![Wi‑Fi telefono root](docs/screenshots/IMG_20261204_225415.jpg) |
+
+- **Schermata scansione** — icona app nell'header, conto reti, stato adattatore, pulsanti Telegram e supporto (cuore), stato vuoto.
+- **Scheda rete** — schede azione per cattura e audit Wi‑Fi.
+- **Schermata cattura** — stepper a cinque step, log operazioni live, unico pulsante Start/Stop.
+- **Frame successo** — piccolo overlay con percorso file in monospazio più spesso.
+- **Schermata Tools** — WPA Cracker, Convertitore catture, Gestore hash, Test crack, Controllo Rogue AP, Impostazioni, link GitHub.
+- **Wi‑Fi telefono (root)** — scansione gestita, PBC WPS, PixieDust via Wi‑Fi proprio del telefono (solo root).
+
 ## Interfaccia e aggiornamenti
 
 - **Scan** — access point intorno, segnale più forte in cima, con produttore e modello; pulsante cuore e Telegram nell'header.

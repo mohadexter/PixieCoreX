@@ -270,18 +270,24 @@ Atheros devices using `/dev/random` are generally **not** affected. Vendors re-s
 
 Runs on Android 5.0 and newer phones with USB OTG support (high-power adapters may need a powered hub); a rooted phone can optionally use its own Wi-Fi.
 
-### Screenshots (1.0.8)
+### Screenshots (1.1.2)
 
-These frames were captured on a real phone running **1.0.8**; the current build adds the Tools screen, the Wi-Fi audit, the offline cracker, OnlineHashCrack upload, phone Wi-Fi with root and in-app updates.
+These frames were captured on a real phone running **1.1.2** — showing the Tools screen, Wi-Fi audit, offline cracker, OnlineHashCrack upload, phone Wi-Fi with root and in-app updates.
 
 | Scan screen | Network detail sheet | Capture screen | Success frame |
 |---|---|---|---|
 | ![Scan screen](docs/screenshots/screen1.jpg) | ![Network detail sheet](docs/screenshots/screen2.jpg) | ![Capture screen](docs/screenshots/screen3.jpg) | ![Success frame](docs/screenshots/screen4.jpg) |
 
-- **Scan screen** - app icon in the header, network count, adapter status, Telegram support button and support (heart) button, empty state.
+| Tools screen | Wi‑Fi audit / phone Wi‑Fi (root) |
+|---|---|
+| ![Tools screen](docs/screenshots/screen5.jpg) | ![Phone Wi‑Fi root](docs/screenshots/IMG_20261204_225415.jpg) |
+
+- **Scan screen** — app icon in the header, network count, adapter status, Telegram support button and support (heart) button, empty state.
 - **Network detail sheet** — action cards for capture and the Wi-Fi audit.
 - **Capture screen** — five-stage stepper, live operation log, single Start/Stop button.
 - **Success frame** — small overlay with the file path in heavier monospace.
+- **Tools screen** — WPA Cracker, Capture converter, Hash manager, Test crack, Rogue AP check, Settings, GitHub link.
+- **Phone Wi‑Fi (root)** — managed scan, PBC WPS, PixieDust via phone's own Wi-Fi (root only).
 
 ### What the app actually does
 
